@@ -235,7 +235,7 @@ a.today-counter-champion:focus-visible{outline:2px solid #93c5fd;outline-offset:
 a.today-quick-champ:hover strong,a.today-quick-champ:focus-visible strong{text-decoration:underline;text-underline-offset:2px}
 a.today-quick-champ:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;border-radius:4px}
 .today-quick-champ small{color:#b2c4de;font-size:.7rem}
-.today-quick-counters .today-quick-champ small{color:#fcd897}
+.today-quick-champ small.today-quick-sample-low{color:#fcd897;font-weight:700}
 .today-quick-common{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;min-height:50px;margin-top:9px;padding:7px 9px;border:1px solid #554775;border-radius:8px;background:#28213b}
 .today-quick-common .today-quick-champ{flex:0 0 auto;grid-auto-flow:column;align-items:center;gap:6px}
 .today-quick-common>strong{color:#dfd1ff;font-size:.76rem}
@@ -3160,7 +3160,7 @@ function todayQuickPicks(index,meta){
         var stat=matchup.stats?.[champ];
         var games=stat?.games||0;
         return {champ:champ,games:games,wins:stat?.wins,
-          sample:games>0&&games<reliableMatches?'표본 '+games+'경기':''};
+          lowSample:games>0&&games<reliableMatches};
       });
       return {champ:pick.champ,games:pick.games.size,counters:counters};
     });
@@ -3185,7 +3185,7 @@ function todayQuickCommonCounter(picks,reliableMatches){
     return b.opponents.size-a.opponents.size||b.floorWinRate-a.floorWinRate||b.games-a.games||a.champ.localeCompare(b.champ,'ko');
   })[0];
 }
-function todayQuickChampion(name,role,size,detail=''){
+function todayQuickChampion(name,role,size,detail='',lowSample=false){
   var url=todayPickGuideUrl(name,role);
   var champ=document.createElement(url?'a':'span');
   champ.className='today-quick-champ';
@@ -3201,6 +3201,7 @@ function todayQuickChampion(name,role,size,detail=''){
   if(detail){
     var note=document.createElement('small');
     note.textContent=detail;
+    if(lowSample)note.className='today-quick-sample-low';
     champ.append(note);
   }
   return champ;
@@ -3246,7 +3247,7 @@ function renderTodayQuick(content,index,meta){
     head.className='today-quick-row today-quick-head';
     var recent=document.createElement('span'), counter=document.createElement('span');
     recent.textContent='최근 등장';
-    counter.textContent='카운터';
+    counter.textContent='포로지지 카운터';
     head.append(recent,counter);
 
     var list=document.createElement('ul');
@@ -3254,14 +3255,15 @@ function renderTodayQuick(content,index,meta){
     lane.picks.forEach(function(pick){
       var row=document.createElement('li');
       row.className='today-quick-row';
-      row.append(todayQuickChampion(pick.champ,lane.role,38,pick.games+'경기'));
+      row.append(todayQuickChampion(pick.champ,lane.role,38,'내전 '+pick.games+'경기'));
       if(pick.counters.length){
         var counters=document.createElement('ul');
         counters.className='today-quick-counters';
         counters.setAttribute('aria-label',pick.champ+' 카운터');
         pick.counters.forEach(function(counter){
           var item=document.createElement('li');
-          item.append(todayQuickChampion(counter.champ,lane.role,30,counter.sample));
+          var detail=counter.games?'상성 '+counter.games.toLocaleString('ko-KR')+'경기':'상성 표본 미확인';
+          item.append(todayQuickChampion(counter.champ,lane.role,30,detail,counter.lowSample));
           counters.append(item);
         });
         row.append(counters);
