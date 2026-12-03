@@ -149,6 +149,8 @@ td.rk{color:#94a3b8;font-weight:700}td.nm{text-align:left;font-weight:600}td.cs{
 .match-log-filters button{margin:0}
 .match-log-row[hidden]{display:none!important}
 .log-secondary{color:#a1b2ca;font-size:.75rem}
+.match-log-result{display:inline-block;padding:2px 8px;border-radius:4px;background:#334155;color:#cbd5e1;font-size:.72rem;font-weight:800;white-space:nowrap}
+.match-log-result.is-win{background:rgba(74,222,128,.12);color:#86efac}
 .call{border-color:rgba(192,132,252,.35);background:linear-gradient(135deg,rgba(192,132,252,.07),#1e293b)}
 .cy26{border-color:rgba(129,140,248,.35);background:linear-gradient(135deg,rgba(129,140,248,.07),#1e293b)}
 .cy25{border-color:rgba(52,211,153,.35);background:linear-gradient(135deg,rgba(52,211,153,.07),#1e293b)}
@@ -1004,23 +1006,39 @@ function calcCompScores(data,year){
   return res;
 }
 
+function winRateFromResults(wins,losses){
+  var games=wins+losses;
+  return games>0?100*wins/games:null;
+}
 function p24(csv){
   var rows=pCSV(csv);
   // 2024/2025 시트: 선수 컬럼이 3,7,11,15...로 4칸 간격
   var PC=[3,7,11,15,19,23,27,31,35,39,43,47,51,55,59];
   var EX=['탑내커','또벅초','쪼비',''];
-  var r5=rows[5]||[],r7=rows[7]||[],r8=rows[8]||[],r9=rows[9]||[],r10=rows[10]||[],r11=rows[11]||[];
+  var r5=rows[5]||[],r7=rows[7]||[],r8=rows[8]||[],r9=rows[9]||[],r11=rows[11]||[];
   return PC.map(function(col){
     var n=(r5[col]||'').trim();
     if(!n||EX.includes(n)||!ALL.includes(n))return null;
     var wins=+r9[col]||0,losses=+r9[col+2]||0;
-    var wr=parseFloat((r10[col]||'0').replace('%',''))||0;
-    return{name:n,games:+r7[col]||0,kda:+r8[col]||0,wins:wins,losses:losses,winRate:wr,score:+r11[col]||0};
+    return{name:n,games:+r7[col]||0,kda:+r8[col]||0,wins:wins,losses:losses,
+      winRate:winRateFromResults(wins,losses)??0,score:+r11[col]||0};
   }).filter(Boolean);
 }
 
 function pCSV(t){var ls=t.split('\n'),res=[];for(var i=0;i<ls.length;i++){var r=[],c='',q=false,l=ls[i];for(var j=0;j<l.length;j++){var x=l[j];if(x==='"'){q=!q;}else if(x===','&&!q){r.push(c.trim());c='';}else{c+=x;}}r.push(c.trim());res.push(r);}return res;}
-function p26(csv){if(!csv||csv.length<10)return[];var rows=pCSV(csv),PC=[4,14,24,34,44,54,64,74,84,94,104,114],EX=['탑내커','또벅초','쪼비'];var r7=rows[7]||[],r8=rows[8]||[],r9=rows[9]||[],r10=rows[10]||[],r11=rows[11]||[],r12=rows[12]||[],r14=rows[14]||[],r34=rows[34]||[],r35=rows[35]||[],r26=rows[26]||[],r37=rows[37]||[];return PC.map(function(c){var n=r7[c]||'';if(!n||EX.includes(n)||!ALL.includes(n))return null;return{name:n,games:+r9[c]||0,kda:+r10[c]||0,wins:+r11[c]||0,losses:+r11[c+2]||0,winRate:+(r12[c]||'0').replace('%','')||0,score:+r14[c]||0,dpm:+r34[c]||0,gpm:+r35[c]||0,dtpm:+r26[c]||0,compScore:+r37[c]||0,tier:getTierName(+r37[c]||0),k:+r8[c]||0,a:+r8[c+2]||0};}).filter(Boolean);}
+function p26(csv){
+  if(!csv||csv.length<10)return[];
+  var rows=pCSV(csv),playerColumns=[4,14,24,34,44,54,64,74,84,94,104,114];
+  function read(row,column){return Number(rows[row]?.[column])||0;}
+  return playerColumns.map(function(column){
+    var name=rows[7]?.[column];
+    if(!ALL.includes(name))return null;
+    var wins=read(11,column),losses=read(11,column+2),compScore=read(37,column);
+    return {name:name,games:read(9,column),kda:read(10,column),wins:wins,losses:losses,
+      winRate:winRateFromResults(wins,losses)??0,score:read(14,column),dpm:read(34,column),gpm:read(35,column),
+      dtpm:read(26,column),compScore:compScore,tier:getTierName(compScore),k:read(8,column),a:read(8,column+2)};
+  }).filter(Boolean);
+}
 function kC(k){return k>=3.5?'#a78bfa':k>=2.5?'#4ade80':k>=2?'#60a5fa':'#94a3b8';}
 function at(t){if(window._gradeDataReady===false)return '';return '<span class="at tier-'+t.toLowerCase()+'" data-tip-id="grade-'+t.toLowerCase()+'" style="cursor:pointer">'+t+'</span>';}
 function tb(tier){var m={'챌린저':'👑 챌린저','다이아몬드':'💎 다이아','플래티넘':'🔷 플래','골드':'🥇 골드','실버':'🥈 실버','브론즈':'🥉 브론즈','아이언':'⚙️ 아이언'};var c={'챌린저':'cha','다이아몬드':'dia','플래티넘':'pla','골드':'gol','실버':'sil','브론즈':'bro','아이언':'iro'};return '<span class="b '+(c[tier]||'iro')+'" data-tip-id="tier" style="cursor:pointer">'+(m[tier]||tier)+'</span>';}
@@ -1060,8 +1078,7 @@ function calcAll(d26){
       totals.totalScore+=player.score;
       if(player.games>0)playedKda.push(kdaBySeason[i]?.[name]);
     });
-    var gamesWithResult=totals.totalWins+totals.totalLosses;
-    totals.winRate=gamesWithResult?Math.round(totals.totalWins/gamesWithResult*10000)/100:0;
+    totals.winRate=winRateFromResults(totals.totalWins,totals.totalLosses)??0;
     totals.kda=allSeasonsAvailable?careerKda(playedKda):null;
     return totals;
   }).sort(function(a,b){
@@ -1082,7 +1099,7 @@ function pnc(name,grade,year){
 function aRows(dA,d6){return dA.map(function(p,i){var p6=d6.find(function(x){return x.name===p.name;}),p5=d25.find(function(x){return x.name===p.name;}),p4=d24.find(function(x){return x.name===p.name;});return '<tr><td class="rk">'+(i+1)+'</td>'+pnc(p.name,p.at)+'<td style="color:'+kC(p.kda)+';font-weight:700">'+(p.kda==null?'—':p.kda.toFixed(2))+'</td><td>'+wr(p.winRate,p.totalWins,p.totalLosses)+'</td><td>'+p.totalScore.toLocaleString()+'</td><td>'+playerHistoryButton(p.name,null,p.totalGames,'match-date-link')+'</td><td style="color:'+(p6?kC(p6.kda):'#555')+'">'+(p6?p6.kda.toFixed(2):'-')+'</td><td style="color:'+(p5?kC(p5.kda):'#555')+'">'+(p5?p5.kda.toFixed(2):'-')+'</td><td style="color:'+(p4?kC(p4.kda):'#555')+'">'+(p4?p4.kda.toFixed(2):'-')+'</td></tr>';}).join('');}
 function r6(d6){return [...d6].sort(function(a,b){return b.kda-a.kda;}).map(function(p,i){return '<tr><td class="rk">'+(i+1)+'</td>'+pnc(p.name,AN[p.name]?AN[p.name].t:'B','2026')+'<td>'+tb(p.tier)+'</td><td style="color:'+kC(p.kda)+';font-weight:700">'+p.kda.toFixed(2)+'</td><td>'+wr(p.winRate,p.wins,p.losses)+'</td><td>'+p.score.toLocaleString()+'</td><td>'+playerHistoryButton(p.name,'2026',p.games,'match-date-link')+'</td><td>'+p.dpm+'</td><td>'+p.gpm+'</td><td class="cs">'+p.compScore.toFixed(1)+'</td></tr>';}).join('');}
 function yR(data,scMap,year){return [...data].sort(function(a,b){return b.kda-a.kda;}).map(function(p,i){var sc=scMap&&scMap[p.name]!==undefined?scMap[p.name]:null;return '<tr><td class="rk">'+(i+1)+'</td>'+pnc(p.name,AN[p.name]?AN[p.name].t:'B',year)+(sc!==null?'<td>'+tbFromScore(sc)+'</td>':'')+'<td style="color:'+kC(p.kda)+';font-weight:700">'+p.kda.toFixed(2)+'</td><td>'+wr(p.winRate,p.wins,p.losses)+'</td><td>'+p.score.toLocaleString()+'</td><td>'+playerHistoryButton(p.name,year,p.games,'match-date-link')+'</td>'+(sc!==null?'<td class="cs">'+sc.toFixed(1)+'</td>':'')+'</tr>';}).join('');}
-function bCards(d6,sc25r,sc24r){var careerReady=!missingSummaryYears().length;var totalsByPlayer=new Map(calcAll(d6).map(function(player){return [player.name,player];}));return ALL.map(function(nm){var p6=d6.find(function(p){return p.name===nm;}),p5=d25.find(function(p){return p.name===nm;}),p4=d24.find(function(p){return p.name===nm;});var a=AN[nm]||{t:'B',ch:'',r:'',p:''};var tg=(p6?p6.games:0)+(p5?p5.games:0)+(p4?p4.games:0),tw=(p6?p6.wins:0)+(p5?p5.wins:0)+(p4?p4.wins:0),tl=(p6?p6.losses:0)+(p5?p5.losses:0)+(p4?p4.losses:0);var wK=totalsByPlayer.get(nm).kda,wR=(tw+tl)>0?tw/(tw+tl)*100:0;var tc={S:'#c084fc',A:'#60a5fa',B:'#4ade80'}[a.t]||'#94a3b8';function bar(p,bc,sc){var bh=p?'<div class="yb" style="height:'+Math.max(Math.min(p.kda/5*80,80),8)+'px;background:'+bc+'"><span>'+p.kda.toFixed(2)+'</span></div>':'<div class="ye">-</div>';var th=sc!=null?'<div style="font-size:.6rem;font-weight:700;color:'+tierColor(sc)+';text-align:center;margin-top:2px">'+getTierName(sc)+'</div><div style="font-size:.58rem;color:#64748b;text-align:center">('+sc.toFixed(1)+')</div>':'';return bh+th;}    // 레이더 차트 섹션
+function bCards(d6,sc25r,sc24r){var careerReady=!missingSummaryYears().length;var totalsByPlayer=new Map(calcAll(d6).map(function(player){return [player.name,player];}));return ALL.map(function(nm){var p6=d6.find(function(p){return p.name===nm;}),p5=d25.find(function(p){return p.name===nm;}),p4=d24.find(function(p){return p.name===nm;});var a=AN[nm]||{t:'B',ch:'',r:'',p:''};var tg=(p6?p6.games:0)+(p5?p5.games:0)+(p4?p4.games:0),tw=(p6?p6.wins:0)+(p5?p5.wins:0)+(p4?p4.wins:0),tl=(p6?p6.losses:0)+(p5?p5.losses:0)+(p4?p4.losses:0);var wK=totalsByPlayer.get(nm).kda,wR=winRateFromResults(tw,tl)??0;var tc={S:'#c084fc',A:'#60a5fa',B:'#4ade80'}[a.t]||'#94a3b8';function bar(p,bc,sc){var bh=p?'<div class="yb" style="height:'+Math.max(Math.min(p.kda/5*80,80),8)+'px;background:'+bc+'"><span>'+p.kda.toFixed(2)+'</span></div>':'<div class="ye">-</div>';var th=sc!=null?'<div style="font-size:.6rem;font-weight:700;color:'+tierColor(sc)+';text-align:center;margin-top:2px">'+getTierName(sc)+'</div><div style="font-size:.58rem;color:#64748b;text-align:center">('+sc.toFixed(1)+')</div>':'';return bh+th;}    // 레이더 차트 섹션
     var radarSection='';
     var rs=window._radarStats&&window._radarStats[nm];
     if(rs){
@@ -1563,7 +1580,7 @@ function bWinRateLB(d6,yr){
   var isAll=!yr||yr==='all';
   var year=SEASON_YEARS.find(function(value){return value.slice(-2)===yr;})||null;
   var subLbl=year?year+'년':seasonRange+' 종합';
-  function yearWL(p,key){var x=p||{};return{w:+(x.wins||0),l:+(x.losses||0)};}
+  function yearWL(p){var x=p||{};return{w:+(x.wins||0),l:+(x.losses||0)};}
   var data=ALL.map(function(n){
     var p6=yearWL(d6.find(function(p){return p.name===n;}));
     var p5=yearWL(d25.find(function(p){return p.name===n;}));
@@ -1574,8 +1591,8 @@ function bWinRateLB(d6,yr){
     else if(yr==='25'){w=p5.w;l=p5.l;}
     else{w=p4.w;l=p4.l;}
     var g=w+l;
-    function pct(x){return (x.w+x.l)>0?x.w/(x.w+x.l)*100:null;}
-    return{name:n,w:w,l:l,g:g,wr:g>0?w/g*100:0,r26:pct(p6),r25:pct(p5),r24:pct(p4)};
+    return{name:n,w:w,l:l,g:g,wr:winRateFromResults(w,l)??0,
+      r26:winRateFromResults(p6.w,p6.l),r25:winRateFromResults(p5.w,p5.l),r24:winRateFromResults(p4.w,p4.l)};
   }).filter(function(p){return p.g>0;})
     .sort(function(a,b){return (b.wr-a.wr)||(b.g-a.g);});
   if(!data.length)return'';
@@ -1609,7 +1626,7 @@ function seasonRecord(name,season){
   return {name:name,games:player.games,wins:player.wins,losses:player.losses,
     score:player.score,k:stats.k??null,d:stats.d??null,a:stats.a??null,
     kda:kdaFromTotals(stats.k,stats.d,stats.a),
-    winRate:player.wins+player.losses>0?100*player.wins/(player.wins+player.losses):null};
+    winRate:winRateFromResults(player.wins,player.losses)};
 }
 function recordDisplay(value,decimals){
   return value==null?'—':decimals==null?value.toLocaleString('ko-KR'):value.toFixed(decimals);
@@ -1693,7 +1710,7 @@ function bRec(seasons){
     }
     var wins=sum('wins'), losses=sum('losses'), k=sum('k'), a=sum('a');
     return {name:name,games:sum('games'),wins:wins,losses:losses,
-      score:sum('score'),k:k,a:a,kda:careerKda(played),winRate:wins+losses>0?100*wins/(wins+losses):null};
+      score:sum('score'),k:k,a:a,kda:careerKda(played),winRate:winRateFromResults(wins,losses)};
   }
   var players=ALL.map(function(name){
     var records=seasons.map(function(season){return seasonRecord(name,season);});
@@ -3773,7 +3790,7 @@ function todayQuickCommonRow(lane){
     copy.append(todayQuickChampion(lane.common.champ,lane.role,34));
     detail.textContent=lane.picks.length+'명 중 '+lane.common.opponents.size+'명 대응 · '+[...lane.common.opponents].join(' · ');
   }else{
-    detail.textContent='공통 후보 없음';
+    detail.textContent='표시된 후보 중 공통 카운터 없음';
   }
   copy.append(detail);
   common.append(label,copy);
@@ -4348,8 +4365,7 @@ function renderMatchLogTimeline(matches,seasonTotals){
     var rows=games.map(function(g){
       var m=g.m, idx=g.idx;
       var t1=parseTeam(m.team1), t2=parseTeam(m.team2);
-      var win1=m.result==='1팀 승';
-      var resCol=win1?'#4ade80':'#f87171';
+      var hasWinner=m.result==='1팀 승'||m.result==='2팀 승';
       var mom=parseAward(m.mom), spc=parseAward(m.special), spi=parseAward(m.spirit);
 
       var icons1=t1.slice(0,5).map(function(p){return champIcon(p.champ,22);}).join('');
@@ -4372,7 +4388,7 @@ function renderMatchLogTimeline(matches,seasonTotals){
         +'</div>'
         // 결과
         +'<div style="min-width:44px;flex-shrink:0;text-align:center">'
-          +'<span style="font-size:.72rem;font-weight:800;color:'+resCol+';background:rgba(255,255,255,.05);padding:2px 8px;border-radius:4px">'+m.result+'</span>'
+          +'<span class="match-log-result'+(hasWinner?' is-win':'')+'">'+m.result+'</span>'
         +'</div>'
         // 팀 아이콘
         +'<div class="match-log-lineups" style="display:flex;align-items:center;gap:6px;flex:1;min-width:200px">'
