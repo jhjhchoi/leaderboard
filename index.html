@@ -11,7 +11,10 @@ html{font-size:18px;overflow-y:scroll}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0f172a;color:#f1f5f9;font-family:'Pretendard','Segoe UI',system-ui,sans-serif;min-height:100vh}
 .hero{background:linear-gradient(135deg,#0f172a,#1e1b4b 50%,#0f172a);padding:28px 20px 18px;text-align:center;border-bottom:1px solid #334155}
-.hero h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;background:linear-gradient(90deg,#818cf8,#c084fc,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
+.hero h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;margin-bottom:6px}
+.hero-home{display:inline-block;background:linear-gradient(90deg,#818cf8,#c084fc,#f472b6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;border-radius:4px}
+.hero-home:hover{filter:brightness(1.15)}
+.hero-home:focus-visible{outline:2px solid #a78bfa;outline-offset:5px}
 .hero p{color:#94a3b8;font-size:1rem}
 .sbar{background:#1e293b;border-bottom:1px solid #334155;padding:8px 20px;text-align:center;font-size:.85rem}
 .sok{color:#4ade80}.sld{color:#fbbf24}.ser{color:#f87171}
@@ -32,6 +35,35 @@ body{background:#0f172a;color:#f1f5f9;font-family:'Pretendard','Segoe UI',system
 .ct{max-width:1200px;margin:0 auto;padding:20px 14px}
 .pn{display:none}.pn.act{display:block}
 .yt{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+#form-widget:not(:empty){margin-bottom:17px;padding-bottom:17px;border-bottom:1px solid #334155}
+.lb-form-board{padding:14px clamp(12px,2vw,18px) 13px;border:1px solid #40526d;border-radius:12px;background:radial-gradient(circle,#91a7ce17 1px,transparent 1.5px) 0 0/7px 7px,linear-gradient(125deg,#192437,#111827 72%)}
+.lb-form-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid #40506b}
+.lb-form-head h2{margin:0;font-size:1.02rem;color:#eef2ff;line-height:1.2}
+.lb-form-head p,.lb-form-empty{margin:0;font-size:.72rem;color:#a3b4ce}
+.lb-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.lb-form-col{min-width:0;padding:0 14px}
+.lb-form-col:first-child{padding-left:0}
+.lb-form-col:last-child{padding-right:0}
+.lb-form-col+.lb-form-col{border-inline-start:1px solid #35445e}
+.lb-form-col--mom{--form-accent:#fbbf24}
+.lb-form-col--special{--form-accent:#7cb7ff}
+.lb-form-col--spirit{--form-accent:#f68ac2}
+.lb-form-col h3{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:0 0 5px;color:var(--form-accent);font-size:.81rem}
+.lb-form-col h3 small{color:#a3b4ce;font-size:.68rem;font-weight:500}
+.lb-form-list{list-style:none;margin:0;padding:0}
+.lb-form-row{display:flex;align-items:center;gap:8px;min-height:28px}
+.lb-form-row+.lb-form-row{border-top:1px solid #3a486160}
+.lb-form-player{flex:1;min-width:0;border:0;padding:3px 0;background:none;color:#edf2fb;font:inherit;font-size:.78rem;font-weight:700;text-align:left;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;cursor:pointer}
+.lb-form-player:hover{text-decoration:underline;text-underline-offset:2px}
+.lb-form-player:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;border-radius:3px}
+.lb-form-count{margin-left:auto;color:var(--form-accent);font-size:.97rem;font-weight:850;font-variant-numeric:tabular-nums;line-height:1;text-shadow:0 0 9px color-mix(in srgb,var(--form-accent) 40%,transparent)}
+.lb-form-count small{font-size:.64em;font-weight:650}
+.lb-form-row.is-empty{opacity:.48}
+@media(max-width:640px){
+  .lb-form-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+  .lb-form-col{padding:0}
+  .lb-form-col+.lb-form-col{padding-top:8px;border-inline-start:0;border-top:1px solid #35445e}
+}
 .yb2{padding:7px 16px;border-radius:20px;border:1.5px solid #334155;background:none;color:#94a3b8;cursor:pointer;font-size:.9rem;font-weight:600;transition:.2s}
 .yb2.act{border-color:#818cf8;color:#818cf8;background:rgba(129,140,248,.1)}
 .yp{display:none}.yp.act{display:block}
@@ -211,6 +243,10 @@ th.sh.desc::after{content:' ▼';opacity:1}
 .today-evidence a{color:#93c5fd;text-underline-offset:3px}
 .today-evidence a:focus-visible,.today-history-link:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
 .today-history-link{padding:0;border:0;background:none;color:#93c5fd;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.champ-meta-link{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.champ-meta-link:hover,.champ-meta-link:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.champ-meta-link:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
+.champ-meta-player-link{gap:3px;flex-wrap:wrap}
 .today-quick-recent{display:grid;align-content:start;justify-items:center;gap:2px;min-width:0;text-align:center}
 .today-quick-recent .today-quick-champ{width:100%}
 .today-quick-recent .today-history-link{font-size:.7rem;line-height:1.3}
@@ -270,7 +306,7 @@ a.today-quick-champ:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;b
 </style>
 </head>
 <body>
-<div class="hero"><h1>런치롤탐 리더보드</h1><p>2024 · 2025 · 2026 사내 League of Legends 내전 통계</p></div><div class="sbar" id="status"><span class="sld">⏳ 로딩 중...</span></div>
+<div class="hero"><h1><a href="./" id="hero-home" class="hero-home" aria-label="런치롤탐 리더보드 홈">런치롤탐 리더보드</a></h1><p>사내 League of Legends 내전 통계 · Since 2024</p></div><div class="sbar" id="status"><span class="sld">⏳ 로딩 중...</span></div>
 <div class="tabs-wrap">
   <div class="tab-group act">
     <div class="tgl">🥇 랭킹</div>
@@ -511,6 +547,21 @@ function buildChampMeta(matchLog,yearStr){
   });
   return meta;
 }
+function leagueChampionAppearances(index,champ,year){
+  return index.all.filter(function(item){return item.champ===champ&&(!year||item.year===year);});
+}
+function openLeagueChampHistory(event){
+  var button=event.target.closest('button[data-league-champ]');
+  if(!button)return;
+  var champ=decodeURIComponent(button.dataset.leagueChamp);
+  var year=button.dataset.leagueYear||null;
+  if(button.dataset.leaguePlayer){
+    window.showPlayerChampMatches(decodeURIComponent(button.dataset.leaguePlayer),champ,year);
+    return;
+  }
+  window.showChampionPickMatches(champ,leagueChampionAppearances(getMatchAppearances(),champ,year),'픽',
+    year?' ('+year+'시즌)':' (3년 종합)');
+}
 function renderChampMeta(matchLog,yearStr,subLbl){
   var meta=buildChampMeta(matchLog,yearStr);
   var list=Object.keys(meta).map(function(k){
@@ -527,28 +578,25 @@ function renderChampMeta(matchLog,yearStr,subLbl){
   var pool=list.filter(function(c){return c.picks>=MIN;});
   var byWr=pool.slice().sort(function(a,b){return(b.wr-a.wr)||(b.picks-a.picks);}).slice(0,10);
   var byWrLow=pool.slice().sort(function(a,b){return(a.wr-b.wr)||(b.picks-a.picks);}).slice(0,5);
-  function row(c,i,showWr){
+  function escapeText(value){
+    return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function row(c,i){
     var wrCol=c.wr>=60?'#4ade80':c.wr>=50?'#60a5fa':'#f87171';
-    // 행 클릭 → 최다 픽 선수가 그 챔피언으로 뛴 경기 목록 팝업 (→ 상세 경기로 연결)
-    var click='',cursor='';
-    if(c.master){
-      var _p=c.master.replace(/'/g,"\\'"),_c=c.champ.replace(/'/g,"\\'");
-      var _y=yearStr?"'"+yearStr+"'":'null';   // 선택한 연도만 보여주도록 전달
-      click=' onclick="showPlayerChampMatches(\''+_p+'\',\''+_c+'\','+_y+')"'
-        +' title="'+c.master+'의 '+c.champ+' 출전 경기 ('+c.masterPicks+'경기)"';
-      cursor='cursor:pointer';
-    }
+    var data=' data-league-champ="'+encodeURIComponent(c.champ)+'" data-league-year="'+(yearStr||'')+'"';
+    var champButton='<button type="button" class="champ-meta-link" aria-haspopup="dialog"'+data
+      +' title="'+escapeText(c.champ)+' 리그 출전 기록 보기">'+champIcon(c.champ,20)+'<span>'+escapeText(c.champ)+'</span></button>';
     var mWrCol=c.masterWr==null?'#475569':c.masterWr>=60?'#4ade80':c.masterWr>=50?'#60a5fa':'#f87171';
-    return'<tr'+click+' style="'+cursor+'"><td class="rk">'+(i+1)+'</td>'
-      +'<td class="nm"><span style="display:inline-flex;align-items:center;gap:6px">'+champIcon(c.champ,20)+'<span>'+c.champ+'</span></span></td>'
-      +'<td>'+c.picks+'</td>'
+    var playerButton=c.master?'<button type="button" class="champ-meta-link champ-meta-player-link" aria-haspopup="dialog"'+data
+      +' data-league-player="'+encodeURIComponent(c.master)+'" title="'+escapeText(c.master+'의 '+c.champ)+' 출전 기록 보기">'
+      +'<span style="color:#cbd5e1">'+escapeText(c.master)+'</span>'
+      +'<span style="color:#64748b">'+c.masterPicks+'픽</span>'
+      +'<span style="color:'+mWrCol+';font-weight:700">'+(c.masterWr!=null?c.masterWr+'%':'-')+'</span>'
+      +'<span aria-hidden="true" style="color:#818cf8;font-size:.68rem">›</span></button>':'-';
+    return'<tr><td class="rk">'+(i+1)+'</td>'
+      +'<td class="nm">'+champButton+'</td><td>'+c.picks+'</td>'
       +'<td style="color:'+wrCol+';font-weight:700">'+c.wr+'%</td>'
-      +'<td class="nm" style="font-size:.75rem;color:#94a3b8">'
-        +(c.master?'<span style="color:#cbd5e1">'+c.master+'</span> '
-          +'<span style="color:#64748b">'+c.masterPicks+'픽</span> '
-          +'<span style="color:'+mWrCol+';font-weight:700">'+(c.masterWr!=null?c.masterWr+'%':'-')+'</span>'
-          +' <span style="color:#818cf8;font-size:.68rem">›</span>':'-')
-      +'</td></tr>';
+      +'<td class="nm" style="font-size:.75rem;color:#94a3b8">'+playerButton+'</td></tr>';
   }
   function tbl(title,arr,note){
     return'<div style="flex:1;min-width:280px">'
@@ -564,7 +612,7 @@ function renderChampMeta(matchLog,yearStr,subLbl){
       +'우리 리그에서 어떤 챔피언이 많이 나오고 잘 이기는지 봅니다. 총 <b style="color:#94a3b8">'+list.length+'종</b>이 <b style="color:#94a3b8">'+totalPicks+'번</b> 선택됐습니다. '
       +'<span style="color:#475569">승률 순위는 '+MIN+'픽 이상만</span><br>'
       +'<span style="color:#94a3b8">「리그 픽·리그 승률」은 <b>선수 전체 합산</b>이고, 「최다 픽 선수」 옆 수치는 <b>그 선수 본인</b> 기록입니다 — 모수가 다릅니다.</span><br>'
-      +'<span style="color:#818cf8">📌 행을 클릭하면 그 선수가 해당 챔피언으로 뛴 경기 목록이 열립니다</span>'
+      +'<span style="color:#818cf8">📌 챔피언을 누르면 리그 출전 기록, 최다 픽 선수를 누르면 그 선수의 출전 기록이 열립니다</span>'
     +'</div>'
     +'<div style="display:flex;gap:18px;flex-wrap:wrap">'
       +tbl('🔥 최다 픽 TOP 10',byPick,'')
@@ -2542,6 +2590,13 @@ document.getElementById('stier-inner').innerHTML=renderStierPage(d6,sc25,sc24);v
 function sT(id){var ps=document.querySelectorAll('.pn'),bs=document.querySelectorAll('.tb');for(var i=0;i<ps.length;i++)ps[i].className='pn';for(var i=0;i<bs.length;i++)bs[i].className='tb';var el=document.getElementById(id);if(el)el.className='pn act';var b=document.querySelector('[data-tab="'+id+'"]');if(b)b.className='tb act';document.querySelectorAll('.tab-group').forEach(function(g){g.classList.toggle('act',!!(b&&g.contains(b)));});}
 function sY(yr){var ps=document.querySelectorAll('.yp'),bs=document.querySelectorAll('[data-yr]');for(var i=0;i<ps.length;i++)ps[i].className='yp';for(var i=0;i<bs.length;i++)bs[i].className='yb2';var el=document.getElementById('p'+yr);if(el)el.className='yp act';var b=document.querySelector('[data-yr="'+yr+'"]');if(b)b.className='yb2 act';}
 var tbs=document.querySelectorAll('.tb');for(var i=0;i<tbs.length;i++){tbs[i].addEventListener('click',(function(b){return function(){sT(b.getAttribute('data-tab'));};})(tbs[i]));}
+document.getElementById('hero-home').addEventListener('click',function(event){
+  if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  sT('lb');
+  sY('6');
+  window.scrollTo(0,0);
+});
 var st=document.getElementById('status');
 function doFetch(){
   Promise.all([
@@ -2559,7 +2614,7 @@ function doFetch(){
     var _dummy=csv26,csvLog=results[3]||'',csvLog25=results[4]||'',csvLog24=results[5]||'',csvInsights=results[6]||'';
     var d6new=p26(csv26);
     var ka26=parseSeasonKda(csv26,7,8),ka25=parseSeasonKda(csv25,5,6),ka24=parseSeasonKda(csv24,5,6);
-    var d25new=p24(csv25);var d24new=p24(csv24);if(d25new&&d25new.length)d25=d25new;if(d24new&&d24new.length)d24=d24new;sortAllByTier();render(d6new,ka26,ka25,ka24);setTimeout(function(){document.querySelectorAll('[data-tyr]').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('[data-tyr]').forEach(function(b){b.classList.remove('act');});btn.classList.add('act');var y=btn.getAttribute('data-tyr');['all','26','25','24'].forEach(function(yr){var el=document.getElementById('tier-year-'+yr);if(el)el.style.display=y===yr?'block':'none';});});});},100);setTimeout(function(){document.querySelectorAll('[data-tyr]').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('[data-tyr]').forEach(function(b){b.classList.remove('act');});btn.classList.add('act');['all','26','25','24'].forEach(function(y){var el=document.getElementById('tier-year-'+y);if(el)el.style.display=btn.getAttribute('data-tyr')===y?'block':'none';});});}); },100);var logData=parseLogCSV(csvLog);try{var insightsData=parseInsightsCSV(csvInsights);window._insights=insightsData;initAllLogPages(logData,parseLogCSV(csvLog25),parseLogCSV(csvLog24));window._matchLog=insightsData.matchLog||[];document.dispatchEvent(new Event('match-log-updated'));window._posData=buildPosData(window._matchLog);document.getElementById('synergy-inner').innerHTML=renderSynergyPage(insightsData);document.getElementById('rivals-inner').innerHTML=renderRivalsPage(insightsData);document.getElementById('perf-tab-inner').innerHTML=renderPerfPage(insightsData);initMatchLogPage(insightsData);var fw=document.getElementById('form-widget');if(fw)fw.innerHTML=renderFormWidget(insightsData);
+    var d25new=p24(csv25);var d24new=p24(csv24);if(d25new&&d25new.length)d25=d25new;if(d24new&&d24new.length)d24=d24new;sortAllByTier();render(d6new,ka26,ka25,ka24);setTimeout(function(){document.querySelectorAll('[data-tyr]').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('[data-tyr]').forEach(function(b){b.classList.remove('act');});btn.classList.add('act');var y=btn.getAttribute('data-tyr');['all','26','25','24'].forEach(function(yr){var el=document.getElementById('tier-year-'+yr);if(el)el.style.display=y===yr?'block':'none';});});});},100);setTimeout(function(){document.querySelectorAll('[data-tyr]').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('[data-tyr]').forEach(function(b){b.classList.remove('act');});btn.classList.add('act');['all','26','25','24'].forEach(function(y){var el=document.getElementById('tier-year-'+y);if(el)el.style.display=btn.getAttribute('data-tyr')===y?'block':'none';});});}); },100);var logData=parseLogCSV(csvLog);try{var insightsData=parseInsightsCSV(csvInsights);window._insights=insightsData;window._matchLog=insightsData.matchLog||[];initAllLogPages(logData,parseLogCSV(csvLog25),parseLogCSV(csvLog24));document.dispatchEvent(new Event('match-log-updated'));window._posData=buildPosData(window._matchLog);document.getElementById('synergy-inner').innerHTML=renderSynergyPage(insightsData);document.getElementById('rivals-inner').innerHTML=renderRivalsPage(insightsData);document.getElementById('perf-tab-inner').innerHTML=renderPerfPage(insightsData);initMatchLogPage(insightsData);var fw=document.getElementById('form-widget');if(fw)fw.innerHTML=renderFormWidget(insightsData);
 // 레이더 스탯 계산 (insights + champData 모두 사용 가능한 시점)
 var log25P=parseLogCSV(csvLog25),log24P=parseLogCSV(csvLog24);
 var allLogAgg=aggregateLogs(logData,log25P,log24P);
@@ -4267,50 +4322,32 @@ function renderFormWidget(insights){
     hasData=ALL.some(function(p){return momCnt[p]+spcCnt[p]+spiCnt[p]>0;});
   }
 
-  if(!hasData){
-    return'<div style="padding:10px 16px 12px;border-bottom:1px solid #1e293b;margin-bottom:4px;font-size:.78rem;color:#475569">🔥 최근 활약 현황 — 인사이트 데이터 추출 후 표시됩니다</div>';
+  var periodLabel=usingFallback?'누적 수상 기준':'최근 10경기 기준';
+  var header='<section class="lb-form-board" aria-labelledby="lb-form-title"><div class="lb-form-head">'
+    +'<h2 id="lb-form-title">내전 전광판</h2>'
+    +(hasData?'<p>'+periodLabel+'</p>':'')+'</div>';
+  if(!hasData)return header+'<p class="lb-form-empty">표시할 수상 기록이 없습니다.</p></section>';
+
+  var groups=[
+    {key:'mom',label:'🔥 승리 견인',award:'MOM',counts:momCnt,recent:momRecent},
+    {key:'special',label:'⭐ 묵묵한 활약',award:'스페셜',counts:spcCnt,recent:spcRecent},
+    {key:'spirit',label:'💜 고통 감내',award:'투혼상',counts:spiCnt,recent:spiRecent}
+  ];
+  function scoreRow(player,count){
+    var encoded=player.replace(/'/g,"\\'");
+    return '<li class="lb-form-row'+(count?'':' is-empty')+'">'
+      +at(AN[player]?AN[player].t:'B')
+      +'<button type="button" class="lb-form-player" onclick="showPlayerMatches(\''+encoded+'\',null)">'+player+'</button>'
+      +'<span class="lb-form-count">'+(count?count+'<small>회</small>':'—')+'</span></li>';
   }
-
-  // 1차: 횟수 많은 순 / 동률 시 2차: 최근 수상일 앞선 순
-  var topMOM=ALL.slice().sort(function(a,b){return momCnt[b]!==momCnt[a]?momCnt[b]-momCnt[a]:momRecent[a]-momRecent[b];}).slice(0,3);
-  var topSpc=ALL.slice().sort(function(a,b){return spcCnt[b]!==spcCnt[a]?spcCnt[b]-spcCnt[a]:spcRecent[a]-spcRecent[b];}).slice(0,3);
-  var topSpi=ALL.slice().sort(function(a,b){return spiCnt[b]!==spiCnt[a]?spiCnt[b]-spiCnt[a]:spiRecent[a]-spiRecent[b];}).slice(0,3);
-
-  // usingFallback일 때만 "누적 기준" 표시 — hasData만으론 구분 불가
-  var periodLabel=usingFallback?'누적 기준 (인사이트 재추출 시 최근 기준으로 전환)':'최근 10경기 기준';
-  var periodColor='#94a3b8';
-
-  // 카드 렌더 — cnt=0이면 이름 흐리게, 횟수 '–' 표시
-  function pCard(p,cnt,col,bg){
-    var hasCnt=cnt>0;
-    var _pe=p.replace(/'/g,"\\'");
-    return'<div style="display:flex;align-items:center;gap:6px;padding:5px 8px;background:'+(hasCnt?bg:'transparent')+';border-radius:8px;opacity:'+(hasCnt?'1':'.4')+'">'
-      +at(AN[p]?AN[p].t:'B')
-      +'<span onclick="showPlayerMatches(\''+_pe+'\',null)" style="font-weight:700;font-size:.82rem;flex:1;cursor:pointer">'+p+'</span>'
-      +'<span style="color:'+(hasCnt?col:'#475569')+';font-weight:900;font-size:.82rem">'+(hasCnt?cnt+'회':'–')+'</span>'
-      +'</div>';
-  }
-
-  var momHtml=topMOM.map(function(p){return pCard(p,momCnt[p],'#fbbf24','rgba(251,191,36,.06)');}).join('');
-  var spcHtml=topSpc.map(function(p){return pCard(p,spcCnt[p],'#60a5fa','rgba(96,165,250,.06)');}).join('');
-  var spiHtml=topSpi.map(function(p){return pCard(p,spiCnt[p],'#f472b6','rgba(244,114,182,.06)');}).join('');
-
-  return'<div style="padding:10px 16px 14px;border-bottom:1px solid #1e293b;margin-bottom:4px">'
-    +'<div style="font-size:.65rem;color:'+periodColor+';letter-spacing:.3px;margin-bottom:8px">'+periodLabel+'</div>'
-    +'<div style="display:flex;gap:12px;flex-wrap:wrap">'
-      +'<div style="flex:1;min-width:150px">'
-        +'<div style="font-size:.72rem;font-weight:700;color:#fbbf24;margin-bottom:6px">🔥 최근 승리 견인중 <span style="font-weight:400;opacity:.45;font-size:.66rem">(MOM)</span></div>'
-        +'<div style="display:flex;flex-direction:column;gap:4px">'+momHtml+'</div>'
-      +'</div>'
-      +'<div style="flex:1;min-width:150px">'
-        +'<div style="font-size:.72rem;font-weight:700;color:#60a5fa;margin-bottom:6px">⭐ 최근 묵묵 활약중 <span style="font-weight:400;opacity:.45;font-size:.66rem">(스페셜)</span></div>'
-        +'<div style="display:flex;flex-direction:column;gap:4px">'+spcHtml+'</div>'
-      +'</div>'
-      +'<div style="flex:1;min-width:150px">'
-        +'<div style="font-size:.72rem;font-weight:700;color:#f472b6;margin-bottom:6px">💜 최근 고통 감내중 <span style="font-weight:400;opacity:.45;font-size:.66rem">(투혼상)</span></div>'
-        +'<div style="display:flex;flex-direction:column;gap:4px">'+spiHtml+'</div>'
-      +'</div>'
-    +'</div></div>';
+  var grid=groups.map(function(group){
+    var leaders=ALL.slice().sort(function(a,b){
+      return group.counts[b]-group.counts[a]||group.recent[a]-group.recent[b];
+    }).slice(0,3);
+    return '<section class="lb-form-col lb-form-col--'+group.key+'"><h3>'+group.label+' <small>'+group.award+'</small></h3>'
+      +'<ul class="lb-form-list">'+leaders.map(function(player){return scoreRow(player,group.counts[player]);}).join('')+'</ul></section>';
+  }).join('');
+  return header+'<div class="lb-form-grid">'+grid+'</div></section>';
 }
 
 function initPerfTabs(){
@@ -4533,6 +4570,7 @@ document.addEventListener('click',function(e){
   document.getElementById('champ-player-btns').innerHTML='';
   document.getElementById('champ-inner').innerHTML='<div class="spinner">⏳ 데이터 로딩 중...</div>';
   document.getElementById('awards-inner').innerHTML='<div class="spinner">⏳ 데이터 로딩 중...</div>';
+  document.getElementById('champ-inner').addEventListener('click',openLeagueChampHistory);
   initTodayPick();
   doFetch();
 // IIFE 내부 함수를 외부 onclick에서 사용할 수 있도록 window에 노출
@@ -4661,7 +4699,7 @@ window._parsePlayerKDA=function(kdaStr,playerName){
         +(item.pos?window._posTag(item.pos):'')
         +'<span style="flex:1;min-width:0"><strong style="display:block;font-size:.82rem">'+escapeText(item.date)+'</strong>'
           +'<span style="display:block;font-size:.72rem;color:#94a3b8">'+escapeText(item.champ)
-          +(historyUnit?' · '+escapeText(item.displayPlayer||item.player):'')+'</span></span>'
+          +(historyUnit?' · '+escapeText(item.displayPlayer||item.player)+' · '+escapeText(window._matchPositionLabels[item.pos]||'포지션 미기록'):'')+'</span></span>'
         +(kda?'<span style="text-align:right;flex-shrink:0;color:'+kdaCol+';font-size:.75rem"><strong>'+kda.kda
           +(kda.d===0?' PD':'')+'</strong><small style="display:block;color:#94a3b8">'+kda.k+'/'+kda.d+'/'+kda.a+'</small></span>':'')
         +'<span style="text-align:right;color:'+resCol+';font-size:.82rem;font-weight:800">'+resLabel
@@ -4712,7 +4750,7 @@ window._parsePlayerKDA=function(kdaStr,playerName){
     if(opener?.isConnected)opener.focus({preventScroll:true});
     opener=null;
   };
-  window.showChampionPickMatches=function(champ,rows,unit){openList(rows,champ+' 출전 기록',{},unit);};
+  window.showChampionPickMatches=function(champ,rows,unit,scope=''){openList(rows,champ+' 출전 기록'+scope,{},unit);};
   window.showPlayerMatches=function(player,year){open(player,year);};
   window.showPosMatches=function(player,pos){open(player,null,{pos:pos});};
   window.showPlayerChampMatches=function(player,champ,year){open(player,year,{champ:champ});};
