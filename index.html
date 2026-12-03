@@ -247,8 +247,8 @@ a.today-counter-champion:focus-visible{outline:2px solid #93c5fd;outline-offset:
 a.today-quick-champ:hover strong,a.today-quick-champ:focus-visible strong{text-decoration:underline;text-underline-offset:2px}
 a.today-quick-champ:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;border-radius:4px}
 .today-quick-champ small{color:#b2c4de;font-size:.7rem}
-.today-quick-champ .today-quick-matchup-stats{display:grid;justify-items:center;font-size:clamp(.58rem,3.8cqw,.7rem);line-height:1.35;white-space:nowrap}
-.today-quick-champ .today-quick-sample-low{color:#fcd897;font-weight:700}
+.today-counter-list .today-matchup-stats,.today-quick-champ .today-matchup-stats{display:grid;justify-items:center;color:#b2c4de;font-size:clamp(.58rem,3.8cqw,.7rem);line-height:1.35;white-space:nowrap}
+.today-matchup-sample-low{color:#fca5a5;font-weight:700}
 .today-quick-common{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;min-height:50px;margin-top:9px;padding:7px 8px;border-top:1px solid #554775;background:linear-gradient(90deg,#30264180,transparent 82%)}
 .today-quick-common .today-quick-champ{flex:0 0 auto;grid-auto-flow:column;align-items:center;gap:6px}
 .today-quick-common>strong{color:#dfd1ff;font-size:.76rem}
@@ -2953,11 +2953,26 @@ function todayMatchups(meta,champ,pos){
     return row.opponent===champ&&(!pos||row.position===pos);
   }):[];
 }
-function todayMatchupStat(row,champ,reliableMatches){
-  var stat=row.stats?.[champ];
-  if(!stat?.games)return '';
-  return '승률 '+(100*stat.wins/stat.games).toFixed(1)+'% · '+stat.games.toLocaleString()+'경기'
-    +(stat.games<reliableMatches?' · 표본 적음':'');
+function todayMatchupStats(stat,reliableMatches=50){
+  var games=stat?.games||0;
+  return {
+    rate:games&&Number.isFinite(stat.wins)?'승률 '+(100*stat.wins/games).toFixed(1)+'%':'승률 미확인',
+    sample:games?'상성 '+games.toLocaleString('ko-KR')+'경기':'상성 미확인',
+    lowSample:games>0&&games<reliableMatches
+  };
+}
+function renderTodayMatchupStats(stats,stacked=false){
+  var text=document.createElement(stacked?'small':'span');
+  if(stacked)text.className='today-matchup-stats';
+  var winRate=document.createElement('span');
+  winRate.textContent=stats.rate;
+  var games=document.createElement('span');
+  games.textContent=stats.sample;
+  if(stats.lowSample)games.className='today-matchup-sample-low';
+  text.append(winRate);
+  if(!stacked)text.append(' · ');
+  text.append(games);
+  return text;
 }
 function todayOpponentOptions(index,names,pos,player){
   var entries=new Map(), frequentGames=10;
@@ -3028,7 +3043,11 @@ function todayMatchHistoryLink(label,champ,items,unit){
   return link;
 }
 function todayPickEvidence(pick){
-  if(!pick.history)return todayEvidence(pick.evidence,pick.source);
+  if(!pick.history){
+    var evidence=todayEvidence(pick.evidence,pick.source);
+    if(pick.matchup)evidence.append(' · ',renderTodayMatchupStats(pick.matchup));
+    return evidence;
+  }
   var history=pick.history, detail=todayEvidence(history.before);
   detail.append(todayMatchHistoryLink(history.label,pick.champ,history.items,history.unit),history.after);
   return detail;
@@ -3059,8 +3078,7 @@ function appendTodayCounterList(container,row,meta){
     label.textContent=name;
     champion.append(icon,label);
     li.append(champion);
-    var stat=todayMatchupStat(row,name,meta.reliableMatches);
-    if(stat)li.append(todayEvidence(stat));
+    li.append(renderTodayMatchupStats(todayMatchupStats(row.stats?.[name],meta.reliableMatches),true));
     list.append(li);
   });
   container.append(list);
@@ -3087,9 +3105,8 @@ function recommendTodayWithMeta(index,meta,player,pos,opponent,mode,recent,rando
       return row.champions.map(function(champ){
         return {champ:champ,position:row.position,reasonType:'counter',opponent:opponent,
           evidence:context+' · '+matchPositionLabels[row.position]+' · 상대 '+opponent+' 상성 참고'
-            +(meta.counterMetric?' · '+meta.counterMetric+' 기준':'')
-            +(row.stats?.[champ]?' · '+champ+' '+todayMatchupStat(row,champ,meta.reliableMatches):''),
-          source:row.source};
+            +(meta.counterMetric?' · '+meta.counterMetric+' 기준':''),
+          matchup:todayMatchupStats(row.stats?.[champ],meta.reliableMatches),source:row.source};
       });
     });
     var positions=pos?[pos]:Object.keys(meta.positions);
@@ -3198,8 +3215,7 @@ function todayQuickPicks(index,meta){
       var counters=(matchup?.champions||[]).slice(0,3).map(function(champ){
         var stat=matchup.stats?.[champ];
         var games=stat?.games||0;
-        return {champ:champ,games:games,wins:stat?.wins,
-          lowSample:games>0&&games<reliableMatches};
+        return {champ:champ,games:games,wins:stat?.wins,...todayMatchupStats(stat,reliableMatches)};
       });
       return {champ:pick.champ,games:pick.games.size,items:[...pick.games.values()],counters:counters};
     });
@@ -3228,9 +3244,7 @@ function todayQuickChampion(name,role,size,{detail='',counter}={}){
   var url=todayPickGuideUrl(name,role);
   var champ=document.createElement(url?'a':'span');
   champ.className='today-quick-champ';
-  var rate=counter?.games&&Number.isFinite(counter.wins)?'승률 '+(100*counter.wins/counter.games).toFixed(1)+'%':'승률 미확인';
-  var sample=counter?.games?'상성 '+counter.games.toLocaleString('ko-KR')+'경기':'상성 미확인';
-  var stats=counter?rate+' · '+sample:detail;
+  var stats=counter?counter.rate+' · '+counter.sample:detail;
   if(url){
     champ.href=url;
     champ.target='_blank';
@@ -3241,19 +3255,11 @@ function todayQuickChampion(name,role,size,{detail='',counter}={}){
   label.className='today-quick-name';
   label.textContent=name;
   champ.append(todayPortrait(name,size),label);
-  if(stats){
+  if(counter){
+    champ.append(renderTodayMatchupStats(counter,true));
+  }else if(detail){
     var note=document.createElement('small');
-    if(counter){
-      note.className='today-quick-matchup-stats';
-      var winRate=document.createElement('span');
-      winRate.textContent=rate;
-      var games=document.createElement('span');
-      if(counter.lowSample)games.className='today-quick-sample-low';
-      games.textContent=sample;
-      note.append(winRate,games);
-    }else{
-      note.textContent=detail;
-    }
+    note.textContent=detail;
     champ.append(note);
   }
   return champ;
