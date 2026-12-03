@@ -167,18 +167,33 @@ th.sh.desc::after{content:' ▼';opacity:1}
 .match-list-rows{overflow-y:auto;min-height:0;overscroll-behavior:contain}
 .match-list-entry{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:10px;background:rgba(255,255,255,.03);border:1px solid #334155;border-radius:8px;color:#f1f5f9;font:inherit;cursor:pointer;margin-bottom:6px}
 .match-list-entry:hover,.match-list-entry:focus-visible{border-color:#818cf8}
-#today-pick-form,.today-pick-result{max-width:640px;margin-inline:auto}
+#today-pick-form,.today-pick-result,.today-counter-panel{max-width:640px;margin-inline:auto}
 #today-opponent-field[hidden]{display:none}
 .today-shuffle{margin:0;background:#6366f1;color:#fff;height:38px;padding:6px 18px}
 .today-pick-result:empty{display:none}
-.today-pick-result{margin-top:18px;background:#1e293b;border:1px solid #475569;border-radius:16px;padding:24px;text-align:center}
-.today-pick-result h2{margin:12px 0 8px;font-size:1.25rem;color:#e0e7ff}
-.today-pick-result p{margin:8px 0;color:#e2e8f0}
-.today-pick-result .today-evidence{font-size:.84rem;color:#cbd5e1}
-.today-pick-guide{display:inline-block;color:inherit;text-decoration:none;border-radius:8px}
-.today-pick-guide:hover h2,.today-pick-guide:focus-visible h2{text-decoration:underline}
+.today-pick-result{margin-top:18px;background:#1e293b;border:1px solid #475569;border-radius:16px;padding:clamp(16px,4vw,24px);text-align:center}
+.today-pick-title{margin:0 0 14px;font-size:1.25rem;color:#e0e7ff}
+.today-pick-champion{display:inline-grid;justify-items:center;gap:8px}
+.today-pick-name{font-size:1.2rem;font-weight:750;line-height:1.3;color:#f1f5f9}
+.today-pick-guide{color:inherit;text-decoration:none;border-radius:8px}
+.today-pick-guide:hover .today-pick-name,.today-pick-guide:focus-visible .today-pick-name{text-decoration:underline}
 .today-pick-guide:focus-visible{outline:2px solid #93c5fd;outline-offset:4px}
-.today-pick-source{display:inline-block;margin-top:4px;color:#93c5fd;font-size:.8rem}
+.today-pick-guide-hint{font-size:.81rem;color:#bacbff}
+.today-pick-bubble{position:relative;max-width:480px;margin:22px auto 0;padding:12px 16px;border:1px solid #515880;border-radius:12px;background:#2a3350;color:#f1f5f9;line-height:1.5}
+.today-pick-bubble::before{content:"";position:absolute;top:-6px;left:50%;width:10px;height:10px;transform:translateX(-50%) rotate(45deg);background:inherit;border-top:1px solid #515880;border-left:1px solid #515880}
+.today-pick-details{max-width:480px;margin:16px auto 0;padding-top:12px;border-top:1px solid #475569;text-align:left}
+.today-pick-details h3{margin:0 0 5px;color:#e0e7ff;font-size:.85rem}
+.today-evidence{margin:0;color:#cbd5e1;font-size:.84rem;line-height:1.55;overflow-wrap:anywhere}
+.today-pick-source{margin:6px 0 0;color:#cbd5e1;font-size:.8rem}
+.today-pick-source a{color:#93c5fd;text-underline-offset:2px}
+.today-pick-source a:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
+.today-counter-panel{margin-top:14px;padding:14px 16px;border:1px solid #475569;border-radius:12px;background:#182234}
+.today-counter-panel h2{margin:0 0 6px;font-size:1rem;color:#e0e7ff}
+.today-counter-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 12px}
+.today-counter-list li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:#e2e8f0;font-size:.85rem}
+.today-counter-list a{color:#e0e7ff;text-underline-offset:3px}
+.today-counter-group+.today-counter-group{margin-top:10px;padding-top:9px;border-top:1px solid #334155}
+.today-pick-warning h3{color:#fcd897}
 @media(max-width:480px){.match-list-panel{padding:14px}.match-list-entry{gap:5px;padding:8px}.match-list-filters{gap:5px}}
 </style>
 </head>
@@ -243,9 +258,10 @@ th.sh.desc::after{content:' ▼';opacity:1}
     <form id="today-pick-form" class="match-log-filters">
       <label>선수<select name="player"><option value="">선수 선택 안 함</option></select></label>
       <label>포지션<select name="position"><option value="">포지션 선택 안 함</option></select></label>
-      <label id="today-opponent-field" hidden>상대 챔피언<select name="opponent" disabled><option value="">상대 선택 안 함</option></select></label>
+      <label id="today-opponent-field" hidden>맞라인 상대 챔피언<select name="opponent" disabled><option value="">상대 선택 안 함</option></select></label>
       <button type="submit" class="roster-btn today-shuffle">🎲 셔플</button>
     </form>
+    <section id="today-counter-panel" class="today-counter-panel" aria-live="polite" hidden></section>
     <div id="today-pick-result" class="today-pick-result" role="status"></div>
   </div>
 </div>
@@ -2441,7 +2457,7 @@ function doFetch(){
     var _dummy=csv26,csvLog=results[3]||'',csvLog25=results[4]||'',csvLog24=results[5]||'',csvInsights=results[6]||'';
     var d6new=p26(csv26);
     var ka26=parseSeasonKda(csv26,7,8),ka25=parseSeasonKda(csv25,5,6),ka24=parseSeasonKda(csv24,5,6);
-    var d25new=p24(csv25);var d24new=p24(csv24);if(d25new&&d25new.length)d25=d25new;if(d24new&&d24new.length)d24=d24new;sortAllByTier();render(d6new,ka26,ka25,ka24);setTimeout(function(){document.querySelectorAll('[data-tyr]').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('[data-tyr]').forEach(function(b){b.classList.remove('act');});btn.classList.add('act');var y=btn.getAttribute('data-tyr');['all','26','25','24'].forEach(function(yr){var el=document.getElementById('tier-year-'+yr);if(el)el.style.display=y===yr?'block':'none';});});});},100);setTimeout(function(){document.querySelectorAll('[data-tyr]').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('[data-tyr]').forEach(function(b){b.classList.remove('act');});btn.classList.add('act');['all','26','25','24'].forEach(function(y){var el=document.getElementById('tier-year-'+y);if(el)el.style.display=btn.getAttribute('data-tyr')===y?'block':'none';});});}); },100);var logData=parseLogCSV(csvLog);try{var insightsData=parseInsightsCSV(csvInsights);window._insights=insightsData;initAllLogPages(logData,parseLogCSV(csvLog25),parseLogCSV(csvLog24));window._matchLog=insightsData.matchLog||[];window._posData=buildPosData(window._matchLog);document.getElementById('synergy-inner').innerHTML=renderSynergyPage(insightsData);document.getElementById('rivals-inner').innerHTML=renderRivalsPage(insightsData);document.getElementById('perf-tab-inner').innerHTML=renderPerfPage(insightsData);initMatchLogPage(insightsData);var fw=document.getElementById('form-widget');if(fw)fw.innerHTML=renderFormWidget(insightsData);
+    var d25new=p24(csv25);var d24new=p24(csv24);if(d25new&&d25new.length)d25=d25new;if(d24new&&d24new.length)d24=d24new;sortAllByTier();render(d6new,ka26,ka25,ka24);setTimeout(function(){document.querySelectorAll('[data-tyr]').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('[data-tyr]').forEach(function(b){b.classList.remove('act');});btn.classList.add('act');var y=btn.getAttribute('data-tyr');['all','26','25','24'].forEach(function(yr){var el=document.getElementById('tier-year-'+yr);if(el)el.style.display=y===yr?'block':'none';});});});},100);setTimeout(function(){document.querySelectorAll('[data-tyr]').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('[data-tyr]').forEach(function(b){b.classList.remove('act');});btn.classList.add('act');['all','26','25','24'].forEach(function(y){var el=document.getElementById('tier-year-'+y);if(el)el.style.display=btn.getAttribute('data-tyr')===y?'block':'none';});});}); },100);var logData=parseLogCSV(csvLog);try{var insightsData=parseInsightsCSV(csvInsights);window._insights=insightsData;initAllLogPages(logData,parseLogCSV(csvLog25),parseLogCSV(csvLog24));window._matchLog=insightsData.matchLog||[];document.dispatchEvent(new Event('match-log-updated'));window._posData=buildPosData(window._matchLog);document.getElementById('synergy-inner').innerHTML=renderSynergyPage(insightsData);document.getElementById('rivals-inner').innerHTML=renderRivalsPage(insightsData);document.getElementById('perf-tab-inner').innerHTML=renderPerfPage(insightsData);initMatchLogPage(insightsData);var fw=document.getElementById('form-widget');if(fw)fw.innerHTML=renderFormWidget(insightsData);
 // 레이더 스탯 계산 (insights + champData 모두 사용 가능한 시점)
 var log25P=parseLogCSV(csvLog25),log24P=parseLogCSV(csvLog24);
 var allLogAgg=aggregateLogs(logData,log25P,log24P);
@@ -2701,6 +2717,94 @@ function todayPickGuideUrl(champ,pos){
   var roles={T:'top',J:'jungle',M:'mid',B:'adc',S:'support'};
   return 'https://op.gg/ko/lol/champions/'+id.toLowerCase()+'/build'+(roles[pos]?'/'+roles[pos]:'');
 }
+function todayMatchups(meta,champ,pos){
+  return meta?meta.matchups.filter(function(row){
+    return row.opponent===champ&&(!pos||row.position===pos);
+  }):[];
+}
+function todayMatchupStat(row,champ,reliableMatches){
+  var stat=row.stats?.[champ];
+  if(!stat?.games)return '';
+  return '승률 '+(100*stat.wins/stat.games).toFixed(1)+'% · '+stat.games.toLocaleString()+'경기'
+    +(stat.games<reliableMatches?' · 표본 적음':'');
+}
+function todayOpponentOptions(index,names,pos){
+  var entries=new Map(), frequentGames=10;
+  function key(name){return champDataDragonId(name).toLowerCase()||name.replace(/\s/g,'');}
+  function ensure(name){
+    var id=key(name), entry=entries.get(id);
+    if(!entry){entry={name:name,games:new Set()};entries.set(id,entry);}
+    return entry;
+  }
+  names.forEach(ensure);
+  index.all.forEach(function(item){
+    if(!item.champ||(pos&&item.pos!==pos))return;
+    ensure(item.champ).games.add(item.idx);
+  });
+  return [...entries.values()].map(function(entry){
+    return {name:entry.name,games:entry.games.size,frequent:entry.games.size>=frequentGames};
+  }).sort(function(a,b){
+    return Number(b.frequent)-Number(a.frequent)
+      ||(a.frequent?b.games-a.games:0)||a.name.localeCompare(b.name,'ko');
+  });
+}
+function appendTodaySource(container,source,sourceName){
+  if(!source)return;
+  var credit=document.createElement('p');
+  credit.className='today-pick-source';
+  credit.textContent='출처 ';
+  var link=document.createElement('a');
+  link.href=source;
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  link.textContent=sourceName;
+  credit.append(link);
+  container.append(credit);
+}
+function appendTodayCounterList(container,row,meta){
+  var list=document.createElement('ul');
+  list.className='today-counter-list';
+  row.champions.forEach(function(name){
+    var li=document.createElement('li');
+    var icon=document.createElement('span');
+    icon.setAttribute('aria-hidden','true');
+    icon.innerHTML=champIcon(name,22);
+    var url=todayPickGuideUrl(name,row.position);
+    var label=document.createElement(url?'a':'span');
+    label.textContent=name;
+    if(url){
+      label.href=url;
+      label.target='_blank';
+      label.rel='noopener noreferrer';
+      label.setAttribute('aria-label',name+' OP.GG 공략 새 탭에서 열기');
+    }
+    li.append(icon,label);
+    var stat=todayMatchupStat(row,name,meta.reliableMatches);
+    if(stat){
+      var detail=document.createElement('span');
+      detail.className='today-evidence';
+      detail.textContent=stat;
+      li.append(detail);
+    }
+    list.append(li);
+  });
+  container.append(list);
+  appendTodaySource(container,row.source,meta.sourceName);
+}
+function todayRecordedRole(index,player,champ){
+  var id=champDataDragonId(champ);
+  var sources=[index.byPlayer.get(player)||[],index.all];
+  for(var matches of sources){
+    var counts=new Map();
+    matches.forEach(function(item){
+      if(item.pos&&item.champ&&(item.champ===champ||(id&&champDataDragonId(item.champ)===id))){
+        counts.set(item.pos,(counts.get(item.pos)||0)+1);
+      }
+    });
+    if(counts.size)return [...counts].sort(function(a,b){return b[1]-a[1];})[0][0];
+  }
+  return '';
+}
 function recommendTodayWithMeta(index,meta,player,pos,opponent,previous,random=Math.random){
   function draw(candidates,allowRepeat){
     var fresh=candidates.filter(function(item){return item.champ!==previous;});
@@ -2711,12 +2815,13 @@ function recommendTodayWithMeta(index,meta,player,pos,opponent,previous,random=M
   if(!meta)return recommendTodayPick(index,player,pos,previous,random);
   var context=meta.context+' · '+meta.patch+' 패치';
   if(opponent){
-    var counters=meta.matchups.filter(function(row){return row.opponent===opponent&&(!pos||row.position===pos);})
+    var counters=todayMatchups(meta,opponent,pos)
       .flatMap(function(row){
         return row.champions.map(function(champ){
           return {champ:champ,position:row.position,reason:'상대가 '+opponent+'라면, 이 매치업 카드 한 장 꺼내볼까요?',
             evidence:context+' · '+matchPositionLabels[row.position]+' · 상대 '+opponent+' 상성 참고'
-              +(meta.counterMetric?' · '+meta.counterMetric+' 기준':''),
+              +(meta.counterMetric?' · '+meta.counterMetric+' 기준':'')
+              +(row.stats?.[champ]?' · '+champ+' '+todayMatchupStat(row,champ,meta.reliableMatches):''),
             source:row.source,sourceName:meta.sourceName};
         });
       });
@@ -2751,20 +2856,50 @@ function initTodayPick(){
   var form=document.getElementById('today-pick-form'),result=document.getElementById('today-pick-result');
   var player=form.elements.player,pos=form.elements.position,opponent=form.elements.opponent,previous='';
   var opponentField=document.getElementById('today-opponent-field'),meta=null;
+  var counterPanel=document.getElementById('today-counter-panel'), roster=[];
   ALL.forEach(function(name){player.add(new Option(name,name));});
   Object.entries(matchPositionLabels).forEach(function(pair){pos.add(new Option(pair[1],pair[0]));});
 
   function updateOpponents(){
     var value=opponent.value;
-    var names=meta?[...new Set(meta.matchups.filter(function(row){
-      return !pos.value||row.position===pos.value;
-    }).map(function(row){return row.opponent;}))]:[];
-    names.sort(function(a,b){return a.localeCompare(b,'ko');});
+    var options=todayOpponentOptions(getMatchAppearances(),roster.concat(Object.keys(CHAMP_EN)),pos.value);
     opponent.replaceChildren(new Option('상대 선택 안 함',''));
-    names.forEach(function(name){opponent.add(new Option(name,name));});
-    opponent.value=names.includes(value)?value:'';
-    opponent.disabled=!names.length;
-    opponentField.hidden=!names.length;
+    options.forEach(function(entry){
+      var tag=entry.frequent?' · 자주 등장 ('+entry.games+'경기)':'';
+      opponent.add(new Option(entry.name+tag,entry.name));
+    });
+    var oldId=value&&champDataDragonId(value);
+    var selected=options.find(function(entry){
+      return entry.name===value||(oldId&&champDataDragonId(entry.name)===oldId);
+    });
+    opponent.value=selected?selected.name:'';
+    opponent.disabled=!options.length;
+    opponentField.hidden=!options.length;
+    updateCounterPanel();
+  }
+  function updateCounterPanel(){
+    var rows=todayMatchups(meta,opponent.value,pos.value);
+    counterPanel.replaceChildren();
+    counterPanel.hidden=!opponent.value;
+    if(!opponent.value)return;
+    var title=document.createElement('h2');
+    title.textContent=opponent.value+' 상대 카운터 추천';
+    counterPanel.append(title);
+    var context=document.createElement('p');
+    context.className='today-evidence';
+    context.textContent=rows.length?meta.patch+' 패치 · 카운터 챔피언 기준 승률'
+      :'이 챔피언의 '+(pos.value?matchPositionLabels[pos.value]+' ':'')+'카운터 통계가 아직 없습니다.';
+    counterPanel.append(context);
+    rows.forEach(function(row){
+      var group=document.createElement('div');
+      group.className='today-counter-group';
+      var role=document.createElement('p');
+      role.className='today-evidence';
+      role.textContent=matchPositionLabels[row.position];
+      group.append(role);
+      appendTodayCounterList(group,row,meta);
+      counterPanel.append(group);
+    });
   }
   function fetchJson(url){
     return fetch(url).then(function(response){
@@ -2775,12 +2910,15 @@ function initTodayPick(){
   Promise.all([fetchJson('./today-pick-meta.json'),fetchJson('https://ddragon.leagueoflegends.com/realms/kr.json')])
     .then(function(pair){
       var data=pair[0],live=pair[1];
-      if(data.realmPatch!==String(live.v).split('.').slice(0,2).join('.'))return;
-      meta=data;
+      roster=data.champions||data.matchups.map(function(row){return row.opponent;});
+      if(data.realmPatch===String(live.v).split('.').slice(0,2).join('.'))meta=data;
       updateOpponents();
     }).catch(function(){ /* 내전 기록 셔플은 계속 사용할 수 있다. */ });
 
+  updateOpponents();
+  document.addEventListener('match-log-updated',updateOpponents);
   pos.addEventListener('change',updateOpponents);
+  opponent.addEventListener('change',updateCounterPanel);
   form.addEventListener('change',function(){previous='';result.replaceChildren();});
   form.addEventListener('submit',function(event){
     event.preventDefault();
@@ -2792,41 +2930,65 @@ function initTodayPick(){
       return;
     }
     previous=pick.champ;
-    var picture=document.createElement('div');
-    picture.innerHTML=champIcon(pick.champ,76);
     var title=document.createElement('h2');
-    title.textContent='오늘은 너다! — '+pick.champ;
+    title.className='today-pick-title';
+    title.textContent='오늘은 너다!';
+
     var guideUrl=todayPickGuideUrl(pick.champ,pick.position||pos.value);
+    var champion=document.createElement(guideUrl?'a':'div');
+    champion.className='today-pick-champion';
+    var picture=document.createElement('span');
+    picture.setAttribute('aria-hidden','true');
+    picture.innerHTML=champIcon(pick.champ,76);
+    var name=document.createElement('span');
+    name.className='today-pick-name';
+    name.textContent=pick.champ;
+    champion.append(picture,name);
     if(guideUrl){
-      var guide=document.createElement('a');
-      guide.className='today-pick-guide';
-      guide.href=guideUrl;
-      guide.target='_blank';
-      guide.rel='noopener noreferrer';
-      guide.setAttribute('aria-label',pick.champ+' OP.GG 공략 보기 (새 탭)');
-      var arrow=document.createElement('span');
-      arrow.setAttribute('aria-hidden','true');
-      arrow.textContent=' ↗';
-      title.append(arrow);
-      guide.append(picture,title);
-      result.append(guide);
-    }else{
-      result.append(picture,title);
+      champion.classList.add('today-pick-guide');
+      champion.href=guideUrl;
+      champion.target='_blank';
+      champion.rel='noopener noreferrer';
+      champion.setAttribute('aria-label',pick.champ+' OP.GG 공략 새 탭에서 열기');
+      var hint=document.createElement('span');
+      hint.className='today-pick-guide-hint';
+      hint.textContent='초상화·이름을 눌러 OP.GG 공략 보기 ↗';
+      champion.append(hint);
     }
+
     var reason=document.createElement('p');
+    reason.className='today-pick-bubble';
     reason.textContent=pick.reason;
+    var details=document.createElement('section');
+    details.className='today-pick-details';
+    var detailsTitle=document.createElement('h3');
+    detailsTitle.textContent='자료 및 통계';
     var evidence=document.createElement('p');
     evidence.className='today-evidence';
     evidence.textContent=pick.evidence;
-    result.append(reason,evidence);
-    if(pick.source){
-      var link=document.createElement('a');
-      link.className='today-pick-source';
-      link.href=pick.source;
-      link.target='_blank';
-      link.rel='noopener noreferrer';
-      link.textContent=pick.sourceName+' 원문 보기 ↗';
-      result.append(link);
+    details.append(detailsTitle,evidence);
+    appendTodaySource(details,pick.source,pick.sourceName);
+    result.append(title,champion,reason,details);
+
+    if(meta){
+      var warningRole=pick.position||pos.value||todayRecordedRole(index,player.value,pick.champ);
+      var pickId=champDataDragonId(pick.champ);
+      var warning=meta.matchups.find(function(row){
+        return row.position===warningRole&&(row.opponent===pick.champ||
+          (pickId&&champDataDragonId(row.opponent)===pickId));
+      });
+      if(warning){
+        var caution=document.createElement('section');
+        caution.className='today-pick-details today-pick-warning';
+        var warningTitle=document.createElement('h3');
+        warningTitle.textContent='이 챔피언은 조심하세요!';
+        var warningContext=document.createElement('p');
+        warningContext.className='today-evidence';
+        warningContext.textContent=meta.patch+' 패치 · '+matchPositionLabels[warningRole]+' · 상대 챔피언 기준 승률';
+        caution.append(warningTitle,warningContext);
+        appendTodayCounterList(caution,warning,meta);
+        result.append(caution);
+      }
     }
   });
 }

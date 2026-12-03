@@ -25,8 +25,15 @@ POSITION_IDS = {'T': 1, 'J': 2, 'M': 3, 'B': 4, 'S': 5}
 LANE_LABELS = {'T': '탑', 'J': '정글', 'M': '미드', 'B': '원딜', 'S': '서폿'}
 RANKED_QUEUES = 420440
 PLATINUM_PLUS = 3
-MIN_MATCHES = 50
-MAX_POSITION_PLAY_RANK = 35
+RELIABLE_MATCHES = 50
+SAMPLED_PLAY_RANK = 8
+HOUSE_OPPONENTS = {
+    'T': ('세트', '잭스'),
+    'J': ('나피리', '워윅'),
+    'M': ('럭스', '아칼리'),
+    'B': ('미스 포츈', '애쉬'),
+    'S': ('럭스', '세라핀'),
+}
 KST = timezone(timedelta(hours=9))
 
 
@@ -86,30 +93,45 @@ def checked_stats(data, patch_id):
     return data['stats']
 
 
-def counter_picks(rows, role, opponent, champion, names_by_id, popular):
-    opponent_id = int(champion['key'])
+def matchup_shortlists(rows, champions_by_id):
+    by_position = {position: role for role, position in POSITION_IDS.items()}
     candidates = {}
     for row in rows:
-        candidate_id = row['vsChampionId']
-        if row['championId'] != opponent_id or row['positionId'] != POSITION_IDS[role]:
+        position, champion_id, opponent_id = row['positionId'], row['championId'], row['vsChampionId']
+        if (position not in by_position or champion_id not in champions_by_id or champion_id == opponent_id
+                or opponent_id not in champions_by_id):
             continue
-        if (candidate_id == opponent_id or candidate_id not in names_by_id
-                or (POSITION_IDS[role], candidate_id) not in popular):
-            continue
-        games, opponent_wins = row['plays'], row['wins']
-        if games >= MIN_MATCHES and 0 <= opponent_wins < games / 2:
-            # Pull small samples toward 50% before ranking the candidate's win rate.
-            candidates[names_by_id[candidate_id]] = ((games - opponent_wins + 10) / (games + 20), games)
-    if len(candidates) < 2:
-        raise ValueError(f'PORO.GG returned fewer than two counters with sufficient games: {opponent}/{role}')
-    ranked = sorted(candidates, key=lambda name: (candidates[name], name), reverse=True)
-    return sorted(ranked[:2])
+        games, wins = row['plays'], row['wins']
+        if games > 0 and 0 <= wins < games / 2:
+            # Each source payload includes both directions of the matchup.
+            candidates.setdefault((position, champion_id), {})[opponent_id] = (games - wins, games)
+
+    matchups = []
+    for (position, champion_id), threats in sorted(candidates.items()):
+        role = by_position[position]
+        champion = champions_by_id[champion_id]
+        # Pull small samples toward 50% when ranking candidates.
+        ranked = sorted(threats, key=lambda cid: (
+            threats[cid][1] >= RELIABLE_MATCHES,
+            (threats[cid][0] + 10) / (threats[cid][1] + 20), threats[cid][1], cid
+        ), reverse=True)
+        selected = {champions_by_id[cid]['name']: threats[cid] for cid in ranked[:2]}
+        names = sorted(selected)
+        matchups.append({
+            'position': role,
+            'opponent': champion['name'],
+            'champions': names,
+            'source': f"{BASE}/champions/{champion['id'].lower()}/sr/{LANES[role]}?{QUERY}",
+            'stats': {name: {'wins': selected[name][0], 'games': selected[name][1]} for name in names},
+        })
+    return matchups
 
 
 def candidate_set(data):
     return (data['realmPatch'],
             {role: set(row['champions']) for role, row in data['positions'].items()},
-            {(row['position'], row['opponent']): set(row['champions']) for row in data['matchups']})
+            {(row['position'], row['opponent']): set(row['champions']) for row in data['matchups']},
+            set(data.get('champions', [])))
 
 
 def refresh(current):
@@ -121,7 +143,7 @@ def refresh(current):
     patch_id = 100 * major + minor
     champions = json.loads(fetch(f'{CDN}/cdn/{version}/data/ko_KR/champion.json'))['data']
     by_name = {champion_key(champ['name']): champ for champ in champions.values()}
-    names_by_id = {int(champ['key']): champ['name'] for champ in champions.values()}
+    champions_by_id = {int(champ['key']): champ for champ in champions.values()}
     robots = robots_for(BASE)
     stats_robots = robots_for(STATS)
     home_url = f'{BASE}/?{QUERY}'
@@ -136,32 +158,39 @@ def refresh(current):
     if not stats_robots.can_fetch(BOT, tier_url):
         raise ValueError(f'PORO.GG stats robots.txt disallows {tier_url}')
     tier_rows = checked_stats(json.loads(fetch(tier_url))['championTier'], patch_id)
-    popular = {(row['positionId'], row['championId']) for row in tier_rows
-               if 1 <= row['playRank'] <= MAX_POSITION_PLAY_RANK}
+    seed_ids = {int(by_name[champion_key(name)]['key'])
+                for names in HOUSE_OPPONENTS.values() for name in names}
+    seed_ids.update(row['championId'] for row in tier_rows
+                    if row['positionId'] in POSITION_IDS.values() and 1 <= row['playRank'] <= SAMPLED_PLAY_RANK)
+    seed_ids.update(int(by_name[champion_key(name)]['key'])
+                    for row in positions.values() for name in row['champions'])
 
-    matchups = []
-    stats_by_champion = {}
-    for pair in current['matchups']:
-        role, opponent = pair['position'], pair['opponent']
-        champion = by_name[champion_key(opponent)]
-        slug = champion['id'].lower()
-        url = f'{BASE}/champions/{slug}/sr/{LANES[role]}?{QUERY}'
-        if not robots.can_fetch(BOT, url):
-            raise ValueError(f'PORO.GG robots.txt disallows {url}')
-        if slug not in stats_by_champion:
-            stats_url = f'{STATS}/api/v1/champion-stats/counters/kr/{RANKED_QUEUES}/{slug}?{stats_query}'
-            if not stats_robots.can_fetch(BOT, stats_url):
-                raise ValueError(f'PORO.GG stats robots.txt disallows {stats_url}')
-            time.sleep(2)
-            payload = json.loads(fetch(stats_url))
-            stats_by_champion[slug] = checked_stats(payload['championCounter'], patch_id)
-        candidates = counter_picks(stats_by_champion[slug], role, opponent, champion, names_by_id, popular)
-        matchups.append({'position': role, 'opponent': opponent, 'champions': candidates, 'source': url})
-        print(f'{LANE_LABELS[role]} {opponent}: {", ".join(candidates)}', flush=True)
+    rows_by_matchup = {}
+    for cid in sorted(seed_ids):
+        slug = champions_by_id[cid]['id'].lower()
+        stats_url = f'{STATS}/api/v1/champion-stats/counters/kr/{RANKED_QUEUES}/{slug}?{stats_query}'
+        if not stats_robots.can_fetch(BOT, stats_url):
+            raise ValueError(f'PORO.GG stats robots.txt disallows {stats_url}')
+        time.sleep(1)
+        payload = json.loads(fetch(stats_url))
+        rows = checked_stats(payload['championCounter'], patch_id)
+        for row in rows:
+            key = (row['positionId'], row['championId'], row['vsChampionId'])
+            if key not in rows_by_matchup or row['championId'] == cid:
+                rows_by_matchup[key] = row
+
+    matchups = matchup_shortlists(rows_by_matchup.values(), champions_by_id)
+    matchups = [row for row in matchups if robots.can_fetch(BOT, row['source'])]
+    counts = {role: sum(row['position'] == role for row in matchups) for role in LANES}
+    if min(counts.values()) < 2:
+        raise ValueError(f'PORO.GG has too few qualifying matchups for a position: {counts}')
+    print(', '.join(f'{LANE_LABELS[role]} {count}' for role, count in counts.items()), flush=True)
 
     return {**current, 'patch': patch, 'realmPatch': realm_patch,
             'reviewedAt': datetime.now(KST).date().isoformat(), 'sourceName': 'PORO.GG',
-            'counterMetric': f'플래티넘+ 맞라인 승률 · {MIN_MATCHES}경기 이상',
+            'opponentSelection': '한국어 챔피언 목록 전체',
+            'counterMetric': '플래티넘+ 맞라인 승률', 'reliableMatches': RELIABLE_MATCHES,
+            'champions': sorted(champ['name'] for champ in champions.values()),
             'positions': positions, 'matchups': matchups}
 
 
