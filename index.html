@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
-<title>런치롤탐 리더보드 2024-2026</title>
+<title>런치롤탐 리더보드</title>
 <style>
 html{font-size:18px;overflow-y:scroll}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -16,53 +16,66 @@ body{background:#0f172a;color:#f1f5f9;font-family:'Pretendard','Segoe UI',system
 .hero-home:hover{filter:brightness(1.15)}
 .hero-home:focus-visible{outline:2px solid #a78bfa;outline-offset:5px}
 .hero p{color:#94a3b8;font-size:1rem}
+.hero .since{white-space:nowrap}
 .sbar{background:#1e293b;border-bottom:1px solid #334155;padding:8px 20px;text-align:center;font-size:.85rem}
 .sok{color:#4ade80}.sld{color:#fbbf24}.ser{color:#f87171}
+.status-retry{margin-inline-start:8px;padding:3px 8px;border:1px solid #64748b;border-radius:6px;background:transparent;color:#bfdbfe;font:inherit;cursor:pointer}
+.data-notice{padding:12px 14px;margin-bottom:12px;border-left:3px solid #fbbf24;background:#1e293b;color:#e2e8f0;font-size:.8rem;line-height:1.6}
+.action-text{padding:0;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;text-align:inherit}
+.action-text:hover,.action-text:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.action-text:focus-visible,[role="button"]:focus-visible,tr[tabindex]:focus-visible,.roster-chk:focus-within{outline:2px solid #93c5fd;outline-offset:-2px}
 .tabs{display:flex;background:#1e293b;border-bottom:1px solid #334155;overflow-x:auto}
 .tb{padding:13px 24px;cursor:pointer;color:#94a3b8;font-size:1rem;font-weight:600;border:none;background:none;transition:.2s;white-space:nowrap;border-bottom:3px solid transparent}
 .tb.act{color:#818cf8;border-bottom-color:#818cf8}.tb:hover{color:#f1f5f9}
 /* 그룹핑 탭 바 — 전 탭 상시 노출(원클릭), 중앙 정렬 */
 .tabs-wrap{display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;gap:10px;background:#1e293b;border-bottom:1px solid #334155;padding:14px 16px}
-.tab-group{display:flex;flex-direction:column;align-items:center;padding:9px 14px 8px;background:rgba(255,255,255,.025);border:1px solid rgba(51,65,85,.6);border-radius:10px;transition:.2s}
+.tab-group{display:flex;min-width:0;max-width:100%;flex-direction:column;align-items:center;padding:9px 14px 8px;background:rgba(255,255,255,.025);border:1px solid rgba(51,65,85,.6);border-radius:10px;transition:.2s}
 .tab-group.act{background:rgba(192,132,252,.06);border-color:rgba(192,132,252,.35)}
 .tgl{font-size:.62rem;font-weight:700;color:#64748b;letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px;white-space:nowrap}
 .tab-group.act .tgl{color:#c084fc}
-.tgb{display:flex;gap:2px}
+.tgb{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
 .tgb .tb{padding:6px 11px;font-size:.86rem;border:none;border-radius:6px;border-bottom:none}
 .tgb .tb.act{background:rgba(129,140,248,.14)}
 .tgb .tb:hover{background:rgba(129,140,248,.07)}
-@media (max-width:640px){.tab-group{padding:7px 8px 6px}.tgb .tb{padding:6px 8px;font-size:.8rem}}
+@media (max-width:640px){
+  .hero{padding:17px 12px 13px}
+  .hero p{font-size:.8rem}
+  .tabs-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:5px;padding:7px 8px}
+  .tab-group{align-items:stretch;padding:4px 3px}
+  .tab-group:last-child{grid-column:1/-1}
+  .tgl{margin-bottom:2px;text-align:center}
+  .tgb{gap:0}
+  .tgb .tb{padding:5px 3px;font-size:.69rem;line-height:1.2}
+}
 .ct{max-width:1200px;margin:0 auto;padding:20px 14px}
 .pn{display:none}.pn.act{display:block}
 .yt{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
 #form-widget:not(:empty){margin-bottom:17px;padding-bottom:17px;border-bottom:1px solid #334155}
-.lb-form-board{padding:14px clamp(12px,2vw,18px) 13px;border:1px solid #40526d;border-radius:12px;background:radial-gradient(circle,#91a7ce17 1px,transparent 1.5px) 0 0/7px 7px,linear-gradient(125deg,#192437,#111827 72%)}
+.lb-form-board{padding:14px clamp(12px,2vw,18px) 13px;border:1px solid #40526d;border-radius:12px;background:linear-gradient(145deg,#1d283c,#151f31 65%)}
 .lb-form-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid #40506b}
 .lb-form-head h2{margin:0;font-size:1.02rem;color:#eef2ff;line-height:1.2}
 .lb-form-head p,.lb-form-empty{margin:0;font-size:.72rem;color:#a3b4ce}
-.lb-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.lb-form-col{min-width:0;padding:0 14px}
-.lb-form-col:first-child{padding-left:0}
-.lb-form-col:last-child{padding-right:0}
-.lb-form-col+.lb-form-col{border-inline-start:1px solid #35445e}
+.lb-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lb-form-col{min-width:0;padding:0 6px}
 .lb-form-col--mom{--form-accent:#fbbf24}
 .lb-form-col--special{--form-accent:#7cb7ff}
 .lb-form-col--spirit{--form-accent:#f68ac2}
-.lb-form-col h3{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:0 0 5px;color:var(--form-accent);font-size:.81rem}
-.lb-form-col h3 small{color:#a3b4ce;font-size:.68rem;font-weight:500}
+.lb-form-col h3{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:34px;margin:0 0 5px;padding:5px 8px;border-inline-start:3px solid var(--form-accent);border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--form-accent) 13%,#182234),#182234);color:var(--form-accent);font-size:.82rem}
+.lb-form-col h3 small{flex:0 0 auto;color:#b7c5db;font-size:.65rem;font-weight:650}
 .lb-form-list{list-style:none;margin:0;padding:0}
-.lb-form-row{display:flex;align-items:center;gap:8px;min-height:28px}
+.lb-form-row{display:grid;grid-template-columns:24px minmax(0,1fr) 47px;align-items:center;gap:8px;height:30px;padding-inline:8px}
 .lb-form-row+.lb-form-row{border-top:1px solid #3a486160}
 .lb-form-player{flex:1;min-width:0;border:0;padding:3px 0;background:none;color:#edf2fb;font:inherit;font-size:.78rem;font-weight:700;text-align:left;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;cursor:pointer}
 .lb-form-player:hover{text-decoration:underline;text-underline-offset:2px}
 .lb-form-player:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;border-radius:3px}
 .lb-form-count{margin-left:auto;color:var(--form-accent);font-size:.97rem;font-weight:850;font-variant-numeric:tabular-nums;line-height:1;text-shadow:0 0 9px color-mix(in srgb,var(--form-accent) 40%,transparent)}
 .lb-form-count small{font-size:.64em;font-weight:650}
+.lb-form-count>.match-date-link{color:inherit;font:inherit;text-shadow:inherit;text-decoration-color:currentColor;text-underline-offset:3px}
+.lb-form-count>.match-date-link:focus-visible{outline:2px solid #93c5fd;outline-offset:3px;border-radius:3px}
 .lb-form-row.is-empty{opacity:.48}
 @media(max-width:640px){
   .lb-form-grid{grid-template-columns:minmax(0,1fr);gap:9px}
   .lb-form-col{padding:0}
-  .lb-form-col+.lb-form-col{padding-top:8px;border-inline-start:0;border-top:1px solid #35445e}
 }
 .yb2{padding:7px 16px;border-radius:20px;border:1.5px solid #334155;background:none;color:#94a3b8;cursor:pointer;font-size:.9rem;font-weight:600;transition:.2s}
 .yb2.act{border-color:#818cf8;color:#818cf8;background:rgba(129,140,248,.1)}
@@ -171,10 +184,22 @@ th.sh.desc::after{content:' ▼';opacity:1}
 .aw-tag:hover{opacity:1;transform:scale(1.12)}
 .tab-sep{width:1px;background:rgba(51,65,85,.9);margin:5px 4px;flex-shrink:0;align-self:stretch}
 /* 대진표 페이지 */
-.roster-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+.roster-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:20px}
+.roster-toolbar,.roster-result-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.roster-toolbar{margin-bottom:10px}
 .roster-chk{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#1e293b;border-radius:10px;border:1.5px solid #334155;cursor:pointer;transition:.15s;user-select:none}
 .roster-chk:hover{border-color:#818cf8}.roster-chk.selected{border-color:#818cf8;background:rgba(129,140,248,.1)}
-.roster-chk input{display:none}
+.roster-chk input{position:absolute;inline-size:1px;block-size:1px;opacity:0}
+.roster-roles{font-size:.66rem;color:#94a3b8;overflow-wrap:anywhere}
+.roster-table-scroll,.awards-table-scroll{overflow-x:auto}
+.roster-btn:disabled{opacity:.55;cursor:default}
+@media(max-width:760px){.roster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){
+  .roster-chk{padding:8px 6px;gap:4px}
+  .roster-toolbar #roster-count{flex-basis:100%;margin-left:0!important}
+  .roster-table{min-width:290px}
+  .roster-table td{padding:8px 6px!important}
+}
 .roster-table{width:100%;border-collapse:collapse;font-size:.92rem}
 .roster-table td{padding:11px 14px;border-bottom:1px solid rgba(51,65,85,.3)}
 .roster-table tr:hover td{background:rgba(129,140,248,.04)}
@@ -191,6 +216,8 @@ th.sh.desc::after{content:' ▼';opacity:1}
 #g-tooltip{display:none;position:fixed;background:#1e293b;border:1.5px solid #818cf8;border-radius:10px;padding:14px 16px;font-size:.8rem;color:#f1f5f9;z-index:9999;max-width:380px;line-height:1.9;box-shadow:0 8px 24px rgba(0,0,0,.6)}
 
 .match-list-panel{display:flex;flex-direction:column;background:#1e293b;border-radius:16px;max-width:560px;width:100%;max-height:85vh;max-height:85dvh;overflow:hidden;padding:20px;position:relative;border:1px solid #334155;box-shadow:0 24px 64px rgba(0,0,0,.7)}
+.match-list-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin-top:3px;font-size:.72rem;color:#b9c8df}
+.match-list-pair span{min-width:0;overflow-wrap:anywhere}
 .match-list-heading{font-size:1.05rem;margin:0 38px 12px 0}
 .match-list-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
 .match-list-filters label{display:grid;gap:3px;min-width:0;font-size:.72rem;color:#cbd5e1}
@@ -198,6 +225,22 @@ th.sh.desc::after{content:' ▼';opacity:1}
 .match-list-filters:has(label[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
 .match-list-filters select,#today-pick-form select{min-width:0;width:100%;height:38px;border:1px solid #475569;border-radius:8px;padding:4px 7px;background:#0f172a;color:#f1f5f9;font:inherit;color-scheme:dark}
 .match-list-summary{margin-bottom:8px;color:#94a3b8;font-size:.73rem}
+.match-list-coverage{margin-bottom:8px;color:#fcdba3;font-size:.73rem;line-height:1.5}
+.method-details{margin-bottom:16px;border:1px solid #334155;border-radius:12px;background:#1e293b}
+.method-details summary{padding:12px 16px;color:#c4b5fd;cursor:pointer;font-size:.85rem;font-weight:800}
+.method-details>div{padding:0 16px 14px}
+.tier-definitions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:8px}
+.today-quick-source{font-size:.65rem;color:#93c5fd;text-underline-offset:2px}
+.today-meta-status{grid-column:1/-1;color:#fcdba3;font-size:.75rem}
+.log-more{display:block;margin:0 auto 20px}
+.log-more[hidden]{display:none}
+.footer-motto{font-size:clamp(.72rem,3.2vw,1rem);font-weight:700;color:#f1f5f9;letter-spacing:.5px;margin-bottom:8px;font-style:italic;text-wrap:balance}
+.match-detail-panel{overflow-x:auto;max-height:88dvh!important}
+@media(max-width:640px){.match-detail-panel{padding:18px 12px!important}}
+@media(max-width:480px){.match-log-row{padding:10px!important;gap:6px!important}
+  .match-log-lineups{flex-basis:100%!important;min-width:0!important;justify-content:flex-start;flex-wrap:wrap}
+  .match-log-lineups img{width:18px!important;height:18px!important}}
+#g-tooltip{max-width:min(380px,calc(100vw - 24px))}
 .match-list-rows{overflow-y:auto;min-height:0;overscroll-behavior:contain}
 .match-list-entry{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:10px;background:rgba(255,255,255,.03);border:1px solid #334155;border-radius:8px;color:#f1f5f9;font:inherit;cursor:pointer;margin-bottom:6px}
 .match-list-entry:hover,.match-list-entry:focus-visible{border-color:#818cf8}
@@ -306,7 +349,7 @@ a.today-quick-champ:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;b
 </style>
 </head>
 <body>
-<div class="hero"><h1><a href="./" id="hero-home" class="hero-home" aria-label="런치롤탐 리더보드 홈">런치롤탐 리더보드</a></h1><p>사내 League of Legends 내전 통계 · Since 2024</p></div><div class="sbar" id="status"><span class="sld">⏳ 로딩 중...</span></div>
+<div class="hero"><h1><a href="./" id="hero-home" class="hero-home" aria-label="런치롤탐 리더보드 홈">런치롤탐 리더보드</a></h1><p>사내 League of Legends 내전 통계 · <span class="since">Since 2024</span></p></div><div class="sbar" id="status"><span role="status" class="sld">경기 기록 불러오는 중…</span></div>
 <div class="tabs-wrap">
   <div class="tab-group act">
     <div class="tgl">🥇 랭킹</div>
@@ -349,7 +392,7 @@ a.today-quick-champ:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;b
   </div>
 </div>
 <div class="ct">
-  <div id="lb" class="pn act"><div id="form-widget"></div><div class="yt"><button class="yb2 act" data-yr="6">2026년</button><button class="yb2" data-yr="5">2025년</button><button class="yb2" data-yr="4">2024년</button><button class="yb2" data-yr="a">🌐 3년 종합</button></div><div id="lb-inner"><div class="spinner">⏳ 로딩 중...</div></div></div>
+  <div id="lb" class="pn act"><div id="form-widget"></div><div class="yt" id="lb-seasons"></div><div id="lb-inner"><div class="spinner">⏳ 로딩 중...</div></div></div>
   <div id="poslb" class="pn"><div id="poslb-inner"><div class="spinner">⏳ 데이터 로딩 중...</div></div></div>
   <div id="ptier" class="pn"><div id="ptier-inner"><div class="spinner">⏳ 2026 데이터 로딩 중...</div></div></div>
   <div id="cards" class="pn"><div class="cg" id="cards-inner"></div></div>
@@ -386,6 +429,7 @@ a.today-quick-champ:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;b
             <button type="submit" class="roster-btn today-shuffle">🎲 셔플</button>
             <button type="reset" class="roster-btn today-reset">리셋</button>
           </div>
+          <p id="today-meta-status" class="today-meta-status" role="status" hidden></p>
         </form>
         <div id="today-pick-result" class="today-pick-result" role="status">
           <div class="today-pick-empty">
@@ -407,6 +451,20 @@ a.today-quick-champ:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;b
 var d24=[{"name":"jhgogo","games":98,"kda":3.2,"wins":58,"losses":40,"winRate":59.18,"score":1540},{"name":"푱푱이형","games":91,"kda":3.02,"wins":51,"losses":40,"winRate":56.04,"score":1330},{"name":"머터리1","games":97,"kda":1.27,"wins":46,"losses":51,"winRate":47.42,"score":850},{"name":"찰스킹","games":27,"kda":2.13,"wins":11,"losses":16,"winRate":40.74,"score":850},{"name":"kulkyuni","games":87,"kda":1.96,"wins":34,"losses":53,"winRate":39.08,"score":430},{"name":"xoxo","games":69,"kda":3.03,"wins":30,"losses":39,"winRate":43.48,"score":730},{"name":"정봉이22","games":79,"kda":2.59,"wins":36,"losses":43,"winRate":45.57,"score":790},{"name":"Red레몬","games":91,"kda":2.31,"wins":47,"losses":44,"winRate":51.65,"score":1090},{"name":"voskresni","games":64,"kda":2.49,"wins":36,"losses":28,"winRate":56.25,"score":1240},{"name":"우주최강승원","games":82,"kda":3.53,"wins":46,"losses":36,"winRate":56.1,"score":1300},{"name":"아몰랑 해줘","games":96,"kda":4.05,"wins":49,"losses":47,"winRate":51.04,"score":1060},{"name":"땡큐맨","games":94,"kda":1.04,"wins":39,"losses":55,"winRate":41.49,"score":520}];
 var d25=[{"name":"jhgogo","games":96,"kda":3.78,"wins":65,"losses":31,"winRate":67.71,"score":2020},{"name":"푱푱이형","games":84,"kda":2.89,"wins":41,"losses":43,"winRate":48.81,"score":940},{"name":"머터리1","games":92,"kda":1.37,"wins":39,"losses":53,"winRate":42.39,"score":580},{"name":"찰스킹","games":15,"kda":2.52,"wins":8,"losses":7,"winRate":53.33,"score":1030},{"name":"kulkyuni","games":92,"kda":2.58,"wins":47,"losses":45,"winRate":51.09,"score":1060},{"name":"xoxo","games":86,"kda":2.28,"wins":37,"losses":49,"winRate":43.02,"score":760},{"name":"정봉이22","games":86,"kda":2.49,"wins":41,"losses":45,"winRate":47.67,"score":880},{"name":"Red레몬","games":86,"kda":2.24,"wins":42,"losses":44,"winRate":48.84,"score":940},{"name":"voskresni","games":52,"kda":2.55,"wins":24,"losses":28,"winRate":46.15,"score":880},{"name":"우주최강승원","games":81,"kda":3.54,"wins":44,"losses":37,"winRate":54.32,"score":1210},{"name":"아몰랑 해줘","games":92,"kda":3.54,"wins":46,"losses":46,"winRate":50,"score":1000},{"name":"땡큐맨","games":85,"kda":1.73,"wins":40,"losses":45,"winRate":47.06,"score":850}];
 var AN={"우주최강승원":{"t":"S","ch":"트페, 사일러스, 럼블","r":"절대 무력","p":"TOP/MID/JG/AD/SUP"},"jhgogo":{"t":"S","ch":"스웨인, 오른, 쉔","r":"총사령관","p":"TOP/MID/JG/AD/SUP"},"xoxo":{"t":"S","ch":"요네, 이렐리아, 벨베스","r":"공포의 창","p":"TOP/MID/JG/AD/SUP"},"voskresni":{"t":"A","ch":"애쉬, 럭스, 트리스타나","r":"화력의 정석","p":"AD"},"아몰랑 해줘":{"t":"A","ch":"질리언, 소라카, 타릭","r":"헌신의 서포터","p":"SUP"},"찰스킹":{"t":"S","ch":"티모, 피오라, 마스터이","r":"무자비한 딜러","p":"TOP/JG"},"푱푱이형":{"t":"A","ch":"럭스, 세나, 제라스","r":"장거리 포킹","p":"MID/SUP"},"정봉이22":{"t":"B","ch":"미스 포춘, 잭스, 트리스타나","r":"안정적 딜러","p":"TOP/AD"},"Red레몬":{"t":"B","ch":"가렌, 세주아니, 문도박사","r":"돌격 대장","p":"TOP/MID/JG"},"kulkyuni":{"t":"A","ch":"하이머딩거, 아칼리, 멜","r":"변칙 기술자","p":"MID"},"머터리1":{"t":"B","ch":"요릭, 말자하, 자이라","r":"전략적 변수","p":"TOP/SUP"},"땡큐맨":{"t":"B","ch":"워윅, 세트, 브라이어","r":"강철 근성","p":"JG"}};
+var SEASON_YEARS=['2026','2025','2024'];
+var seasonRange=SEASON_YEARS.at(-1)+'–'+SEASON_YEARS[0];
+var seasonTotalLabel='통산';
+function seasonChoices(){
+  var seasons=SEASON_YEARS.map(function(year){return [year,year+'년',year];});
+  seasons.push(['all','🌐 '+seasonTotalLabel,null]);
+  return seasons;
+}
+function seasonTabs(attribute,active,totalKey){
+  return seasonChoices().map(function(season){
+    var key=season[2]?season[2].slice(-1):totalKey;
+    return '<button type="button" class="yb2'+(key===active?' act':'')+'" '+attribute+'="'+key+'">'+season[1]+'</button>';
+  }).join('');
+}
 var SID='1PuB7iE8KEv-cqtn7BXfU4hmLh_YSj291XU_-0vPDsp4',GID='298748317',GID25='1664331952',GID24='399882087';
 var ALL=['jhgogo','푱푱이형','머터리1','찰스킹','kulkyuni','xoxo','정봉이22','Red레몬','voskresni','우주최강승원','아몰랑 해줘','땡큐맨'];
 sortAllByTier();
@@ -489,7 +547,7 @@ function champIcon(name,sz){
   if(!en)return phBox; // 매핑 없는 챔피언 → 더미 초상화 박스 표시
   var base='https://ddragon.leagueoflegends.com/cdn/'+_ddver+'/img/champion/';
   var alt=en.charAt(0)+en.slice(1).toLowerCase();
-  var img='<img src="'+base+en+'.png"'
+  var img='<img loading="lazy" decoding="async" alt="" src="'+base+en+'.png"'
     +' width="'+sz+'" height="'+sz+'" style="display:block"'
     +' data-alt="'+base+alt+'.png"'
     +' onerror="if(!this._r){this._r=1;this.src=this.dataset.alt;}else{this.onerror=null;this.src=window._champPH;}">';
@@ -556,11 +614,11 @@ function openLeagueChampHistory(event){
   var champ=decodeURIComponent(button.dataset.leagueChamp);
   var year=button.dataset.leagueYear||null;
   if(button.dataset.leaguePlayer){
-    window.showPlayerChampMatches(decodeURIComponent(button.dataset.leaguePlayer),champ,year);
+    window.showPlayerChampMatches(decodeURIComponent(button.dataset.leaguePlayer),champ,year,true);
     return;
   }
   window.showChampionPickMatches(champ,leagueChampionAppearances(getMatchAppearances(),champ,year),'픽',
-    year?' ('+year+'시즌)':' (3년 종합)');
+    year?' ('+year+'시즌)':' ('+seasonTotalLabel+')');
 }
 function renderChampMeta(matchLog,yearStr,subLbl){
   var meta=buildChampMeta(matchLog,yearStr);
@@ -568,8 +626,8 @@ function renderChampMeta(matchLog,yearStr,subLbl){
     var c=meta[k];
     var top=Object.keys(c.players).sort(function(a,b){return c.players[b].p-c.players[a].p;})[0];
     var mp=top?c.players[top]:null;
-    return{champ:c.champ,picks:c.picks,wins:c.wins,wr:Math.round(c.wins/c.picks*100),
-      master:top,masterPicks:mp?mp.p:0,masterWr:mp&&mp.p?Math.round(mp.w/mp.p*100):null};
+    return{champ:c.champ,picks:c.picks,wins:c.wins,wr:c.wins/c.picks*100,
+      master:top,masterPicks:mp?mp.p:0,masterWr:mp&&mp.p?mp.w/mp.p*100:null};
   });
   if(!list.length)return'';
   var MIN=8;  // 승률 순위 최소 픽수
@@ -591,15 +649,15 @@ function renderChampMeta(matchLog,yearStr,subLbl){
       +' data-league-player="'+encodeURIComponent(c.master)+'" title="'+escapeText(c.master+'의 '+c.champ)+' 출전 기록 보기">'
       +'<span style="color:#cbd5e1">'+escapeText(c.master)+'</span>'
       +'<span style="color:#64748b">'+c.masterPicks+'픽</span>'
-      +'<span style="color:'+mWrCol+';font-weight:700">'+(c.masterWr!=null?c.masterWr+'%':'-')+'</span>'
+      +'<span style="color:'+mWrCol+';font-weight:700">'+(c.masterWr!=null?c.masterWr.toFixed(1)+'%':'-')+'</span>'
       +'<span aria-hidden="true" style="color:#818cf8;font-size:.68rem">›</span></button>':'-';
     return'<tr><td class="rk">'+(i+1)+'</td>'
       +'<td class="nm">'+champButton+'</td><td>'+c.picks+'</td>'
-      +'<td style="color:'+wrCol+';font-weight:700">'+c.wr+'%</td>'
+      +'<td style="color:'+wrCol+';font-weight:700">'+c.wr.toFixed(1)+'%</td>'
       +'<td class="nm" style="font-size:.75rem;color:#94a3b8">'+playerButton+'</td></tr>';
   }
   function tbl(title,arr,note){
-    return'<div style="flex:1;min-width:280px">'
+    return'<div class="champ-meta-table" style="flex:1 1 280px;min-width:0">'
       +'<div style="font-size:.8rem;font-weight:800;color:#c4b5fd;margin-bottom:6px">'+title+'</div>'
       +(note?'<div style="font-size:.68rem;color:#64748b;margin-bottom:6px">'+note+'</div>':'')
       +'<table class="t"><thead><tr><th>#</th><th style="text-align:left">챔피언</th>'
@@ -607,12 +665,10 @@ function renderChampMeta(matchLog,yearStr,subLbl){
       +'<tbody>'+arr.map(row).join('')+'</tbody></table></div>';
   }
   return'<div class="kda-section-wrap" style="margin-bottom:20px">'
-    +'<div class="kda-section-title">🌐 리그 챔피언 메타 <span class="ka-sub">'+subLbl+' · 선수 전체 합산</span></div>'
+    +'<div class="kda-section-title">🌐 리그 챔피언 메타 <span class="ka-sub">'+subLbl+'</span></div>'
     +'<div style="font-size:.74rem;color:#64748b;margin-bottom:10px;line-height:1.6">'
-      +'우리 리그에서 어떤 챔피언이 많이 나오고 잘 이기는지 봅니다. 총 <b style="color:#94a3b8">'+list.length+'종</b>이 <b style="color:#94a3b8">'+totalPicks+'번</b> 선택됐습니다. '
-      +'<span style="color:#475569">승률 순위는 '+MIN+'픽 이상만</span><br>'
-      +'<span style="color:#94a3b8">「리그 픽·리그 승률」은 <b>선수 전체 합산</b>이고, 「최다 픽 선수」 옆 수치는 <b>그 선수 본인</b> 기록입니다 — 모수가 다릅니다.</span><br>'
-      +'<span style="color:#818cf8">📌 챔피언을 누르면 리그 출전 기록, 최다 픽 선수를 누르면 그 선수의 출전 기록이 열립니다</span>'
+      +'<b style="color:#94a3b8">'+list.length+'종 · '+totalPicks.toLocaleString('ko-KR')+'픽</b> · '+MIN+'픽 이상부터 승률 순위에 포함<br>'
+      +'<span style="color:#a5b4fc">챔피언을 누르면 리그 전체 기록, 최다 픽 선수를 누르면 해당 선수의 기록이 열립니다.</span>'
     +'</div>'
     +'<div style="display:flex;gap:18px;flex-wrap:wrap">'
       +tbl('🔥 최다 픽 TOP 10',byPick,'')
@@ -623,13 +679,14 @@ function renderChampMeta(matchLog,yearStr,subLbl){
 }
 function renderChampPage(champData,insightsOverride,kdaMapOverride,yearStr,subLbl){
   var _ckda=kdaMapOverride||window._champKdaAll||{};
-  var _meta=renderChampMeta(window._matchLog||[],yearStr,subLbl||'3년 종합');
+  var _meta=renderChampMeta(window._matchLog||[],yearStr,subLbl||seasonTotalLabel);
+  if(!_meta&&window._recordDetailsFailed)_meta=emptyMatchDetails('리그 챔피언 메타');
   var html=_meta
     // 하단 선수별 섹션 — 상단 리그 메타와 시각적으로 분리
     +'<div style="margin-top:34px;padding-top:26px;border-top:1px solid #334155">'
-      +'<div class="kda-section-title">🃏 선수별 챔피언 메타 <span class="ka-sub">'+(subLbl||'3년 종합')+' · 선수 한 명씩 보기</span></div>'
+      +'<div class="kda-section-title">🃏 선수별 챔피언 메타 <span class="ka-sub">'+(subLbl||seasonTotalLabel)+' · 선수 한 명씩 보기</span></div>'
     +'</div>'
-    +'<div style="margin-bottom:12px;padding:8px 14px;background:#1e293b;border-radius:8px;border-left:3px solid #818cf8;font-size:.82rem;color:#94a3b8;display:flex;align-items:center;gap:8px"><span>📌 선수명 클릭하면 전체 챔피언 목록이 펼쳐져요</span><span style="margin-left:auto;display:flex;gap:6px"><button id="btn-acc-open"  onclick="toggleAllAcc(true)"  style="padding:3px 10px;border-radius:6px;border:1px solid #475569;background:none;color:#64748b;font-size:.72rem;cursor:pointer;font-family:inherit">모두 열기</button><button id="btn-acc-close" onclick="toggleAllAcc(false)" style="padding:3px 10px;border-radius:6px;border:1px solid #475569;background:none;color:#64748b;font-size:.72rem;cursor:pointer;font-family:inherit">모두 닫기</button></span></div>';
+    +'<div style="margin-bottom:12px;padding:8px 14px;background:#1e293b;border-radius:8px;border-left:3px solid #818cf8;font-size:.82rem;color:#94a3b8;display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span>선수 이름을 누르면 챔피언 목록이 열립니다.</span><span style="margin-left:auto;display:flex;gap:6px"><button id="btn-acc-open"  onclick="toggleAllAcc(true)"  style="padding:3px 10px;border-radius:6px;border:1px solid #475569;background:none;color:#64748b;font-size:.72rem;cursor:pointer;font-family:inherit">모두 열기</button><button id="btn-acc-close" onclick="toggleAllAcc(false)" style="padding:3px 10px;border-radius:6px;border:1px solid #475569;background:none;color:#64748b;font-size:.72rem;cursor:pointer;font-family:inherit">모두 닫기</button></span></div>';
   ALL.forEach(function(p){
     var data=champData[p]||[];if(!data.length)return;
     var totalPicks=data.reduce(function(s,d){return s+d.picks;},0);
@@ -650,7 +707,7 @@ function renderChampPage(champData,insightsOverride,kdaMapOverride,yearStr,subLb
         +'</span></span>';
     }).join('');
     // 헤더
-    html+='<div class="acc-header" onclick="toggleAcc(\''+uid+'\')" id="hd-'+uid+'">';
+    html+='<div class="acc-header" role="button" tabindex="0" aria-expanded="false" aria-controls="'+uid+'" onclick="toggleAcc(\''+uid+'\')" id="hd-'+uid+'">';
     html+=at(AN[p]?AN[p].t:'B')+' <span style="font-weight:800;font-size:.95rem">'+p+'</span>';
     html+='<span style="font-size:.78rem;color:#94a3b8;margin-left:4px">'+data.length+'종 · '+totalPicks+'판 · <span style="color:'+wrCol+'">'+wr+'%</span></span>';
     html+='<div class="acc-preview">'+chips+'</div>';
@@ -658,7 +715,7 @@ function renderChampPage(champData,insightsOverride,kdaMapOverride,yearStr,subLb
     html+='</div>';
     // 바디 (접힌 상태)
     html+='<div class="acc-body" id="'+uid+'">';
-    html+='<table class="t"><thead><tr><th>#</th><th style="text-align:left">챔피언</th><th>픽수</th><th style="color:#4ade80">승</th><th style="color:#f87171">패</th><th>승률</th><th>KDA <span class="tip-icon" data-tip-id="champ-kda">i</span></th></tr></thead><tbody>';
+    html+='<table class="t"><thead><tr><th>#</th><th style="text-align:left">챔피언</th><th>픽수</th><th style="color:#4ade80">승</th><th style="color:#f87171">패</th><th>승률</th><th>KDA <span class="tip-icon" role="button" tabindex="0" aria-label="설명 보기" data-tip-id="champ-kda">i</span></th></tr></thead><tbody>';
     data.forEach(function(d,i){
       var col=d.wr>=60?'#4ade80':d.wr>=50?'#60a5fa':'#f87171';
       var _ins=insightsOverride||window._insights;
@@ -678,7 +735,7 @@ function renderChampPage(champData,insightsOverride,kdaMapOverride,yearStr,subLb
             +(kd.k/kd.picks).toFixed(1)+' / '+(kd.d/kd.picks).toFixed(1)+' / '+(kd.a/kd.picks).toFixed(1)
           +'</div></div>';
       }
-      html+='<tr onclick="showPlayerChampMatches(\''+_pEnc+'\',\''+_cEnc+'\')" style="cursor:pointer" title="'+d.ch+' 출전 경기 보기"><td class="rk">'+(i+1)+'</td><td class="nm"><span style="display:inline-flex;align-items:center;gap:6px;width:100%"><span style="display:inline-flex;gap:2px;width:30px;flex-shrink:0;align-items:center">'+champPosTagHtml(p,d.ch)+'</span><span style="display:inline-flex;flex-shrink:0">'+champIcon(d.ch,22)+'</span><span style="min-width:7.5em;display:inline-block">'+d.ch+'</span>'+_ab+'</span></td><td>'+d.picks+'</td>'
+      html+='<tr tabindex="0" onclick="showPlayerChampMatches(\''+_pEnc+'\',\''+_cEnc+'\','+(yearStr?"'"+yearStr+"'":'null')+')" style="cursor:pointer" title="'+d.ch+' 출전 경기 보기"><td class="rk">'+(i+1)+'</td><td class="nm"><span style="display:inline-flex;align-items:center;gap:6px;width:100%"><span style="display:inline-flex;gap:2px;width:30px;flex-shrink:0;align-items:center">'+champPosTagHtml(p,d.ch)+'</span><span style="display:inline-flex;flex-shrink:0">'+champIcon(d.ch,22)+'</span><span style="min-width:7.5em;display:inline-block">'+d.ch+'</span>'+_ab+'</span></td><td>'+d.picks+'</td>'
         +'<td style="color:#4ade80;font-weight:700">'+d.wins+'</td>'
         +'<td style="color:#f87171;font-weight:700">'+d.losses+'</td>'
         +'<td><div class="wc"><div class="wb"><div class="wf" style="width:'+Math.min(d.wr,100)+'%;background:'+col+'"></div></div>'
@@ -689,16 +746,6 @@ function renderChampPage(champData,insightsOverride,kdaMapOverride,yearStr,subLb
   });
   return html;
 }
-function initChampPage(champData){
-  document.getElementById('champ-player-btns').innerHTML='';
-  document.getElementById('champ-inner').innerHTML=renderChampPage(champData);
-}
-
-function initChampPage(champData){
-  document.getElementById('champ-player-btns').innerHTML='';
-  document.getElementById('champ-inner').innerHTML=renderChampPage(champData);
-}
-
 function aggregateLogs(log26,log25,log24){
   var champMap={};var awardsMap={};
   ALL.forEach(function(p){champMap[p]={};awardsMap[p]={name:p,mom:0,special:0,spirit:0};});
@@ -724,22 +771,14 @@ function aggregateLogs(log26,log25,log24){
 var _logs={};
 function initAllLogPages(log26,log25,log24){
   _logs={'6':log26,'5':log25,'4':log24,'a':aggregateLogs(log26,log25,log24)};
-  setupChampYearBtns();setChampYear('6');
-  setupAwardsYearBtns();setAwardsYear('6');
+  var defaultKey=SEASON_YEARS[0].slice(-1);
+  var champKey=document.querySelector('[data-cyr].act')?.dataset.cyr||defaultKey;
+  var awardKey=document.querySelector('[data-ayr].act')?.dataset.ayr||defaultKey;
+  deferRecordTab('champ',function(){setupChampYearBtns(champKey);setChampYear(champKey);});
+  setupAwardsYearBtns(awardKey);setAwardsYear(awardKey);
 }
-function setupChampYearBtns(){
-  var html='<div class="yt" style="margin-bottom:12px">'
-    +'<button class="yb2 act" data-cyr="6">2026년</button>'
-    +'<button class="yb2" data-cyr="5">2025년</button>'
-    +'<button class="yb2" data-cyr="4">2024년</button>'
-    +'<button class="yb2" data-cyr="a">🌐 3년 종합</button></div>';
-  document.getElementById('champ-player-btns').innerHTML=html;
-  document.querySelectorAll('[data-cyr]').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      document.querySelectorAll('[data-cyr]').forEach(function(b){b.classList.remove('act');});
-      btn.classList.add('act');setChampYear(btn.getAttribute('data-cyr'));
-    });
-  });
+function setupChampYearBtns(selected){
+  document.getElementById('champ-player-btns').innerHTML='<div class="yt">'+seasonTabs('data-cyr',selected,'a')+'</div>';
 }
 // matchLog 기반 연도별 챔피언 수상이력 계산
 function computeYearChampAwards(matchLog, yearStr){
@@ -794,62 +833,53 @@ function buildChampKdaMap(matchLog, yearStr){
 function setChampYear(yr){
   var log=_logs[yr]||{champData:{}};
   // 연도 매핑: '6'→'2026', '5'→'2025', '4'→'2024', 'a'→null(전체)
-  var yearMap={'6':'2026','5':'2025','4':'2024','a':null};
-  var yearStr=yearMap[yr];
+  var yearStr=SEASON_YEARS.find(function(year){return year.endsWith(yr);})||null;
   var yearInsights={champAwards:computeYearChampAwards(window._matchLog||[],yearStr)};
   var kdaMap=buildChampKdaMap(window._matchLog||[],yearStr);
-  var champSubLbl={'6':'2026년','5':'2025년','4':'2024년','a':'3년 종합'}[yr]||'3년 종합';
-  document.getElementById('champ-inner').innerHTML=renderChampPage(log.champData||{},yearInsights,kdaMap,yearStr,champSubLbl);
+  var champSubLbl=yearStr?yearStr+'년':seasonTotalLabel;
+  document.getElementById('champ-inner').innerHTML=seasonLogNotice(yr)+renderChampPage(log.champData||{},yearInsights,kdaMap,yearStr,champSubLbl);
 }
-function setupAwardsYearBtns(){
-  var inner=document.getElementById('awards-inner');if(!inner)return;
-  inner.innerHTML='<div class="yt" style="margin-bottom:12px">'
-    +'<button class="yb2 act" data-ayr="6">2026년</button>'
-    +'<button class="yb2" data-ayr="5">2025년</button>'
-    +'<button class="yb2" data-ayr="4">2024년</button>'
-    +'<button class="yb2" data-ayr="a">🌐 3년 종합</button></div>'
-    +'<div id="awards-content"></div>';
-  document.querySelectorAll('[data-ayr]').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      document.querySelectorAll('[data-ayr]').forEach(function(b){b.classList.remove('act');});
-      btn.classList.add('act');setAwardsYear(btn.getAttribute('data-ayr'));
-    });
-  });
+function setupAwardsYearBtns(selected){
+  document.getElementById('awards-inner').innerHTML='<div class="yt">'+seasonTabs('data-ayr',selected,'a')
+    +'</div><div id="awards-content"></div>';
 }
 function setAwardsYear(yr){
   var log=_logs[yr]||{awardsData:[]};
   var content=document.getElementById('awards-content');
-  if(content){content.innerHTML=renderAwardsPage(log.awardsData||[]);window._awardsData=log.awardsData||[];initAwardsSort();}
+  if(content){content.innerHTML=seasonLogNotice(yr)+renderAwardsPage(log.awardsData||[],SEASON_YEARS.find(function(year){return year.endsWith(yr);})||null);window._awardsData=log.awardsData||[];initAwardsSort();}
 }
-function renderAwardsPage(awardsData){
-  if(!awardsData||!awardsData.length)return'<div class="spinner">수상 데이터 로딩 중...</div>';
+function renderAwardsPage(awardsData,year){
+  if(!awardsData||!awardsData.some(function(row){return row.mom||row.special||row.spirit;}))return'<div class="spinner">표시할 수상 기록이 없습니다.</div>';
   var byMom=[...awardsData].sort(function(a,b){return b.mom-a.mom;});
   var bySpc=[...awardsData].sort(function(a,b){return b.special-a.special;});
   var bySpi=[...awardsData].sort(function(a,b){return b.spirit-a.spirit;});
   function podAward(arr,key,label,color){
-    return'<div class="kda-section-wrap" style="flex:1;min-width:200px">'
+    if(!arr.length)return '';
+    var ranks=[2,1,3].filter(function(rank){return !!arr[rank-1];});
+    return '<div class="kda-section-wrap" style="flex:1;min-width:200px">'
       +'<div class="kda-section-title">'+label+'</div>'
-      +'<div class="podium" style="margin:10px 0 0">'
-      +'<div class="pod p2"><div class="pn2">2nd</div><div class="pm" onclick="showPlayerAwardMatches(\''+arr[1].name.replace(/\'/g,"\\'")+'\''+')" style="cursor:pointer">'+arr[1].name+'</div><div class="pv" style="color:'+color+'">'+arr[1][key]+'</div></div>'
-      +'<div class="pod p1"><div class="pc">👑</div><div class="pn2">1st</div><div class="pm" onclick="showPlayerAwardMatches(\''+arr[0].name.replace(/\'/g,"\\'")+'\''+')" style="cursor:pointer">'+arr[0].name+'</div><div class="pv" style="color:'+color+'">'+arr[0][key]+'</div></div>'
-      +'<div class="pod p3"><div class="pn2">3rd</div><div class="pm" onclick="showPlayerAwardMatches(\''+arr[2].name.replace(/\'/g,"\\'")+'\''+')" style="cursor:pointer">'+arr[2].name+'</div><div class="pv" style="color:'+color+'">'+arr[2][key]+'</div></div>'
-      +'</div></div>';
+      +'<div class="podium" style="margin:10px 0 0">'+ranks.map(function(rank){
+        var player=arr[rank-1];
+        return '<div class="pod p'+rank+'">'+(rank===1?'<div class="pc">👑</div>':'')+'<div class="pn2">'+rank+'위</div>'
+          +awardHistoryButton(player.name,player.name,year,key)
+          +'<div class="pv" style="color:'+color+'">'+awardHistoryButton(player[key],player.name,year,key)+'</div></div>';
+      }).join('')+'</div></div>';
   }
   var desc='<div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap">'
     +'<div style="flex:1;min-width:200px;padding:12px 16px;background:#1e293b;border-radius:10px;border-left:3px solid #fbbf24">'
       +'<div style="font-size:.72rem;color:#fbbf24;font-weight:700;margin-bottom:4px">👑 MOM</div>'
       +'<div style="font-size:.88rem;font-weight:800;color:#f1f5f9;margin-bottom:6px">승리의 인도자</div>'
-      +'<div style="font-size:.76rem;color:#94a3b8;line-height:1.6">승리팀에서 경기를 가장 잘 이끈 선수에게 주어지는 최고 영예. 팀을 승리로 이끈 핵심 기여자.</div>'
+      +'<div style="font-size:.76rem;color:#94a3b8;line-height:1.6">승리팀에서 가장 큰 활약을 한 선수에게 주는 상입니다.</div>'
     +'</div>'
     +'<div style="flex:1;min-width:200px;padding:12px 16px;background:#1e293b;border-radius:10px;border-left:3px solid #818cf8">'
       +'<div style="font-size:.72rem;color:#818cf8;font-weight:700;margin-bottom:4px">⭐ 스페셜</div>'
       +'<div style="font-size:.88rem;font-weight:800;color:#f1f5f9;margin-bottom:6px">숨겨진 조력자</div>'
-      +'<div style="font-size:.76rem;color:#94a3b8;line-height:1.6">승리팀에서 MOM만큼 돋보이진 않았지만, 팀의 승리에 결정적 역할을 한 숨은 공신.</div>'
+      +'<div style="font-size:.76rem;color:#94a3b8;line-height:1.6">승리팀에서 묵묵히 승리에 기여한 선수에게 주는 상입니다.</div>'
     +'</div>'
     +'<div style="flex:1;min-width:200px;padding:12px 16px;background:#1e293b;border-radius:10px;border-left:3px solid #f472b6">'
       +'<div style="font-size:.72rem;color:#f472b6;font-weight:700;margin-bottom:4px">💪 투혼상</div>'
       +'<div style="font-size:.88rem;font-weight:800;color:#f1f5f9;margin-bottom:6px">비운의 에이스</div>'
-      +'<div style="font-size:.76rem;color:#94a3b8;line-height:1.6">패배팀에서 끝까지 포기하지 않고 분전한 선수에게 수여. 결과와 무관하게 가장 치열하게 싸운 증거.</div>'
+      +'<div style="font-size:.76rem;color:#94a3b8;line-height:1.6">패배팀에서 끝까지 분전한 선수에게 주는 상입니다.</div>'
     +'</div>'
     +'</div>';
   var pods='<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px">'
@@ -857,22 +887,34 @@ function renderAwardsPage(awardsData){
     +podAward(bySpc,'special','⭐ 스페셜 누적 순위','#818cf8')
     +podAward(bySpi,'spirit','💪 투혼상 누적 순위','#f472b6')
     +'</div>';
-  window._awardsData=awardsData;var _awSort={k:'total',d:1};var sorted=[...awardsData].sort(function(a,b){return(b.mom+b.special+b.spirit)-(a.mom+a.special+a.spirit);});
-  var rows=sorted.map(function(p,i){
-    var total=p.mom+p.special+p.spirit;
-    var _ne=p.name.replace(/'/g,"\\'");
-    return'<tr onclick="showPlayerAwardMatches(\''+_ne+'\')" style="cursor:pointer" title="'+p.name+' 수상 경기 보기"><td class="rk">'+(i+1)+'</td>'
-      +'<td class="nm">'+at(AN[p.name]?AN[p.name].t:'B')+' '+p.name+'</td>'
-      +'<td style="color:#fbbf24;font-weight:900">'+p.mom+'</td>'
-      +'<td style="color:#818cf8;font-weight:900">'+p.special+'</td>'
-      +'<td style="color:#f472b6;font-weight:900">'+p.spirit+'</td>'
-      +'<td style="color:#60a5fa;font-weight:900">'+total+'</td></tr>';
-  }).join('');
-  var tbl='<table class="t"><thead><tr><th>#</th><th>소환사</th>'
-    +'<th class="sh" data-s="mom" id="awards-sort-init">👑 MOM</th><th class="sh" data-s="special">⭐ 스페셜</th><th class="sh" data-s="spirit">💪 투혼상</th><th class="sh desc" data-s="total">합계</th></tr></thead>'
-    +'<tbody id="awards-tbody">'+rows+'</tbody></table>';
+  window._awardsData=awardsData;var sorted=[...awardsData].sort(function(a,b){return(b.mom+b.special+b.spirit)-(a.mom+a.special+a.spirit);});
+  var tbl='<div class="awards-table-scroll"><table class="t" data-awards-year="'+(year||'')+'">'
+    +'<thead>'+awardColumns('total',1)+'</thead><tbody id="awards-tbody">'+awardsRows(sorted,year)+'</tbody></table></div>';
   return desc+pods+tbl;
 }
+function awardHistoryButton(label,name,year,key){
+  return '<button type="button" class="action-text" aria-haspopup="dialog" aria-label="'+name+' '+(key==='any'?'수상 경기':matchAwardLabels[key]+' 수상 경기')+' 보기"'
+    +' data-history-kind="award" data-history-params="'+encodeURIComponent(JSON.stringify([name,year||null,key]))+'">'+label+'</button>';
+}
+function awardsRows(awards,year){
+  return awards.map(function(player,index){
+    return '<tr><td class="rk">'+(index+1)+'</td><td class="nm">'+at(AN[player.name]?.t||'B')+' '
+      +awardHistoryButton(player.name,player.name,year,'any')+'</td>'
+      +[['mom','#fbbf24'],['special','#818cf8'],['spirit','#f472b6'],['any','#60a5fa']].map(function(pair){
+        var key=pair[0], count=key==='any'?player.mom+player.special+player.spirit:player[key];
+        return '<td style="color:'+pair[1]+';font-weight:900">'+(count?awardHistoryButton(count,player.name,year,key):'0')+'</td>';
+      }).join('')+'</tr>';
+  }).join('');
+}
+function awardColumns(sortKey,direction){
+  return '<tr><th>#</th><th>소환사</th>'+[['mom','👑 MOM'],['special','⭐ 스페셜'],['spirit','💪 투혼상'],['total','합계']]
+    .map(function(pair){
+      var active=pair[0]===sortKey, state=active?(direction===1?'descending':'ascending'):'none';
+      return '<th aria-sort="'+state+'"><button type="button" class="action-text rank-sort" data-awards-sort="'+pair[0]+'">'
+        +pair[1]+' <span aria-hidden="true">'+(active?(direction===1?'▼':'▲'):'⇅')+'</span></button></th>';
+    }).join('')+'</tr>';
+}
+
 function sortAllByTier(){
   var ord={'S':0,'A':1,'B':2,'C':3};
   ALL.sort(function(a,b){
@@ -971,7 +1013,16 @@ function kC(k){return k>=3.5?'#a78bfa':k>=2.5?'#4ade80':k>=2?'#60a5fa':'#94a3b8'
 function at(t){return '<span class="at tier-'+t.toLowerCase()+'" data-tip-id="grade-'+t.toLowerCase()+'" style="cursor:pointer">'+t+'</span>';}
 function tb(tier){var m={'챌린저':'👑 챌린저','다이아몬드':'💎 다이아','플래티넘':'🔷 플래','골드':'🥇 골드','실버':'🥈 실버','브론즈':'🥉 브론즈','아이언':'⚙️ 아이언'};var c={'챌린저':'cha','다이아몬드':'dia','플래티넘':'pla','골드':'gol','실버':'sil','브론즈':'bro','아이언':'iro'};return '<span class="b '+(c[tier]||'iro')+'" data-tip-id="tier" style="cursor:pointer">'+(m[tier]||tier)+'</span>';}
 function wr(p,w,l){var col=p>=55?'#4ade80':p>=50?'#60a5fa':'#f87171';return '<div class="wc"><div class="wb"><div class="wf" style="width:'+Math.min(p,100)+'%;background:'+col+'"></div></div><span>'+p.toFixed(1)+'%</span><small>'+w+'W/'+l+'L</small></div>';}
-function pod(arr,k,fmt){if(!arr||arr.length<3)return '';var s=[...arr].sort(function(a,b){return b[k]-a[k];});function pm(nm){var e=nm.replace(/'/g,"\\'");return '<div class="pm" onclick="showPlayerMatches(\''+e+'\',null)" style="cursor:pointer">'+nm+'</div>';}return '<div class="podium"><div class="pod p2"><div class="pn2">2nd</div>'+pm(s[1].name)+'<div class="pv">'+fmt(s[1][k])+'</div></div><div class="pod p1"><div class="pc">👑</div><div class="pn2">1st</div>'+pm(s[0].name)+'<div class="pv">'+fmt(s[0][k])+'</div></div><div class="pod p3"><div class="pn2">3rd</div>'+pm(s[2].name)+'<div class="pv">'+fmt(s[2][k])+'</div></div></div>';}
+function pod(arr,key,format,year){
+  if(!arr||arr.length<3)return '';
+  var leaders=[...arr].sort(function(a,b){return b[key]-a[key];});
+  return '<div class="podium">'+[2,1,3].map(function(rank){
+    var player=leaders[rank-1];
+    return '<div class="pod p'+rank+'">'+(rank===1?'<div class="pc">👑</div>':'')
+      +'<div class="pn2">'+rank+'위</div>'+playerHistoryButton(player.name,year,player.name,'pm')
+      +'<div class="pv">'+format(player[key])+'</div></div>';
+  }).join('')+'</div>';
+}
 function kdaFromTotals(k,d,a){
   return k!=null&&d>0&&a!=null?(k+a)/d:null;
 }
@@ -1008,11 +1059,18 @@ function calcAll(d26){
   });
 }
 // 선수명 클릭 → 출전 경기 목록 팝업 공통 헬퍼
-function pnc(nm,grade){var e=nm.replace(/'/g,"\\'");return '<td class="nm" onclick="showPlayerMatches(\''+e+'\',null)" style="cursor:pointer" title="'+nm+' 출전 경기 보기">'+at(grade||'B')+' '+nm+'</td>';}
-function aRows(dA,d6){return dA.map(function(p,i){var p6=d6.find(function(x){return x.name===p.name;}),p5=d25.find(function(x){return x.name===p.name;}),p4=d24.find(function(x){return x.name===p.name;});return '<tr><td class="rk">'+(i+1)+'</td>'+pnc(p.name,p.at)+'<td style="color:'+kC(p.kda)+';font-weight:700">'+(p.kda==null?'—':p.kda.toFixed(2))+'</td><td>'+wr(p.winRate,p.totalWins,p.totalLosses)+'</td><td>'+p.totalScore.toLocaleString()+'</td><td>'+p.totalGames+'</td><td style="color:'+(p6?kC(p6.kda):'#555')+'">'+(p6?p6.kda.toFixed(2):'-')+'</td><td style="color:'+(p5?kC(p5.kda):'#555')+'">'+(p5?p5.kda.toFixed(2):'-')+'</td><td style="color:'+(p4?kC(p4.kda):'#555')+'">'+(p4?p4.kda.toFixed(2):'-')+'</td></tr>';}).join('');}
-function r6(d6){return [...d6].sort(function(a,b){return b.kda-a.kda;}).map(function(p,i){return '<tr><td class="rk">'+(i+1)+'</td>'+pnc(p.name,AN[p.name]?AN[p.name].t:'B')+'<td>'+tb(p.tier)+'</td><td style="color:'+kC(p.kda)+';font-weight:700">'+p.kda.toFixed(2)+'</td><td>'+wr(p.winRate,p.wins,p.losses)+'</td><td>'+p.score.toLocaleString()+'</td><td>'+p.games+'</td><td>'+p.dpm+'</td><td>'+p.gpm+'</td><td class="cs">'+p.compScore.toFixed(1)+'</td></tr>';}).join('');}
-function yR(data,scMap){return [...data].sort(function(a,b){return b.kda-a.kda;}).map(function(p,i){var sc=scMap&&scMap[p.name]!==undefined?scMap[p.name]:null;return '<tr><td class="rk">'+(i+1)+'</td>'+pnc(p.name,AN[p.name]?AN[p.name].t:'B')+(sc!==null?'<td>'+tbFromScore(sc)+'</td>':'')+'<td style="color:'+kC(p.kda)+';font-weight:700">'+p.kda.toFixed(2)+'</td><td>'+wr(p.winRate,p.wins,p.losses)+'</td><td>'+p.score.toLocaleString()+'</td><td>'+p.games+'</td>'+(sc!==null?'<td class="cs">'+sc.toFixed(1)+'</td>':'')+'</tr>';}).join('');}
-function bCards(d6,sc25r,sc24r){return ALL.map(function(nm){var p6=d6.find(function(p){return p.name===nm;}),p5=d25.find(function(p){return p.name===nm;}),p4=d24.find(function(p){return p.name===nm;});var a=AN[nm]||{t:'B',ch:'',r:'',p:''};var tg=(p6?p6.games:0)+(p5?p5.games:0)+(p4?p4.games:0),tw=(p6?p6.wins:0)+(p5?p5.wins:0)+(p4?p4.wins:0),tl=(p6?p6.losses:0)+(p5?p5.losses:0)+(p4?p4.losses:0);var wK=tg>0?((p6?p6.kda*p6.games:0)+(p5?p5.kda*p5.games:0)+(p4?p4.kda*p4.games:0))/tg:0,wR=(tw+tl)>0?tw/(tw+tl)*100:0;var tc={S:'#c084fc',A:'#60a5fa',B:'#4ade80'}[a.t]||'#94a3b8';function bar(p,bc,sc){var bh=p?'<div class="yb" style="height:'+Math.max(Math.min(p.kda/5*80,80),8)+'px;background:'+bc+'"><span>'+p.kda.toFixed(2)+'</span></div>':'<div class="ye">-</div>';var th=sc!=null?'<div style="font-size:.6rem;font-weight:700;color:'+tierColor(sc)+';text-align:center;margin-top:2px">'+getTierName(sc)+'</div><div style="font-size:.58rem;color:#64748b;text-align:center">('+sc.toFixed(1)+')</div>':'';return bh+th;}    // 레이더 차트 섹션
+function playerHistoryButton(name,year,label,extraClass){
+  return '<button type="button" class="action-text '+(extraClass||'')+'" aria-haspopup="dialog"'
+    +' data-history-kind="player" data-history-params="'+encodeURIComponent(JSON.stringify([name,year||null]))+'">'
+    +(label??name)+'</button>';
+}
+function pnc(name,grade,year){
+  return '<td class="nm">'+at(grade||'B')+' '+playerHistoryButton(name,year)+'</td>';
+}
+function aRows(dA,d6){return dA.map(function(p,i){var p6=d6.find(function(x){return x.name===p.name;}),p5=d25.find(function(x){return x.name===p.name;}),p4=d24.find(function(x){return x.name===p.name;});return '<tr><td class="rk">'+(i+1)+'</td>'+pnc(p.name,p.at)+'<td style="color:'+kC(p.kda)+';font-weight:700">'+(p.kda==null?'—':p.kda.toFixed(2))+'</td><td>'+wr(p.winRate,p.totalWins,p.totalLosses)+'</td><td>'+p.totalScore.toLocaleString()+'</td><td>'+playerHistoryButton(p.name,null,p.totalGames,'match-date-link')+'</td><td style="color:'+(p6?kC(p6.kda):'#555')+'">'+(p6?p6.kda.toFixed(2):'-')+'</td><td style="color:'+(p5?kC(p5.kda):'#555')+'">'+(p5?p5.kda.toFixed(2):'-')+'</td><td style="color:'+(p4?kC(p4.kda):'#555')+'">'+(p4?p4.kda.toFixed(2):'-')+'</td></tr>';}).join('');}
+function r6(d6){return [...d6].sort(function(a,b){return b.kda-a.kda;}).map(function(p,i){return '<tr><td class="rk">'+(i+1)+'</td>'+pnc(p.name,AN[p.name]?AN[p.name].t:'B','2026')+'<td>'+tb(p.tier)+'</td><td style="color:'+kC(p.kda)+';font-weight:700">'+p.kda.toFixed(2)+'</td><td>'+wr(p.winRate,p.wins,p.losses)+'</td><td>'+p.score.toLocaleString()+'</td><td>'+playerHistoryButton(p.name,'2026',p.games,'match-date-link')+'</td><td>'+p.dpm+'</td><td>'+p.gpm+'</td><td class="cs">'+p.compScore.toFixed(1)+'</td></tr>';}).join('');}
+function yR(data,scMap,year){return [...data].sort(function(a,b){return b.kda-a.kda;}).map(function(p,i){var sc=scMap&&scMap[p.name]!==undefined?scMap[p.name]:null;return '<tr><td class="rk">'+(i+1)+'</td>'+pnc(p.name,AN[p.name]?AN[p.name].t:'B',year)+(sc!==null?'<td>'+tbFromScore(sc)+'</td>':'')+'<td style="color:'+kC(p.kda)+';font-weight:700">'+p.kda.toFixed(2)+'</td><td>'+wr(p.winRate,p.wins,p.losses)+'</td><td>'+p.score.toLocaleString()+'</td><td>'+playerHistoryButton(p.name,year,p.games,'match-date-link')+'</td>'+(sc!==null?'<td class="cs">'+sc.toFixed(1)+'</td>':'')+'</tr>';}).join('');}
+function bCards(d6,sc25r,sc24r){var totalsByPlayer=new Map(calcAll(d6).map(function(player){return [player.name,player];}));return ALL.map(function(nm){var p6=d6.find(function(p){return p.name===nm;}),p5=d25.find(function(p){return p.name===nm;}),p4=d24.find(function(p){return p.name===nm;});var a=AN[nm]||{t:'B',ch:'',r:'',p:''};var tg=(p6?p6.games:0)+(p5?p5.games:0)+(p4?p4.games:0),tw=(p6?p6.wins:0)+(p5?p5.wins:0)+(p4?p4.wins:0),tl=(p6?p6.losses:0)+(p5?p5.losses:0)+(p4?p4.losses:0);var wK=totalsByPlayer.get(nm).kda,wR=(tw+tl)>0?tw/(tw+tl)*100:0;var tc={S:'#c084fc',A:'#60a5fa',B:'#4ade80'}[a.t]||'#94a3b8';function bar(p,bc,sc){var bh=p?'<div class="yb" style="height:'+Math.max(Math.min(p.kda/5*80,80),8)+'px;background:'+bc+'"><span>'+p.kda.toFixed(2)+'</span></div>':'<div class="ye">-</div>';var th=sc!=null?'<div style="font-size:.6rem;font-weight:700;color:'+tierColor(sc)+';text-align:center;margin-top:2px">'+getTierName(sc)+'</div><div style="font-size:.58rem;color:#64748b;text-align:center">('+sc.toFixed(1)+')</div>':'';return bh+th;}    // 레이더 차트 섹션
     var radarSection='';
     var rs=window._radarStats&&window._radarStats[nm];
     if(rs){
@@ -1036,13 +1094,13 @@ function bCards(d6,sc25r,sc24r){return ALL.map(function(nm){var p6=d6.find(funct
     if(topChData&&Array.isArray(topChData)&&topChData.length){
       topChHtml=topChData.map(function(c){
         var _ce=c.orig.replace(/'/g,"\\'");
-        return'<span onclick="showPlayerChampMatches(\''+_nme+'\',\''+_ce+'\')" style="cursor:pointer">'+c.disp+'</span>';
+        return'<span role="button" tabindex="0" aria-haspopup="dialog" onclick="showPlayerChampMatches(\''+_nme+'\',\''+_ce+'\')" style="cursor:pointer">'+c.disp+'</span>';
       }).join(' · ');
     }else{topChHtml=a.ch;}
-    var posBarHtml=(function(){var pd=window._posData;if(!pd||!pd.stats[nm])return'<div class="ci">📍 '+a.p+'</div>';var st=pd.stats[nm];var total=(st.T||0)+(st.J||0)+(st.M||0)+(st.B||0)+(st.S||0);if(!total)return'<div class="ci">📍 '+a.p+'</div>';var _nmEsc=nm.replace(/'/g,"\\'");var bars=['T','J','M','B','S'].map(function(pos){var n=st[pos]||0;if(!n)return'';var pct=Math.round(n/total*100);var col=POS_COL[pos]||'#94a3b8';return'<div onclick="showPosMatches(\''+_nmEsc+'\',\''+pos+'\')" style="display:flex;align-items:center;gap:4px;margin-bottom:3px;cursor:pointer;border-radius:4px;padding:1px 2px;transition:.12s" onmouseover="this.style.background=\'rgba(255,255,255,.05)\'" onmouseout="this.style.background=\'\'">'+posTagBox(pos)+'<div style="flex:1;height:5px;background:#0f172a;border-radius:3px;overflow:hidden"><div style="width:'+pct+'%;height:100%;background:'+col+';border-radius:3px"></div></div><span style="font-size:.58rem;color:#475569;min-width:34px;text-align:right">'+n+'회 '+pct+'%</span></div>';}).filter(Boolean).join('');return'<div style="border-top:1px solid rgba(51,65,85,.5);padding:8px 8px 4px"><div style="font-size:.6rem;color:#64748b;letter-spacing:.4px;margin-bottom:5px">포지션 출전 현황 <span style="font-size:.55rem;color:#334155">(탭하면 경기 목록)</span></div>'+bars+'</div>';}());
-return '<div class="card"><div class="ch" style="border-color:'+tc+';position:relative">'+at(a.t)+' <span class="cn" onclick="showPlayerMatches(\''+_nme+'\',null)" style="cursor:pointer">'+nm+'</span><div class="cr">'+a.r+'</div>'
-+'<span onclick="showPlayerMatches(\''+_nme+'\',null)" style="position:absolute;top:8px;right:10px;font-size:.65rem;font-weight:700;color:#64748b;cursor:pointer;background:rgba(129,140,248,.08);border:1px solid #334155;border-radius:5px;padding:2px 8px;transition:.15s" onmouseover="this.style.color=\'#a78bfa\';this.style.borderColor=\'#818cf8\'" onmouseout="this.style.color=\'#64748b\';this.style.borderColor=\'#334155\'">출전경기 ›</span>'
-+'</div><div class="ci">🏆 '+topChHtml+'</div><div class="cb"><div class="bg2" onclick="showPlayerMatches(\''+_nme+'\',\'2026\')" style="cursor:pointer" title="2026 경기 보기"><div class="bl">2026</div>'+bar(p6,'#818cf8',p6&&p6.compScore?p6.compScore:null)+'</div><div class="bg2" onclick="showPlayerMatches(\''+_nme+'\',\'2025\')" style="cursor:pointer" title="2025 경기 보기"><div class="bl">2025</div>'+bar(p5,'#34d399',sc25r?sc25r[nm]:null)+'</div><div class="bg2" onclick="showPlayerMatches(\''+_nme+'\',\'2024\')" style="cursor:pointer" title="2024 경기 보기"><div class="bl">2024</div>'+bar(p4,'#fb923c',sc24r?sc24r[nm]:null)+'</div></div><div class="cs2"><div class="csi"><span>3년평균KDA</span><b style="color:'+kC(wK)+'">'+wK.toFixed(2)+'</b></div><div class="csi"><span>총경기</span><b>'+tg+'</b></div><div class="csi"><span>3년승률</span><b>'+wR.toFixed(1)+'%</b></div></div>'+radarSection+posBarHtml+'</div>';}).join('');}
+    var posBarHtml=(function(){var pd=window._posData;if(!pd||!pd.stats[nm])return'<div class="ci">📍 '+a.p+'</div>';var st=pd.stats[nm];var total=(st.T||0)+(st.J||0)+(st.M||0)+(st.B||0)+(st.S||0);if(!total)return'<div class="ci">📍 '+a.p+'</div>';var _nmEsc=nm.replace(/'/g,"\\'");var bars=['T','J','M','B','S'].map(function(pos){var n=st[pos]||0;if(!n)return'';var pct=Math.round(n/total*100);var col=POS_COL[pos]||'#94a3b8';return'<div role="button" tabindex="0" aria-haspopup="dialog" onclick="showPosMatches(\''+_nmEsc+'\',\''+pos+'\')" style="display:flex;align-items:center;gap:4px;margin-bottom:3px;cursor:pointer;border-radius:4px;padding:1px 2px;transition:.12s" onmouseover="this.style.background=\'rgba(255,255,255,.05)\'" onmouseout="this.style.background=\'\'">'+posTagBox(pos)+'<div style="flex:1;height:5px;background:#0f172a;border-radius:3px;overflow:hidden"><div style="width:'+pct+'%;height:100%;background:'+col+';border-radius:3px"></div></div><span style="font-size:.58rem;color:#475569;min-width:34px;text-align:right">'+n+'회 '+pct+'%</span></div>';}).filter(Boolean).join('');return'<div style="border-top:1px solid rgba(51,65,85,.5);padding:8px 8px 4px"><div style="font-size:.6rem;color:#64748b;letter-spacing:.4px;margin-bottom:5px">포지션 출전 현황 <span style="font-size:.55rem;color:#334155">(탭하면 경기 목록)</span></div>'+bars+'</div>';}());
+return '<div class="card"><div class="ch" style="border-color:'+tc+';position:relative">'+at(a.t)+' <span class="cn" role="button" tabindex="0" aria-haspopup="dialog" onclick="showPlayerMatches(\''+_nme+'\',null)" style="cursor:pointer">'+nm+'</span><div class="cr">'+a.r+'</div>'
++'<span role="button" tabindex="0" aria-haspopup="dialog" onclick="showPlayerMatches(\''+_nme+'\',null)" style="position:absolute;top:8px;right:10px;font-size:.65rem;font-weight:700;color:#64748b;cursor:pointer;background:rgba(129,140,248,.08);border:1px solid #334155;border-radius:5px;padding:2px 8px;transition:.15s" onmouseover="this.style.color=\'#a78bfa\';this.style.borderColor=\'#818cf8\'" onmouseout="this.style.color=\'#64748b\';this.style.borderColor=\'#334155\'">출전경기 ›</span>'
++'</div><div class="ci">🏆 '+topChHtml+'</div><div class="cb"><div class="bg2" role="button" tabindex="0" aria-haspopup="dialog" onclick="showPlayerMatches(\''+_nme+'\',\'2026\')" style="cursor:pointer" title="2026 경기 보기"><div class="bl">2026</div>'+bar(p6,'#818cf8',p6&&p6.compScore?p6.compScore:null)+'</div><div class="bg2" role="button" tabindex="0" aria-haspopup="dialog" onclick="showPlayerMatches(\''+_nme+'\',\'2025\')" style="cursor:pointer" title="2025 경기 보기"><div class="bl">2025</div>'+bar(p5,'#34d399',sc25r?sc25r[nm]:null)+'</div><div class="bg2" role="button" tabindex="0" aria-haspopup="dialog" onclick="showPlayerMatches(\''+_nme+'\',\'2024\')" style="cursor:pointer" title="2024 경기 보기"><div class="bl">2024</div>'+bar(p4,'#fb923c',sc24r?sc24r[nm]:null)+'</div></div><div class="cs2"><div class="csi"><span>통산 KDA</span><b style="color:'+kC(wK)+'">'+(wK==null?'—':wK.toFixed(2))+'</b></div><div class="csi"><span>총경기</span><b>'+tg+'</b></div><div class="csi"><span>통산 승률</span><b>'+wR.toFixed(1)+'%</b></div></div>'+radarSection+posBarHtml+'</div>';}).join('');}
 function hC(icon,label,record,value,detail,cls){
   return '<div class="hc '+cls+'"><div class="hi">'+icon+'</div><div class="hl2">'+label+'</div>'
     +'<div class="hn">'+(record?record.name:'—')+'</div><div class="hv">'+(record?value:'—')+'</div>'
@@ -1056,7 +1114,7 @@ function hC(icon,label,record,value,detail,cls){
 // matchLog → 선수별 경기 레코드 배열 (팀 합계 포함)
 function mlBuildPlayerGames(matchLog){
   var games=[];
-  (matchLog||[]).forEach(function(m){
+  (matchLog||[]).forEach(function(m,idx){
     if(!m.team1||!m.team2)return;
     var kdaMap={};
     if(m.playerKda){
@@ -1070,13 +1128,13 @@ function mlBuildPlayerGames(matchLog){
         kdaMap[name]=st;
       });
     }
+    var positions=matchPositionSlots(m);
     [[m.team1,m.result==='1팀 승'],[m.team2,m.result==='2팀 승']].forEach(function(pair){
       var entries=pair[0].split('|').map(function(e){
         var bi=e.lastIndexOf('(');if(bi<0)return null;
         return{name:e.substring(0,bi).trim(),champ:e.substring(bi+1).replace(')','').trim()};
       }).filter(Boolean);
       if(entries.length<3)return;
-      var posArr=_POS_MAP[entries.length]||_POS_MAP[5];
       var teamK=0,teamD=0,teamDmg=0,dmgOK=true;
       var members=[],missingReg=false;
       entries.forEach(function(en,idx){
@@ -1086,11 +1144,11 @@ function mlBuildPlayerGames(matchLog){
         if(!st){missingReg=true;return;} // 정규 선수인데 KDA 누락 → 데이터 불완전
         teamK+=st.k;teamD+=st.d;
         if(st.ddealt>0)teamDmg+=st.ddealt;else dmgOK=false;
-        members.push({name:en.name,pos:posArr[idx]||null,st:st});
+        members.push({name:en.name,pos:positions[idx]||null,st:st});
       });
       if(missingReg)return; // 정규 선수 KDA 누락 팀은 제외 (게스트 누락은 허용)
       members.forEach(function(mb){
-        games.push({name:mb.name,year:m.year,date:m.date,pos:mb.pos,size:entries.length,win:pair[1],
+        games.push({idx:idx,name:mb.name,year:m.year,date:m.date,pos:mb.pos,size:entries.length,win:pair[1],
           k:mb.st.k,d:mb.st.d,a:mb.st.a,dmg:mb.st.ddealt||0,
           teamK:teamK,teamD:teamD,teamDmg:teamDmg,dmgOK:dmgOK});
       });
@@ -1203,17 +1261,33 @@ function statZNorm(vals,names,gamesMap,K){
 // 같은 포지션에서 뛴 경기만 모아 롤 상대 지표로 랭킹
 // 연도 탭(2026/2025/2024/3년종합) × 포지션 탭(T/J/M/B/S)
 var _POSLB_LABEL={T:'탑',J:'정글',M:'미드',B:'원딜',S:'서폿'};
-var _POSLB_SCOPES=[['2026','2026년'],['2025','2025년'],['2024','2024년'],['all','🌐 3년 종합']];
+var _POSLB_SCOPES=seasonChoices();
+function posLbEligibleGame(game,scope){
+  return game.pos&&game.teamK>0&&game.teamD>0&&(scope==='all'||game.year===scope);
+}
+function matchHistoryButton(label,kind,params){
+  return '<button type="button" class="match-date-link" aria-haspopup="dialog" data-history-kind="'+kind
+    +'" data-history-params="'+encodeURIComponent(JSON.stringify(params))+'">'+label+'</button>';
+}
+function playerHistoryByIndex(player){
+  return new Map((getMatchAppearances().byPlayer.get(player)||[]).map(function(item){return [item.idx,item];}));
+}
+function showPositionHistory(player,scope,pos){
+  var index=playerHistoryByIndex(player);
+  var rows=(window._mlGames||[]).filter(function(game){
+    return game.name===player&&game.pos===pos&&posLbEligibleGame(game,scope)&&index.has(game.idx);
+  }).map(function(game){return {...index.get(game.idx),pos:game.pos};});
+  window.showMatchHistory(player+' '+_POSLB_LABEL[pos]+' 출전 경기 ('+(scope==='all'?seasonTotalLabel:scope+'시즌')+')',rows);
+}
 function renderPosLbPage(){
   var games=window._mlGames||[],base=window._mlBase||{};
-  if(!games.length)return'<div class="spinner">⏳ 데이터 로딩 중...</div>';
+  if(!games.length)return emptyMatchDetails('포지션별 기록');
 
   // 스코프별(연도) 포지션 데이터 빌드
   function buildScope(scope){
     var acc={};
     games.forEach(function(g){
-      if(!g.pos||g.teamK<=0||g.teamD<=0)return;
-      if(scope!=='all'&&g.year!==scope)return;
+      if(!posLbEligibleGame(g,scope))return;
       var key=g.pos+'|'+g.name;
       if(!acc[key])acc[key]={pos:g.pos,name:g.name,n:0,wins:0,rawKA:0,rawK:0,rawTeamK:0,rawD:0,rawTeamD:0,rawDmg:0,rawTeamDmg:0,
         actK:0,expK:0,actKP:0,expKP:0,actD:0,expD:0,actDmg:0,expDmg:0};
@@ -1249,7 +1323,7 @@ function renderPosLbPage(){
   var info='<div style="margin-bottom:16px;padding:14px 18px;background:#1e293b;border-radius:10px;border-left:3px solid #818cf8;font-size:.8rem;color:#94a3b8;line-height:1.7">'
     +'🧭 <b style="color:#f1f5f9">포지션별 리더보드</b> — 해당 포지션으로 출전한 경기만 집계합니다. '
     +'<b style="color:#f1f5f9">롤 스코어</b>는 같은 포지션 리그 평균 대비 킬·딜지분(30%) + 킬관여율(35%) + 데스회피(15%) + 보정승률(20%) 조합 (평균 50점). '
-    +'<span style="color:#64748b">시즌 탭은 3경기, 3년 종합은 5경기 이상만 순위에 오릅니다. 3년 종합은 연도가중(2026×5·2025×2·2024×0.5) 적용.</span></div>';
+    +'<span style="color:#64748b">시즌 탭은 3경기, 통산은 5경기 이상만 순위에 오릅니다. 통산은 연도가중(2026×5·2025×2·2024×0.5) 적용.</span></div>';
   var yearBtns='<div class="yt" style="margin-bottom:10px">'+_POSLB_SCOPES.map(function(pair,i){
     return'<button class="yb2'+(i===0?' act':'')+'" data-poslb-yr="'+pair[0]+'" onclick="setPosLbYear(\''+pair[0]+'\')">'+pair[1]+'</button>';
   }).join('')+'</div>';
@@ -1269,7 +1343,7 @@ function renderPosLbPage(){
       var rows=ranked.map(function(r,ri){
         var wrCol=r.wr>=55?'#4ade80':r.wr>=50?'#60a5fa':'#f87171';
         return'<tr><td class="rk">'+(ri+1)+'</td>'+pnc(r.name,AN[r.name]?AN[r.name].t:'B')
-          +'<td>'+r.n+'</td>'
+          +'<td>'+matchHistoryButton(r.n,'position',[r.name,scope,p])+'</td>'
           +'<td style="color:'+wrCol+';font-weight:700">'+r.wr.toFixed(1)+'%</td>'
           +'<td style="color:#60a5fa;font-weight:700">'+r.kpPct.toFixed(1)+'%</td>'
           +'<td>'+(r.dmgPct!=null?'<span style="color:#fb923c;font-weight:700">'+r.dmgPct.toFixed(1)+'%</span>':'<span style="color:#475569">-</span>')+'</td>'
@@ -1462,7 +1536,8 @@ function kBar(v,max){var pct=max>0?Math.min(v/max*100,100):0;var col=pct>=70?'#a
 // 승률 랭킹 — 해당 시즌 전체 경기 기준. 승률과 함께 승/패를 병기해 표본 크기를 드러냄
 function bWinRateLB(d6,yr){
   var isAll=!yr||yr==='all';
-  var subLbl=isAll?'2024-2026 종합':yr==='26'?'2026년':yr==='25'?'2025년':'2024년';
+  var year=SEASON_YEARS.find(function(value){return value.slice(-2)===yr;})||null;
+  var subLbl=year?year+'년':seasonRange+' 종합';
   function yearWL(p,key){var x=p||{};return{w:+(x.wins||0),l:+(x.losses||0)};}
   var data=ALL.map(function(n){
     var p6=yearWL(d6.find(function(p){return p.name===n;}));
@@ -1479,13 +1554,13 @@ function bWinRateLB(d6,yr){
   }).filter(function(p){return p.g>0;})
     .sort(function(a,b){return (b.wr-a.wr)||(b.g-a.g);});
   if(!data.length)return'';
-  var podHtml=pod(data,'wr',function(value){return value.toFixed(1)+'%';});
+  var podHtml=pod(data,'wr',function(value){return value.toFixed(1)+'%';},year);
   function yc(v){if(v==null)return'<td style="color:#475569">-</td>';var col=v>=55?'#4ade80':v>=50?'#60a5fa':'#f87171';return'<td style="color:'+col+'">'+v.toFixed(1)+'%</td>';}
   var thCols=isAll?'<th style="color:#818cf8">2026</th><th style="color:#34d399">2025</th><th style="color:#fb923c">2024</th>':'';
   var rows=data.map(function(p,i){
-    return'<tr><td class="rk">'+(i+1)+'</td>'+pnc(p.name,AN[p.name]?AN[p.name].t:'B')
+    return'<tr><td class="rk">'+(i+1)+'</td>'+pnc(p.name,AN[p.name]?AN[p.name].t:'B',year)
       +'<td>'+wr(p.wr,p.w,p.l)+'</td>'
-      +'<td>'+p.g+'</td>'
+      +'<td>'+playerHistoryButton(p.name,year,p.g,'match-date-link')+'</td>'
       +(isAll?yc(p.r26)+yc(p.r25)+yc(p.r24):'')
       +'</tr>';
   }).join('');
@@ -1497,11 +1572,10 @@ function leaderboardTable(title,subtitle,columns,rows,podium){
     +(podium||'')+'<table class="t"><thead><tr>'+columns+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 function recordSeasons(d6,ka26,ka25,ka24){
-  return [
-    {year:'2026',cls:'cy26',color:'#818cf8',players:d6,kda:ka26},
-    {year:'2025',cls:'cy25',color:'#34d399',players:d25,kda:ka25},
-    {year:'2024',cls:'cy24',color:'#fb923c',players:d24,kda:ka24}
-  ];
+  var players=[d6,d25,d24],kda=[ka26,ka25,ka24],colors=['#818cf8','#34d399','#fb923c'];
+  return SEASON_YEARS.map(function(year,index){
+    return {year:year,cls:'cy'+year.slice(-2),color:colors[index],players:players[index],kda:kda[index]};
+  });
 }
 function seasonRecord(name,season){
   var player=season.players.find(function(p){return p.name===name;});
@@ -1570,13 +1644,13 @@ function renderPerGameLeaderboards(seasons,year){
       var history=isAll?seasonTrendCells(seasons,player.records,function(record){
         return record&&record[key]!=null?record[key]/record.games:null;
       },2,true):'';
-      return '<tr><td class="rk">'+(i+1)+'</td>'+pnc(player.name,AN[player.name]?AN[player.name].t:'B')
-        +'<td><strong>'+player.average.toFixed(2)+'</strong></td><td>'+player.games+'</td>'+history+'</tr>';
+      return '<tr><td class="rk">'+(i+1)+'</td>'+pnc(player.name,AN[player.name]?AN[player.name].t:'B',isAll?null:year)
+        +'<td><strong>'+player.average.toFixed(2)+'</strong></td><td>'+playerHistoryButton(player.name,isAll?null:year,player.games,'match-date-link')+'</td>'+history+'</tr>';
     }).join('');
     var columns='<th>#</th><th>소환사</th><th>'+label+'</th><th>경기</th>'
       +(isAll?recordYearHeaders(seasons)+'<th>추세</th>':'');
-    var podium=pod(data,'average',function(value){return value.toFixed(2);});
-    return leaderboardTable(icon+' '+label+' 리더보드',isAll?'2024-2026 종합':year+'년',columns,
+    var podium=pod(data,'average',function(value){return value.toFixed(2);},isAll?null:year);
+    return leaderboardTable(icon+' '+label+' 리더보드',isAll?''+seasonRange+' 종합':year+'년',columns,
       rows||'<tr><td colspan="'+(isAll?8:4)+'">집계된 기록이 없습니다.</td></tr>',podium);
   }
   return perGameTable('⚔️','경기당 킬','k')+perGameTable('🤝','경기당 어시스트','a');
@@ -1615,7 +1689,7 @@ function bRec(seasons){
     return '<div class="rsc"><div class="rst">'+title+'</div><div class="hg">'
       +card('⚡',total?'통산 KDA 1위':'KDA 1위','kda',2)
       +card('🎯',total?'통산 최고 승률':'최고 승률','winRate',1,'%')
-      +card('💰',(total?'시즌 승점 합계 1위':'최고 승점')+' <span class="tip-icon" data-tip-id="score">i</span>','score')
+      +card('💰',(total?'시즌 승점 합계 1위':'최고 승점')+' <span class="tip-icon" role="button" tabindex="0" aria-label="설명 보기" data-tip-id="score">i</span>','score')
       +card('⚔️',total?'통산 최다 킬':'최다 킬','k')
       +card('🤝',total?'통산 최다 어시스트':'최다 어시스트','a')
       +'</div></div>';
@@ -1639,19 +1713,19 @@ function bRec(seasons){
       return '<tr><td class="rk">'+(i+1)+'</td>'+playerCell(player.name)+'<td>'+kBar(player.total[key],max)+'</td>'
         +player.records.map(function(record){return '<td>'+recordDisplay(record?record[key]:null)+'</td>';}).join('')+'</tr>';
     }).join('');
-    return heading+'<table class="t"><thead><tr><th>#</th><th>선수</th><th>3년 합산</th>'
+    return heading+'<table class="t"><thead><tr><th>#</th><th>선수</th><th>통산</th>'
       +recordYearHeaders(seasons)+'</tr></thead><tbody>'+rows+'</tbody></table>';
   }
 
   return '<div class="rec-note">통산 KDA는 (총 킬 + 총 어시스트) ÷ 총 데스입니다. KDA·승률 1위는 해당 기간 '+minRateGames+'경기 이상 출전한 선수 기준입니다.</div>'
-    +recordCards('🏅 3년 종합 기록','call',players.map(function(p){return p.total;}),true)
+    +recordCards('🏅 '+seasonTotalLabel+' 기록','call',players.map(function(p){return p.total;}),true)
     +seasons.map(function(season,i){
       return recordCards('<span style="color:'+season.color+'">●</span> '+season.year+'년 기록',season.cls,
         players.map(function(p){return p.records[i];}),false);
     }).join('')
     +renderDurationSection()+renderStreakSection()
     +trendSection('📈 KDA 연도별 추이','kda',2,true,true)
-    +trendSection('💰 시즌 승점 <span class="tip-icon" data-tip-id="score">i</span>','score',null,false,false)
+    +trendSection('💰 시즌 승점 <span class="tip-icon" role="button" tabindex="0" aria-label="설명 보기" data-tip-id="score">i</span>','score',null,false,false)
     +cumulativeSection('🏆 누적 승리수','wins')
     +cumulativeSection('⚔️ 통산 최다 킬','k')
     +cumulativeSection('🤝 통산 최다 어시스트','a');
@@ -1659,45 +1733,57 @@ function bRec(seasons){
 // ── 연승·연패 기록 ────────────────────────────────────────────────
 // 경기 로그를 날짜 오름차순으로 훑어 선수별 최장 연승/연패와 현재 진행 중인 기록을 뽑는다
 function buildStreaks(matchLog){
-  var log=(matchLog||[]).slice().sort(function(a,b){
-    if(a.date!==b.date)return a.date<b.date?-1:1;
-    return (a.row||0)-(b.row||0);      // 같은 날은 시트 기록 순서(=시간순)
+  var log=(matchLog||[]).map(function(match,idx){return {match:match,idx:idx};}).sort(function(a,b){
+    if(a.match.date!==b.match.date)return a.match.date<b.match.date?-1:1;
+    return (a.match.row||0)-(b.match.row||0);
   });
-  var st={};
-  ALL.forEach(function(n){st[n]={bestW:0,bestL:0,curW:0,curL:0,last:null,games:0};});
-  log.forEach(function(m){
-    var win1=m.result==='1팀 승';
-    [[m.team1,win1],[m.team2,!win1]].forEach(function(pair){
-      (pair[0]||'').split('|').forEach(function(e){
-        var b=e.lastIndexOf('(');if(b<0)return;
-        var nm=e.substring(0,b).trim();
-        var s=st[nm];if(!s)return;
-        s.games++;
-        if(pair[1]){s.curW++;s.curL=0;if(s.curW>s.bestW)s.bestW=s.curW;s.last='W';}
-        else{s.curL++;s.curW=0;if(s.curL>s.bestL)s.bestL=s.curL;s.last='L';}
+  var streaks={};
+  ALL.forEach(function(player){streaks[player]={wins:[],losses:[],current:[],won:null,games:0};});
+  log.forEach(function(entry){
+    var match=entry.match, seen=new Set();
+    var winner=match.result==='1팀 승'?0:match.result==='2팀 승'?1:null;
+    [match.team1,match.team2].forEach(function(team,side){
+      parseTeam(team).forEach(function(player){
+        var streak=streaks[player.player];
+        if(!streak||seen.has(player.player))return;
+        seen.add(player.player);
+        streak.games++;
+        var won=winner===null?null:winner===side;
+        if(won===null||won!==streak.won)streak.current=[];
+        streak.won=won;
+        if(won===null)return;
+        streak.current.push(entry.idx);
+        var kind=won?'wins':'losses';
+        if(streak.current.length>=streak[kind].length)streak[kind]=streak.current.slice();
       });
     });
   });
-  return st;
+  return streaks;
+}
+function showStreakHistory(player,indices,label){
+  var index=playerHistoryByIndex(player);
+  var rows=indices.filter(function(idx){return index.has(idx);}).map(function(idx){return index.get(idx);});
+  window.showMatchHistory(player+' '+label,rows);
 }
 function renderStreakSection(){
-  var st=buildStreaks(window._matchLog||[]);
-  var list=ALL.map(function(n){var s=st[n];return{name:n,bestW:s.bestW,bestL:s.bestL,
-    cur:s.last==='W'?s.curW:s.last==='L'?-s.curL:0,games:s.games};})
-    .filter(function(x){return x.games>0;});
-  if(!list.length)return'';
-  var byW=list.slice().sort(function(a,b){return b.bestW-a.bestW;});
-  var rows=byW.map(function(x,i){
-    var curTxt=x.cur>0?'<span style="color:#4ade80;font-weight:800">'+x.cur+'연승 중</span>'
-      :x.cur<0?'<span style="color:#f87171;font-weight:800">'+(-x.cur)+'연패 중</span>'
-      :'<span style="color:#475569">-</span>';
-    return'<tr><td class="rk">'+(i+1)+'</td>'+pnc(x.name,AN[x.name]?AN[x.name].t:'B')
-      +'<td style="color:#4ade80;font-weight:800">'+x.bestW+'연승</td>'
-      +'<td style="color:#f87171;font-weight:800">'+x.bestL+'연패</td>'
-      +'<td>'+curTxt+'</td></tr>';
+  var streaks=buildStreaks(window._matchLog||[]);
+  var byWins=ALL.filter(function(name){return streaks[name].games;}).sort(function(a,b){
+    return streaks[b].wins.length-streaks[a].wins.length;
+  });
+  if(!byWins.length)return'';
+  function historyLink(name,indices,label,heading){
+    return indices.length?matchHistoryButton(indices.length+label,'streak',[name,indices,heading]):'—';
+  }
+  var rows=byWins.map(function(name,i){
+    var streak=streaks[name];
+    var current=streak.won?'연승 중':'연패 중';
+    return '<tr><td class="rk">'+(i+1)+'</td>'+pnc(name,AN[name]?AN[name].t:'B')
+      +'<td style="color:#4ade80;font-weight:800">'+historyLink(name,streak.wins,'연승','최장 연승')+'</td>'
+      +'<td style="color:#f87171;font-weight:800">'+historyLink(name,streak.losses,'연패','최장 연패')+'</td>'
+      +'<td style="color:'+(streak.won?'#4ade80':'#f87171')+'">'+historyLink(name,streak.current,current,current)+'</td></tr>';
   }).join('');
   return'<h3 class="st">🔥 연승 · 연패 기록</h3>'
-    +'<div style="font-size:.74rem;color:#64748b;margin-bottom:8px">3년 전체 경기를 시간순으로 훑어 구한 최장 기록입니다. 「진행 중」은 가장 최근 경기 기준입니다.</div>'
+    +'<div style="font-size:.74rem;color:#64748b;margin-bottom:8px">확인 가능한 경기 로그 기준입니다. 연승·연패를 누르면 해당 기록을 만든 경기가 열립니다.</div>'
     +'<table class="t"><thead><tr><th>#</th><th>선수</th><th>최장 연승</th><th>최장 연패</th><th>진행 중</th></tr></thead>'
     +'<tbody>'+rows+'</tbody></table>';
 }
@@ -1725,7 +1811,7 @@ function renderDurationSection(){
   var shortest=withDur.slice().sort(function(a,b){return a.min-b.min;})[0];
   // 클릭 시 해당 경기 상세 로그 팝업
   function lnk(x,col,label){
-    return'<span onclick="showMatchPopup('+x.idx+')" title="'+x.m.date+' 경기 상세 보기" '
+    return'<span role="button" tabindex="0" aria-haspopup="dialog" onclick="showMatchPopup('+x.idx+')" title="'+x.m.date+' 경기 상세 보기" '
       +'style="cursor:pointer;color:'+col+';font-weight:800;text-decoration:underline;text-decoration-color:rgba(148,163,184,.35)">'
       +fmt(x.min)+'</span>'
       +'<div style="font-size:.66rem;color:#475569;margin-top:1px">'+x.m.date+' · '+x.m.result+'</div>';
@@ -1789,11 +1875,10 @@ function renderGradePage(d6,sc25r,sc24r){
     +'</div>';
   }).join('');
 
-  var methodBox='<div style="background:#1e293b;border-radius:12px;padding:18px 22px;border:1px solid #334155;margin-bottom:16px">'
-    +'<div style="font-size:.85rem;font-weight:800;color:#818cf8;margin-bottom:10px">📐 등급 산정 방식</div>'
+  var methodBox='<details class="method-details"><summary>등급 산정 방식</summary>'
     +'<div style="font-size:.82rem;color:#94a3b8;line-height:1.9">'
     +'6가지 스탯을 각각 <b style="color:#f1f5f9">0~100점</b>(리그 평균 50점)으로 산출하고, 합산한 <b style="color:#f1f5f9">STAT SCORE(최대 600점)</b>로 등급을 결정합니다.<br>'
-    +'각 스탯은 <b style="color:#f1f5f9">같은 포지션 평균 대비</b> 상대값을 z-score로 환산(롤 보정)하며, 경기 수가 적으면 평균으로 수축해 소수 경기 뻥튀기를 방지합니다.<br>'
+    +'같은 포지션의 평균과 비교해 스탯을 계산합니다. 경기 수가 적을 때는 평균에 가깝게 점수를 보정합니다.<br>'
     +'<span style="color:#60a5fa">⚔️ 공격력</span> — 롤 대비 딜지분(DMG%)+킬지분 &nbsp;·&nbsp; <span style="color:#60a5fa">🛡️ 생존력</span> — 롤 대비 데스 회피<br>'
     +'<span style="color:#60a5fa">🤝 팀워크</span> — 롤 대비 킬관여율(KP%) &nbsp;·&nbsp; <span style="color:#a78bfa">🏆 승부력</span> — 보정 승률+수상 결정력<br>'
     +'<span style="color:#f472b6">📊 안정성</span> — 경기 기복(σ) 낮을수록 고득점 &nbsp;·&nbsp; <span style="color:#fbbf24">🎮 챔피언폭</span> — 챔프 다양성 × 보정 승률<br>'
@@ -1803,9 +1888,9 @@ function renderGradePage(d6,sc25r,sc24r){
       +'<span style="color:#f1f5f9;font-weight:700">2026 × 5</span><span style="color:#475569"> · </span>'
       +'<span style="color:#f1f5f9;font-weight:700">2025 × 2</span><span style="color:#475569"> · </span>'
       +'<span style="color:#f1f5f9;font-weight:700">2024 × 0.5</span>'
-      +'<span style="color:#64748b;font-size:.78rem;display:block;margin-top:3px">최근 기록에 집중 반영 — 2024년 이전 기록은 대폭 축소 (초보 시절 데이터 영향 최소화)</span>'
+      +'<span style="color:#64748b;font-size:.78rem;display:block;margin-top:3px">최근 시즌의 기록에 더 높은 가중치를 적용합니다.</span>'
     +'</div>'
-    +'</div></div>';
+    +'</div></details>';
 
   var info='<div style="margin-bottom:24px">'
     +methodBox
@@ -1842,7 +1927,7 @@ function renderGradePage(d6,sc25r,sc24r){
       +'</div>';
     }
     return'<div class="kda-section-wrap" style="margin-bottom:20px">'
-      +'<div class="kda-section-title">🎖️ 등급 분포 <span class="ka-sub">3년 종합 · '+scores.length+'명</span></div>'
+      +'<div class="kda-section-title">🎖️ 등급 분포 <span class="ka-sub">'+seasonTotalLabel+' · '+scores.length+'명</span></div>'
       +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">'+chips+'</div>'
       +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
         +stat('최고 STAT SCORE',top.total+'점',top.name,'#c084fc')
@@ -1882,7 +1967,7 @@ function renderGradePage(d6,sc25r,sc24r){
       +'</tr>';
   }).join('');
   var tbl='<div class="kda-section-wrap">'
-    +'<div class="kda-section-title">📊 선수 등급 랭킹 <span class="ka-sub">STAT SCORE 기준 · 3년 합산</span></div>'
+    +'<div class="kda-section-title">📊 선수 등급 랭킹 <span class="ka-sub">STAT SCORE 기준 · 통산</span></div>'
     +'<table class="t"><thead><tr><th>#</th><th>선수</th><th>STAT SCORE</th><th>스탯 상세</th></tr></thead>'
     +'<tbody>'+rows+'</tbody></table></div>';
   return info+gradeDist+tbl;
@@ -1901,19 +1986,23 @@ function parsePosString(s){
 // ── 포지션 데이터 빌드 (matchLog 기반) ─────────────────────────────
 // 4v4: T J M B / 3v3: T M B
 var _POS_MAP={5:['T','J','M','B','S'],4:['T','J','M','B'],3:['T','M','B']};
+function matchPositionSlots(match){
+  var first=parseTeam(match.team1).length,second=parseTeam(match.team2).length;
+  return first===second?(_POS_MAP[first]||[]):[];
+}
 var POS_COL={T:'#f87171',J:'#4ade80',M:'#818cf8',B:'#60a5fa',S:'#fbbf24'};
 
 function buildPosData(matchLog){
   var stats={},champPos={},matchPos={};
   (matchLog||[]).forEach(function(m){
+    var positions=matchPositionSlots(m);
     [[m.team1,true],[m.team2,false]].forEach(function(pair){
       var teamStr=pair[0];
       if(!teamStr)return;
       var entries=teamStr.split('|');
-      var posArr=_POS_MAP[entries.length]||_POS_MAP[5];
       entries.forEach(function(e,idx){
-        if(idx>=posArr.length)return;
-        var pos=posArr[idx];
+        if(idx>=positions.length)return;
+        var pos=positions[idx];
         var bi=e.lastIndexOf('(');if(bi<0)return;
         var player=e.substring(0,bi).trim();
         var champ=e.substring(bi+1).replace(')','').trim();
@@ -1968,10 +2057,10 @@ function champPosTagHtml(player,champ){
 function renderRosterPage(){
   var html='<div style="max-width:900px">'
     +'<div style="margin-bottom:18px;padding:14px 18px;background:#1e293b;border-radius:10px;border-left:3px solid #818cf8;font-size:.82rem;color:#94a3b8">'
-    +'🎲 출전 선수를 선택하고 대진표 생성 버튼을 누르면 실력 균형을 고려한 팀 로스터를 자동으로 생성합니다.'
+    +'출전 선수를 선택하고 대진표를 생성하세요. 팀 전력과 맞라인 격차를 함께 고려합니다.'
     +'</div>'
     // 선수 선택
-    +'<div style="margin-bottom:10px;display:flex;align-items:center;gap:10px">'
+    +'<div class="roster-toolbar">'
       +'<span style="font-size:.88rem;font-weight:700;color:#f1f5f9">출전 선수 선택</span>'
       +'<button onclick="rosterToggleAll(true)"  style="padding:3px 10px;border-radius:6px;border:1px solid #475569;background:none;color:#94a3b8;font-size:.72rem;cursor:pointer;font-family:inherit">전체 선택</button>'
       +'<button onclick="rosterToggleAll(false)" style="padding:3px 10px;border-radius:6px;border:1px solid #475569;background:none;color:#94a3b8;font-size:.72rem;cursor:pointer;font-family:inherit">전체 해제</button>'
@@ -1983,52 +2072,70 @@ function renderRosterPage(){
       var rs=window._radarStats&&window._radarStats[nm];
       var ss=rs?Math.round((rs.atk||0)+(rs.survive||0)+(rs.teamwork||0)+(rs.compete||0)+(rs.stability||0)+(rs.champPool||0)):0;
       var id='rck-'+nm.replace(/\s/g,'_');
-      return'<div class="roster-chk selected" id="'+id+'" onclick="rosterToggle(this)">'
-        +'<input type="checkbox" class="roster-check" value="'+nm+'" checked style="display:none">'
+      return'<label class="roster-chk selected" id="'+id+'">'
+        +'<input type="checkbox" class="roster-check" aria-label="'+nm+'" value="'+nm+'" checked>'
         +at(a.t)
         +'<div style="flex:1;min-width:0">'
           +'<div style="font-size:.82rem;font-weight:700;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+nm+'</div>'
-          +'<div style="font-size:.66rem;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+a.p+'</div>'
+          +'<div class="roster-roles">'+a.p+'</div>'
         +'</div>'
         +(ss?'<span style="font-size:.68rem;color:#64748b">'+ss+'</span>':'')
-      +'</div>';
+      +'</label>';
     }).join('')
     +'</div>'
     // 생성 버튼
     +'<div style="display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;align-items:center">'
       +'<button class="roster-btn" onclick="generateRoster()" style="background:linear-gradient(135deg,#818cf8,#c084fc);color:#fff;font-size:1rem;padding:12px 28px">🎲 대진표 생성</button>'
       +'<button class="roster-btn" id="roster-reroll" onclick="generateRoster()" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;display:none">🔄 다시 뽑기</button>'
-      +'<button class="roster-btn" id="roster-copy-btn" onclick="copyRoster()" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;display:none">📋 슬랙 공유</button>'
+      +'<button class="roster-btn" id="roster-copy-btn" onclick="copyRoster()" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;display:none">📋 대진표 복사</button>'
       +'<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #334155;border-radius:8px;background:#1e293b">'
         +'<label style="display:flex;align-items:center;gap:6px;font-size:.78rem;color:#94a3b8;cursor:pointer;margin:0">'
           +'<input type="checkbox" id="roster-recent-form" style="accent-color:#818cf8">🔥 최근 폼 반영'
         +'</label>'
-        +'<span class="tip-icon" data-tip-id="roster-recent">i</span>'
+        +'<span class="tip-icon" role="button" tabindex="0" aria-label="설명 보기" data-tip-id="roster-recent">i</span>'
       +'</span>'
     +'</div>'
     // 결과 영역
     +'<div id="roster-result"></div>'
   +'</div>';
-  document.getElementById('roster-inner').innerHTML=html;
+  window._rosterResult=null;
+  var roster=document.getElementById('roster-inner');
+  roster.innerHTML=html;
+  roster.onchange=function(event){
+    var input=event.target;
+    if(input.matches('.roster-check')){
+      input.closest('.roster-chk').classList.toggle('selected',input.checked);
+      updateRosterCount();
+    }else if(input.id!=='roster-recent-form')return;
+    invalidateRoster();
+  };
   updateRosterCount();
 }
 
-window.rosterToggle=function(lbl){
-  lbl.classList.toggle('selected');
-  var cb=lbl.querySelector('input');
-  cb.checked=!cb.checked;
-  updateRosterCount();
-};
+
 window.rosterToggleAll=function(on){
-  document.querySelectorAll('.roster-chk').forEach(function(l){
-    l.classList.toggle('selected',on);
-    l.querySelector('input').checked=on;
+  var changed=false;
+  document.querySelectorAll('.roster-check').forEach(function(input){
+    if(input.checked!==on)changed=true;
+    input.checked=on;
+    input.closest('.roster-chk').classList.toggle('selected',on);
   });
   updateRosterCount();
+  if(changed)invalidateRoster();
 };
+function invalidateRoster(){
+  if(!window._rosterResult)return;
+  window._rosterResult=null;
+  var copy=document.getElementById('roster-copy-btn');
+  copy.disabled=true;
+  copy.textContent='다시 생성 필요';
+  document.getElementById('roster-reroll').style.display='none';
+  document.getElementById('roster-result').innerHTML='<p class="data-notice" role="status">출전 선수 또는 설정이 변경됐어요. 대진표를 다시 생성하세요.</p>';
+}
 function updateRosterCount(){
   var n=document.querySelectorAll('.roster-check:checked').length;
-  var fmt=n<6?'(최소 6명 필요)':n===10?'5v5':n===12?'5v5 + 식스맨 2명':n===8?'4v4':n===6?'3v3':n+'명';
+  var size=Math.min(5,Math.floor(n/2)),bench=n-size*2;
+  var fmt=n<6?'최소 6명 필요':size+'대'+size+(bench?' · 대기 '+bench+'명':'');
   var el=document.getElementById('roster-count');
   if(el)el.textContent=n+'명 선택 · '+fmt;
 }
@@ -2371,7 +2478,7 @@ window.generateRoster=function(){
           +'</div>'
           +'<div style="font-size:.75rem;color:#94a3b8;line-height:1.6">'
             +'선수별 <b style="color:#e2e8f0">복합점수(레이더 STAT SCORE 50% + 보정승률 50%)</b>를 합산한 값입니다. '
-            +'팀 배정에 쓰는 점수와 동일한 기준이라, 표시되는 균형%가 실제 배정 품질을 그대로 반영합니다.'
+            +'대진표는 이 점수와 맞라인 배정을 함께 고려합니다.'
           +'</div>'
         +'</div>'
 
@@ -2383,7 +2490,7 @@ window.generateRoster=function(){
           +'</div>'
           +'<div style="font-size:.75rem;color:#94a3b8;line-height:1.6">'
             +'낮은 팀 스코어 ÷ 높은 팀 스코어 × 100으로 계산합니다. '
-            +'모든 팀 분할을 전수 평가한 뒤 균형 상위 조합만 후보로 남기므로, 어떤 결과가 나와도 <b style="color:#e2e8f0">95% 이상</b>의 균형이 보장되는 것이 기본입니다.'
+            +'선택한 선수와 포지션에 맞춰 전력 균형을 우선합니다.'
           +'</div>'
         +'</div>'
 
@@ -2405,20 +2512,22 @@ window.generateRoster=function(){
 
   document.getElementById('roster-result').innerHTML=
     '<div style="background:#1e293b;border-radius:12px;border:1px solid #334155;overflow:hidden">'
-      +'<div style="padding:14px 18px;background:rgba(129,140,248,.08);border-bottom:1px solid #334155;display:flex;align-items:center;gap:12px">'
+      +'<div class="roster-result-head" style="padding:14px 18px;background:rgba(129,140,248,.08);border-bottom:1px solid #334155">'
         +'<span style="font-size:1rem;font-weight:800;color:#f1f5f9">🎮 대진표</span>'
         +'<span style="font-size:.75rem;color:'+balCol+';font-weight:700;background:rgba(255,255,255,.06);padding:2px 10px;border-radius:10px">⚖️ 전력 균형 '+balance+'%</span>'
-        +'<span style="font-size:.75rem;color:#7dd3fc;font-weight:700;background:rgba(255,255,255,.06);padding:2px 10px;border-radius:10px" title="팀 복합점수 차이를 Elo 방식으로 환산한 예상 승률">📈 예상 승률 · 1팀 '+winProb1+'% : '+(100-winProb1)+'% 2팀</span>'
+        +'<span style="font-size:.75rem;color:#7dd3fc;font-weight:700;background:rgba(255,255,255,.06);padding:2px 10px;border-radius:10px" title="팀 복합점수 차이를 Elo 방식으로 환산한 예상 승률">📈 전력 점수 기준 예상 승률 · 1팀 '+winProb1+'% : '+(100-winProb1)+'% 2팀</span>'
         +'<span style="font-size:.72rem;color:#475569;margin-left:auto">1팀 '+Math.round(t1Total)+' vs 2팀 '+Math.round(t2Total)+'</span>'
       +'</div>'
-      +'<table class="roster-table"><tbody>'+rows+'</tbody></table>'
+      +'<div class="roster-table-scroll"><table class="roster-table"><tbody>'+rows+'</tbody></table></div>'
     +'</div>'
     +subsHtml
     +infoHtml;
 
   document.getElementById('roster-reroll').style.display='inline-block';
-  document.getElementById('roster-copy-btn').style.display='inline-block';
-  document.getElementById('roster-copy-btn').textContent='📋 슬랙 공유';
+  var copyButton=document.getElementById('roster-copy-btn');
+  copyButton.style.display='inline-block';
+  copyButton.disabled=false;
+  copyButton.textContent='📋 대진표 복사';
 };
 
 window.copyRoster=function(){
@@ -2440,16 +2549,22 @@ window.copyRoster=function(){
   lines.push('──────────────────');
   lines.push('⚖️ 1팀 '+Math.round(r.t1Total)+' vs 2팀 '+Math.round(r.t2Total)+'  (균형 '+Math.round(Math.min(r.t1Total,r.t2Total)/Math.max(r.t1Total,r.t2Total)*100)+'%)');
   var _wp1=Math.round(1/(1+Math.pow(10,-(r.t1Total-r.t2Total)/600))*100);
-  lines.push('📈 예상 승률 | 1팀 '+_wp1+'% : '+(100-_wp1)+'% 2팀');
+  lines.push('📈 전력 점수 기준 예상 승률 | 1팀 '+_wp1+'% : '+(100-_wp1)+'% 2팀');
   if(r.subs.length){
     lines.push('');
     lines.push('🔄 식스맨');
     r.subs.forEach(function(s){lines.push(s.positions.join('/')+' '+s.name);});
   }
+  var button=document.getElementById('roster-copy-btn');
+  if(!navigator.clipboard){button.textContent='복사할 수 없음';return;}
   navigator.clipboard.writeText(lines.join('\n')).then(function(){
-    var btn=document.getElementById('roster-copy-btn');
-    btn.textContent='✅ 복사 완료!';
-    setTimeout(function(){btn.textContent='📋 슬랙 공유';},2000);
+    if(window._rosterResult===r)button.textContent='✅ 복사 완료';
+  }).catch(function(){
+    if(window._rosterResult===r)button.textContent='복사 실패 · 다시 시도';
+  }).finally(function(){
+    setTimeout(function(){
+      if(window._rosterResult===r)button.textContent='📋 대진표 복사';
+    },2400);
   });
 };
 
@@ -2552,16 +2667,14 @@ function renderStierPage(d6,sc25r,sc24r){
       +'</div>';
   }).join('');
   var infoBox='<div style="display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:24px">'
-    +'<div style="background:#1e293b;border-radius:12px;padding:16px 20px;border:1px solid #334155;margin-bottom:8px">'
-      +'<div style="font-size:.82rem;font-weight:800;color:#818cf8;margin-bottom:8px">🏆 시즌 티어란?</div>'
+    +'<details class="method-details"><summary>시즌 티어 산정 방식</summary>'
       +'<div style="font-size:.82rem;color:#94a3b8;line-height:1.8">'
         +'매 시즌의 <b style="color:#f1f5f9">종합점수(0~100점)</b>를 기반으로 배정되는 시즌 단위 등급입니다.<br>'
         +'종합점수는 해당 시즌의 <b style="color:#f1f5f9">킬관여율(KP%)·킬지분·데스회피·승률</b>을 <b style="color:#f1f5f9">같은 포지션 평균 대비</b> 상대값(z-score)으로 환산해 산출합니다 — 프로씬 표준 지표 기반, 롤 특성 보정.<br>'
         +'<span style="color:#60a5fa">2026 기준: 60 + 8 × (0.9×z_킬관여 + 0.7×z_킬지분 + 0.6×z_데스회피 + 0.6×z_딜지분 + 0.9×z_보정승률)</span><br>'
         +'<span style="color:#34d399">2024·2025 기준: 60 + 8 × (1.0×z_킬관여 + 0.8×z_킬지분 + 0.7×z_데스회피 + 1.0×z_보정승률)</span>'
       +'</div>'
-    +'</div>'
-    +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">'+defHtml+'</div>'
+    +'<div class="tier-definitions">'+defHtml+'</div></details>'
     +'</div>';
   // 티어 연도별 추이 테이블
   var sc26map={};d6.forEach(function(p){sc26map[p.name]=p.compScore||0;});
@@ -2581,15 +2694,81 @@ function renderStierPage(d6,sc25r,sc24r){
     +'<table class="t"><thead><tr><th>선수</th><th style="text-align:center">2026</th><th style="text-align:center">2025</th><th style="text-align:center">2024</th><th style="text-align:center">추세</th></tr></thead><tbody>'+tierTr+'</tbody></table>';
   return infoBox+renderTierHighlight(d6,sc25r,sc24r)+tierTable;
 }
-var curSort={k:"kda",d:1};var lastD6=null;
-function render(d6,dKA26,dKA25,dKA24){lastD6=d6;if(dKA26)window._dKA26=dKA26;if(dKA25)window._dKA25=dKA25;if(dKA24)window._dKA24=dKA24;var dA=calcAll(d6);var sc25=calcCompScores(d25,'2025');var sc24=calcCompScores(d24,'2024');var seasons=recordSeasons(d6,window._dKA26,window._dKA25,window._dKA24);var lb='<div id="pa" class="yp"><div class="kda-section-wrap"><div class="kda-section-title">📊 통산 KDA 리더보드 <span class="ka-sub">2024-2026 종합</span></div>'+pod(dA.filter(function(p){return p[curSort.k]!=null;}),curSort.k,function(v){var k=curSort.k;if(k==='totalScore')return Number(v).toLocaleString();if(k==='winRate')return Number(v).toFixed(1)+'%';if(k==='totalGames')return Number(v);return Number(v).toFixed(2);})+'<table class="t"><thead><tr><th>#</th><th>소환사</th><th class="sh desc" data-s="kda">통산 KDA</th><th>승률(W/L)</th><th class="sh" data-s="winRate">합산승점 <span class="tip-icon" data-tip-id="score">i</span></th><th class="sh" data-s="totalScore">총경기</th><th class="sh" data-s="s26">2026</th><th class="sh" data-s="s25">2025</th><th class="sh" data-s="s24">2024</th></tr></thead><tbody>'+aRows(dA,d6)+'</tbody></table></div>'+bWinRateLB(d6,'all')+renderPerGameLeaderboards(seasons,'all')+'</div>'+'<div id="p6" class="yp act"><div class="kda-section-wrap"><div class="kda-section-title">📊 평균 KDA 리더보드 <span class="ka-sub">2026년</span></div>'+pod(d6,'kda',function(v){return v.toFixed(2);})+'<table class="t"><thead><tr><th>#</th><th>소환사</th><th>티어 <span class="tip-icon" data-tip-id="tier">i</span></th><th>KDA</th><th>승률(W/L)</th><th>승점 <span class="tip-icon" data-tip-id="score">i</span></th><th>경기</th><th>DPM</th><th>GPM</th><th>종합 <span class="tip-icon" data-tip-id="cs26">i</span></th></tr></thead><tbody>'+r6(d6)+'</tbody></table></div>'+bWinRateLB(d6,'26')+renderPerGameLeaderboards(seasons,'2026')+'</div>'+'<div id="p5" class="yp"><div class="kda-section-wrap"><div class="kda-section-title">📊 평균 KDA 리더보드 <span class="ka-sub">2025년</span></div>'+pod(d25,'kda',function(v){return v.toFixed(2);})+'<table class="t"><thead><tr><th>#</th><th>소환사</th><th>티어 <span class="tip-icon" data-tip-id="tier">i</span></th><th>KDA</th><th>승률(W/L)</th><th>승점 <span class="tip-icon" data-tip-id="score">i</span></th><th>경기</th><th>종합 <span class="tip-icon" data-tip-id="cs2425">i</span></th></tr></thead><tbody>'+yR(d25,sc25)+'</tbody></table></div>'+bWinRateLB(d6,'25')+renderPerGameLeaderboards(seasons,'2025')+'</div>'+'<div id="p4" class="yp"><div class="kda-section-wrap"><div class="kda-section-title">📊 평균 KDA 리더보드 <span class="ka-sub">2024년</span></div>'+pod(d24,'kda',function(v){return v.toFixed(2);})+'<table class="t"><thead><tr><th>#</th><th>소환사</th><th>티어 <span class="tip-icon" data-tip-id="tier">i</span></th><th>KDA</th><th>승률(W/L)</th><th>승점</th><th>경기</th><th>종합 <span class="tip-icon" data-tip-id="cs2425">i</span></th></tr></thead><tbody>'+yR(d24,sc24)+'</tbody></table></div>'+bWinRateLB(d6,'24')+renderPerGameLeaderboards(seasons,'2024')+'</div>';document.getElementById('lb-inner').innerHTML=lb;document.getElementById('cards-inner').innerHTML=bCards(d6,sc25,sc24);
-document.getElementById('rec-inner').innerHTML=bRec(seasons);
-document.getElementById('stier-inner').innerHTML=renderStierPage(d6,sc25,sc24);var shh=document.querySelectorAll('th.sh');for(var ssi=0;ssi<shh.length;ssi++){(function(thEl){thEl.addEventListener('click',function(){var k=thEl.getAttribute('data-s');if(curSort.k===k){curSort.d*=-1;}else{curSort.k=k;curSort.d=1;}document.querySelectorAll('th.sh').forEach(function(t){t.classList.remove('asc','desc');});thEl.classList.add(curSort.d===1?'desc':'asc');if(lastD6){var _curYr=null;['pa','p6','p5','p4'].forEach(function(id){var el=document.getElementById(id);if(el&&el.classList.contains('act'))_curYr=id;});render(lastD6);if(_curYr&&_curYr!=='p6'){sY(_curYr==='pa'?'a':_curYr.replace('p',''));}}});})(shh[ssi]);}var yb=document.querySelectorAll('[data-yr]');for(var i=0;i<yb.length;i++){yb[i].addEventListener('click',(function(b){return function(){sY(b.getAttribute('data-yr'));};})(yb[i]));}}
+var curSort={k:'kda',d:1};
+function careerRankColumns(){
+  function sortColumn(label,key,tip){
+    var active=curSort.k===key;
+    var state=active?(curSort.d===1?'descending':'ascending'):'none';
+    return '<th aria-sort="'+state+'"><button type="button" class="action-text rank-sort" data-s="'+key+'">'
+      +label+' <span aria-hidden="true">'+(active?(curSort.d===1?'▼':'▲'):'⇅')+'</span></button>'
+      +(tip?'<span class="tip-icon" role="button" tabindex="0" aria-label="설명 보기" data-tip-id="'+tip+'">i</span>':'')+'</th>';
+  }
+  return '<th>#</th><th>소환사</th>'+sortColumn('통산 KDA','kda')+sortColumn('승률(W/L)','winRate')
+    +sortColumn('합산 승점','totalScore','score')+sortColumn('총경기','totalGames')
+    +SEASON_YEARS.map(function(year){return sortColumn(year,'s'+year.slice(-2));}).join('');
+}
+function renderLeaderboard(seasons,score25,score24){
+  var selected=document.querySelector('[data-yr].act')?.dataset.yr||SEASON_YEARS[0].slice(-1);
+  var d6=seasons[0].players,dA=calcAll(d6);
+  var totalColumns=careerRankColumns();
+  var panes='<div id="pa" class="yp">'+leaderboardTable('📊 통산 KDA 리더보드',seasonRange+' 종합',
+    totalColumns,aRows(dA,d6),pod(dA.filter(function(player){return player.kda!=null;}),'kda',function(v){return v.toFixed(2);}))
+    +bWinRateLB(d6,'all')+renderPerGameLeaderboards(seasons,'all')+'</div>';
+  panes+=seasons.map(function(season,index){
+    var year=season.year,players=season.players;
+    var scoreTip=index===0?'cs26':'cs2425';
+    var base='<th>#</th><th>소환사</th><th>티어 <span class="tip-icon" role="button" tabindex="0" aria-label="설명 보기" data-tip-id="tier">i</span></th><th>KDA</th>'
+      +'<th>승률(W/L)</th><th>승점 <span class="tip-icon" role="button" tabindex="0" aria-label="설명 보기" data-tip-id="score">i</span></th><th>경기</th>';
+    var columns=base+(index===0?'<th>DPM</th><th>GPM</th>':'')
+      +'<th>종합 <span class="tip-icon" role="button" tabindex="0" aria-label="설명 보기" data-tip-id="'+scoreTip+'">i</span></th>';
+    var rows=index===0?r6(players):yR(players,index===1?score25:score24,year);
+    var body=players.length?leaderboardTable('📊 평균 KDA 리더보드',year+'년',columns,rows,
+      pod(players,'kda',function(v){return v.toFixed(2);},year))
+      +bWinRateLB(d6,year.slice(-2))+renderPerGameLeaderboards(seasons,year)
+      :recordsNotice(year+'년 시즌 집계를 불러오지 못했어요.',true);
+    return '<div id="p'+year.slice(-1)+'" class="yp">'+body+'</div>';
+  }).join('');
+  document.getElementById('lb-inner').innerHTML=panes;
+  sY(selected);
+}
+function sortCareerLeaderboard(button){
+  var key=button.dataset.s;
+  curSort.d=curSort.k===key?-curSort.d:1;
+  curSort.k=key;
+  var table=button.closest('table'),name=key;
+  table.tBodies[0].innerHTML=aRows(calcAll(window._d6data||[]),window._d6data||[]);
+  table.tHead.innerHTML='<tr>'+careerRankColumns()+'</tr>';
+  table.querySelector('[data-s="'+name+'"]').focus({preventScroll:true});
+}
 // ── 그룹핑 탭 내비게이션: 전 탭 상시 노출, 원클릭 이동 ─────────────
 // 활성 탭이 속한 그룹의 라벨(.tgl)도 함께 하이라이트
-function sT(id){var ps=document.querySelectorAll('.pn'),bs=document.querySelectorAll('.tb');for(var i=0;i<ps.length;i++)ps[i].className='pn';for(var i=0;i<bs.length;i++)bs[i].className='tb';var el=document.getElementById(id);if(el)el.className='pn act';var b=document.querySelector('[data-tab="'+id+'"]');if(b)b.className='tb act';document.querySelectorAll('.tab-group').forEach(function(g){g.classList.toggle('act',!!(b&&g.contains(b)));});}
+var pendingRecordTabs=new Map();
+function deferRecordTab(id,renderTab){
+  pendingRecordTabs.set(id,renderTab);
+  if(document.getElementById(id)?.classList.contains('act'))mountRecordTab(id);
+}
+function mountRecordTab(id){
+  var renderTab=pendingRecordTabs.get(id);
+  if(!renderTab)return;
+  pendingRecordTabs.delete(id);
+  renderTab();
+}
+function sT(id){
+  var activeButton=document.querySelector('[data-tab="'+id+'"]');
+  document.querySelectorAll('.pn').forEach(function(panel){panel.classList.toggle('act',panel.id===id);});
+  document.querySelectorAll('.tb').forEach(function(button){
+    var active=button===activeButton;
+    button.classList.toggle('act',active);
+    button.setAttribute('aria-pressed',String(active));
+  });
+  document.querySelectorAll('.tab-group').forEach(function(group){group.classList.toggle('act',group.contains(activeButton));});
+  mountRecordTab(id);
+}
 function sY(yr){var ps=document.querySelectorAll('.yp'),bs=document.querySelectorAll('[data-yr]');for(var i=0;i<ps.length;i++)ps[i].className='yp';for(var i=0;i<bs.length;i++)bs[i].className='yb2';var el=document.getElementById('p'+yr);if(el)el.className='yp act';var b=document.querySelector('[data-yr="'+yr+'"]');if(b)b.className='yb2 act';}
-var tbs=document.querySelectorAll('.tb');for(var i=0;i<tbs.length;i++){tbs[i].addEventListener('click',(function(b){return function(){sT(b.getAttribute('data-tab'));};})(tbs[i]));}
+document.querySelectorAll('.tb').forEach(function(button){
+  button.setAttribute('aria-pressed',String(button.classList.contains('act')));
+  button.addEventListener('click',function(){sT(button.dataset.tab);});
+});
 document.getElementById('hero-home').addEventListener('click',function(event){
   if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   event.preventDefault();
@@ -2598,108 +2777,154 @@ document.getElementById('hero-home').addEventListener('click',function(event){
   window.scrollTo(0,0);
 });
 var st=document.getElementById('status');
-function doFetch(){
-  Promise.all([
-    fetch('https://docs.google.com/spreadsheets/d/'+SID+'/export?format=csv&gid='+GID).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).catch(function(e){return '__ERR__'+e.message;}),
-    fetch('https://docs.google.com/spreadsheets/d/'+SID+'/export?format=csv&gid='+GID25).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).catch(function(){return '';}),
-    fetch('https://docs.google.com/spreadsheets/d/'+SID+'/export?format=csv&gid='+GID24).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).catch(function(){return '';}),
-    fetch('https://docs.google.com/spreadsheets/d/'+SID+'/gviz/tq?tqx=out:csv&sheet=2026%20LOG').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).catch(function(){return '';}),
-    fetch('https://docs.google.com/spreadsheets/d/'+SID+'/gviz/tq?tqx=out:csv&sheet=2025%20LOG').then(function(r){return r.ok?r.text():'';}).catch(function(){return '';}),
-    fetch('https://docs.google.com/spreadsheets/d/'+SID+'/gviz/tq?tqx=out:csv&sheet=2024%20LOG').then(function(r){return r.ok?r.text():'';}).catch(function(){return '';}),
-    fetch('https://docs.google.com/spreadsheets/d/'+SID+'/export?format=csv&gid=513785736&_='+Date.now()).then(function(r){return r.ok?r.text():'';}).catch(function(){return '';})
-  ]).then(function(results){
-    var csv26=results[0]||'',csv25=results[1]||'',csv24=results[2]||'';
-    var _26err=csv26.startsWith('__ERR__');
-    if(_26err)csv26='';
-    var _dummy=csv26,csvLog=results[3]||'',csvLog25=results[4]||'',csvLog24=results[5]||'',csvInsights=results[6]||'';
-    var d6new=p26(csv26);
-    var ka26=parseSeasonKda(csv26,7,8),ka25=parseSeasonKda(csv25,5,6),ka24=parseSeasonKda(csv24,5,6);
-    var d25new=p24(csv25);var d24new=p24(csv24);if(d25new&&d25new.length)d25=d25new;if(d24new&&d24new.length)d24=d24new;sortAllByTier();render(d6new,ka26,ka25,ka24);setTimeout(function(){document.querySelectorAll('[data-tyr]').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('[data-tyr]').forEach(function(b){b.classList.remove('act');});btn.classList.add('act');var y=btn.getAttribute('data-tyr');['all','26','25','24'].forEach(function(yr){var el=document.getElementById('tier-year-'+yr);if(el)el.style.display=y===yr?'block':'none';});});});},100);setTimeout(function(){document.querySelectorAll('[data-tyr]').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('[data-tyr]').forEach(function(b){b.classList.remove('act');});btn.classList.add('act');['all','26','25','24'].forEach(function(y){var el=document.getElementById('tier-year-'+y);if(el)el.style.display=btn.getAttribute('data-tyr')===y?'block':'none';});});}); },100);var logData=parseLogCSV(csvLog);try{var insightsData=parseInsightsCSV(csvInsights);window._insights=insightsData;window._matchLog=insightsData.matchLog||[];initAllLogPages(logData,parseLogCSV(csvLog25),parseLogCSV(csvLog24));document.dispatchEvent(new Event('match-log-updated'));window._posData=buildPosData(window._matchLog);document.getElementById('synergy-inner').innerHTML=renderSynergyPage(insightsData);document.getElementById('rivals-inner').innerHTML=renderRivalsPage(insightsData);document.getElementById('perf-tab-inner').innerHTML=renderPerfPage(insightsData);initMatchLogPage(insightsData);var fw=document.getElementById('form-widget');if(fw)fw.innerHTML=renderFormWidget(insightsData);
-// 레이더 스탯 계산 (insights + champData 모두 사용 가능한 시점)
-var log25P=parseLogCSV(csvLog25),log24P=parseLogCSV(csvLog24);
-var allLogAgg=aggregateLogs(logData,log25P,log24P);
-// matchLog 파생지표 선계산 (레이더·compScore 공용 캐시)
-window._mlGames=mlBuildPlayerGames(insightsData.matchLog||[]);
-window._mlBase=mlPosBaselines(window._mlGames);
-window._mlRel=mlRelMetrics(window._mlGames,window._mlBase);
-// 2026 compScore·티어를 신 산식으로 재계산 (시트 값 대체)
-var csNew26=calcCompScores(d6new,'2026');
-d6new.forEach(function(p){if(csNew26[p.name]!=null){p.compScore=csNew26[p.name];p.tier=getTierName(p.compScore);}});
-var sc25r=calcCompScores(d25,'2025');var sc24r=calcCompScores(d24,'2024');
-window._radarStats=computeRadarStats(calcAll(d6new),window._dKA26||{},window._dKA25||{},window._dKA24||{},d6new,d25,d24,insightsData,allLogAgg.champData);
-// ── STAT SCORE 기반 S/A/B/C 등급 결정 ────────────────────────────
-// 신 정규화(z-score, 평균 300점)에 맞춘 등급컷: S≥360 / A≥300 / B≥240 / C<240
-ALL.forEach(function(nm){
-  if(!AN[nm])return;
-  var rs=window._radarStats[nm];
-  if(!rs)return;
-  var total=(rs.atk||0)+(rs.survive||0)+(rs.teamwork||0)+(rs.compete||0)+(rs.stability||0)+(rs.champPool||0);
-  AN[nm].t=total>=360?'S':total>=300?'A':total>=240?'B':'C';
-  AN[nm]._statScore=total; // 등급 페이지에서 활용
-});
-sortAllByTier();
-window._d6data=d6new; // 대진표 알고리즘에서 승률 데이터 참조용
-// 등급 반영 후 리더보드·카드·등급 페이지 갱신
-render(d6new,window._dKA26||{},window._dKA25||{},window._dKA24||{});
-renderRosterPage();
-document.getElementById('poslb-inner').innerHTML=renderPosLbPage();
-document.getElementById('ptier-inner').innerHTML=renderGradePage(d6new,sc25r,sc24r);
-// 선수별 top3 챔프 (출전 수 기준, 약어 적용)
-window._topChamps={};
-ALL.forEach(function(nm){
-  var champs=allLogAgg.champData[nm]||[];
-  // {orig: 원본 챔프명, disp: 약어} 배열로 저장 → 클릭 시 원본명으로 필터
-  window._topChamps[nm]=champs.slice(0,3).map(function(c){return{orig:c.ch,disp:abbrevChamp(c.ch)};});
-});
-document.getElementById('cards-inner').innerHTML=bCards(d6new,sc25r,sc24r);
-}catch(logErr){console.warn('LOG render error:',logErr);}
-    var ts=new Date().toLocaleString('ko-KR');
-    st.innerHTML=d6new.length?'<span class="sok">✅ 2026 최신화 완료 · '+ts+'</span>'
-      :'<span class="ser">⚠️ 2026 시즌 데이터를 불러오지 못했습니다.</span>';
-  }).catch(function(e){
-    st.innerHTML='<span class="ser">⚠️ 리더보드 데이터를 불러오지 못했습니다.</span>';
-  });
+var recordLoad=null;
+var recordSources={
+  summaries:[[],d25,d24],
+  loadedSummaries:[false,false,false],
+  seasonKda:[{},{},{}],
+  seasonLogs:[null,null,null],
+  details:null
+};
+function recordsNotice(message,retry){
+  return '<div class="data-notice">'+message+(retry?'<button type="button" class="status-retry" data-retry-records>다시 시도</button>':'')+'</div>';
 }
-(function(){render([],{},{},{});initChampPage({});document.getElementById('awards-inner').innerHTML='<div class="spinner">⏳ 2026 데이터 로딩 중...</div>';doFetch();})();
+function emptyMatchDetails(label){
+  return recordsNotice(window._recordDetailsFailed?label+' 불러오기 실패.':'표시할 기록이 없습니다.',window._recordDetailsFailed);
+}
+function seasonLogNotice(key){
+  var missing=SEASON_YEARS.filter(function(year,index){
+    return (key==='a'||year.endsWith(key))&&window._missingSeasonLogs?.includes(index);
+  });
+  return missing.length?recordsNotice(missing.join('·')+'년 챔피언·수상 기록을 불러오지 못했어요.',true):'';
+}
+function updateRecordStatus(issues,hasData){
+  st.innerHTML='<span role="status" class="'+(issues.length?(hasData?'sld':'ser'):'sok')+'">'
+    +(issues.length?(hasData?'일부 기록을 불러오지 못했어요 · ':'기록을 불러오지 못했어요 · ')+issues.join(' / '):'경기 기록 불러오기 완료')
+    +'</span>'+(issues.length?'<button type="button" class="status-retry" data-retry-records>다시 시도</button>':'');
+}
+async function requestRecords(url){
+  try{
+    var response=await fetch(url,{signal:AbortSignal.timeout(15000),cache:'no-cache'});
+    return response.ok?await response.text():'';
+  }catch(error){return '';}
+}
+function doFetch(){
+  if(recordLoad)return recordLoad;
+  st.innerHTML='<span role="status" class="sld">경기 기록 불러오는 중…</span>';
+  var exportUrl='https://docs.google.com/spreadsheets/d/'+SID+'/export?format=csv&gid=';
+  var seasonLogUrl='https://docs.google.com/spreadsheets/d/'+SID+'/gviz/tq?tqx=out:csv&sheet=';
+  var urls=[GID,GID25,GID24].map(function(gid){return exportUrl+gid;})
+    .concat(SEASON_YEARS.map(function(year){return seasonLogUrl+encodeURIComponent(year+' LOG');}),
+      exportUrl+'513785736&_='+Date.now());
+  recordLoad=Promise.all(urls.map(requestRecords)).then(function(csv){
+    var issues=[];
+    SEASON_YEARS.forEach(function(year,index){
+      var yearRows=index===0?p26(csv[index]):p24(csv[index]);
+      if(yearRows.length){
+        recordSources.summaries[index]=yearRows;
+        recordSources.loadedSummaries[index]=true;
+        recordSources.seasonKda[index]=parseSeasonKda(csv[index],index===0?7:5,index===0?8:6);
+      }else issues.push(year+'년 시즌 집계');
+
+      var log=parseLogCSV(csv[index+3]);
+      if(log.awardsData.length||Object.values(log.champData).some(function(rows){return rows.length;})){
+        recordSources.seasonLogs[index]=log;
+      }else issues.push(year+'년 챔피언·수상');
+    });
+    var details=parseInsightsCSV(csv[6]);
+    window._recordDetailsFailed=!details.matchLog.length;
+    if(window._recordDetailsFailed)issues.push('경기 상세');
+    else recordSources.details=details;
+
+    renderLoadedRecords();
+    updateRecordStatus(issues,recordSources.loadedSummaries.some(Boolean)||recordSources.details||recordSources.seasonLogs.some(Boolean));
+  }).catch(function(error){
+    console.error('Failed to display records',error);
+    updateRecordStatus(['화면을 다시 불러와 주세요'],false);
+  }).finally(function(){recordLoad=null;});
+  return recordLoad;
+}
+function renderLoadedRecords(){
+  var d6=recordSources.summaries[0];
+  d25=recordSources.summaries[1];
+  d24=recordSources.summaries[2];
+  [window._dKA26,window._dKA25,window._dKA24]=recordSources.seasonKda;
+  window._seasonSummaries=Object.fromEntries(SEASON_YEARS.map(function(year,index){
+    return [year,recordSources.loadedSummaries[index]?recordSources.summaries[index]:null];
+  }));
+  window._missingSeasonLogs=recordSources.seasonLogs.flatMap(function(log,index){return log?[]:[index];});
+  var details=recordSources.details||parseInsightsCSV('');
+  var logs=recordSources.seasonLogs.map(function(log){return log||{champData:{},awardsData:[]};});
+  var aggregated=aggregateLogs(...logs);
+  window._insights=details;
+  window._matchLog=details.matchLog;
+  window._posData=buildPosData(window._matchLog);
+  window._mlGames=mlBuildPlayerGames(window._matchLog);
+  window._mlBase=mlPosBaselines(window._mlGames);
+  window._mlRel=mlRelMetrics(window._mlGames,window._mlBase);
+  var score26=calcCompScores(d6,SEASON_YEARS[0]);
+  var score25=calcCompScores(d25,SEASON_YEARS[1]);
+  var score24=calcCompScores(d24,SEASON_YEARS[2]);
+  d6.forEach(function(player){
+    if(score26[player.name]==null)return;
+    player.compScore=score26[player.name];
+    player.tier=getTierName(player.compScore);
+  });
+  window._radarStats=computeRadarStats(calcAll(d6),window._dKA26,window._dKA25,window._dKA24,d6,d25,d24,details,aggregated.champData);
+  window._topChamps={};
+  ALL.forEach(function(name){
+    window._topChamps[name]=(aggregated.champData[name]||[]).slice(0,3).map(function(champ){
+      return {orig:champ.ch,disp:abbrevChamp(champ.ch)};
+    });
+    var stats=window._radarStats[name],profile=AN[name];
+    if(!profile||!stats)return;
+    var total=stats.atk+stats.survive+stats.teamwork+stats.compete+stats.stability+stats.champPool;
+    profile.t=total>=360?'S':total>=300?'A':total>=240?'B':'C';
+    profile._statScore=total;
+  });
+  sortAllByTier();
+  window._d6data=d6;
+  var seasons=recordSeasons(d6,window._dKA26,window._dKA25,window._dKA24);
+  renderLeaderboard(seasons,score25,score24);
+  document.getElementById('cards-inner').innerHTML=bCards(d6,score25,score24);
+  document.getElementById('rec-inner').innerHTML=bRec(seasons);
+  document.getElementById('stier-inner').innerHTML=renderStierPage(d6,score25,score24);
+  document.getElementById('poslb-inner').innerHTML=renderPosLbPage();
+  document.getElementById('ptier-inner').innerHTML=renderGradePage(d6,score25,score24);
+  document.getElementById('form-widget').innerHTML=renderFormWidget(details);
+  document.getElementById('synergy-inner').innerHTML=renderSynergyPage(details);
+  document.getElementById('rivals-inner').innerHTML=renderRivalsPage(details);
+  document.getElementById('perf-tab-inner').innerHTML=renderPerfPage(details);
+  deferRecordTab('matchlog',function(){initMatchLogPage(details);});
+  initAllLogPages(...logs);
+  renderRosterPage();
+  document.dispatchEvent(new Event('match-log-updated'));
+}
 
 function initAwardsSort(){
-  var thh=document.querySelectorAll('#awards-content th.sh');
-  if(!thh.length)return;
-  var _awSort={k:'total',d:1};
-  thh.forEach(function(th){
-    th.addEventListener('click',function(){
-      var k=th.getAttribute('data-s');
-      if(_awSort.k===k){_awSort.d*=-1;}else{_awSort.k=k;_awSort.d=1;}
-      thh.forEach(function(t){t.classList.remove('asc','desc');});
-      th.classList.add(_awSort.d===1?'desc':'asc');
-      var sd=[...(window._awardsData||[])].sort(function(a,b){
-        var av=k==='total'?(a.mom+a.special+a.spirit):a[k];
-        var bv=k==='total'?(b.mom+b.special+b.spirit):b[k];
-        return(bv-av)*_awSort.d;
-      });
-      var tbody=document.getElementById('awards-tbody');
-      if(!tbody)return;
-      tbody.innerHTML=sd.map(function(p,i){
-        var total=p.mom+p.special+p.spirit;
-        var _ne=p.name.replace(/'/g,"\\'");
-        return'<tr onclick="showPlayerAwardMatches(\''+_ne+'\')" style="cursor:pointer"><td class="rk">'+(i+1)+'</td>'
-          +'<td class="nm">'+at(AN[p.name]?AN[p.name].t:'B')+' '+p.name+'</td>'
-          +'<td style="color:#fbbf24;font-weight:900">'+p.mom+'</td>'
-          +'<td style="color:#818cf8;font-weight:900">'+p.special+'</td>'
-          +'<td style="color:#f472b6;font-weight:900">'+p.spirit+'</td>'
-          +'<td style="color:#60a5fa;font-weight:900">'+total+'</td></tr>';
-      }).join('');
-    });
+  var table=document.querySelector('#awards-content table[data-awards-year]');
+  if(!table)return;
+  var activeKey='total',direction=1;
+  table.tHead.addEventListener('click',function(event){
+    var button=event.target.closest('[data-awards-sort]');
+    if(!button)return;
+    var key=button.dataset.awardsSort;
+    direction=key===activeKey?-direction:1;
+    activeKey=key;
+    function value(player){return key==='total'?player.mom+player.special+player.spirit:player[key];}
+    var sorted=[...(window._awardsData||[])].sort(function(a,b){return (value(b)-value(a))*direction;});
+    table.tBodies[0].innerHTML=awardsRows(sorted,table.dataset.awardsYear);
+    table.tHead.innerHTML=awardColumns(key,direction);
+    table.querySelector('[data-awards-sort="'+key+'"]').focus({preventScroll:true});
   });
 }
-
 // (구 순위 기반 등급 시스템 computeWeightedTiers/renderTierPage 제거 — 미사용 죽은 코드, 2026-07-09)
 function parseInsightsCSV(csv){
-  if(!csv)return{synergy:[],rivals:[],champAwards:[],topKDA:[],topDmgDealt:[],topDmgTaken:[],recentAwards:[]};
+  var d={synergy:[],rivals:[],champAwards:[],topKDA:[],topDmgDealt:[],topDmgTaken:[],recentAwards:[],matchLog:[]};
+  if(!csv)return d;
   // pCSV를 사용해 quoted comma("105,271" 같은 천 단위 구분자)를 올바르게 파싱
   var rows=pCSV(csv);
   var section=null;
-  var d={synergy:[],rivals:[],champAwards:[],topKDA:[],topDmgDealt:[],topDmgTaken:[],recentAwards:[],matchLog:[]};
   function toN(v){var s=String(v||0).trim();if(s==='1899-12-30')return 0;if(s==='1899-12-31')return 1;var n=+s.replace(/,/g,'');return isNaN(n)?0:n;}
   rows.forEach(function(cols){
     if(!cols||cols.length===0)return;
@@ -2768,9 +2993,9 @@ function getMatchAppearances(){
       if(!awards.has(award.player))awards.set(award.player,{champ:award.champ,types:[]});
       awards.get(award.player).types.push(key);
     });
+    var positions=matchPositionSlots(match);
     [match.team1,match.team2].forEach(function(team,side){
       var entries=(team||'').split('|');
-      var positions=_POS_MAP[entries.length]||_POS_MAP[5];
       entries.forEach(function(entry,i){
         var player=parseTeam(entry)[0];
         if(!player||participants.has(player.player))return;
@@ -3272,7 +3497,7 @@ function todayQuickPicks(index,meta){
         var games=stat?.games||0;
         return {champ:champ,games:games,wins:stat?.wins,...todayMatchupStats(stat,reliableMatches)};
       });
-      return {champ:pick.champ,games:pick.games.size,items:[...pick.games.values()],counters:counters};
+      return {champ:pick.champ,games:pick.games.size,items:[...pick.games.values()],counters:counters,source:matchup?.source};
     });
     return {role:role,picks:picks,common:todayQuickCommonCounter(picks,reliableMatches)};
   });
@@ -3386,7 +3611,7 @@ function todayQuickCommonRow(lane){
     copy.append(todayQuickChampion(lane.common.champ,lane.role,34));
     detail.textContent=lane.picks.length+'명 중 '+lane.common.opponents.size+'명 대응 · '+[...lane.common.opponents].join(' · ');
   }else{
-    detail.textContent='아직 모르겠음';
+    detail.textContent='공통 후보 없음';
   }
   copy.append(detail);
   common.append(label,copy);
@@ -3415,7 +3640,7 @@ function renderTodayQuick(content,index,meta){
     head.className='today-quick-row today-quick-head';
     var recent=document.createElement('span'), counter=document.createElement('a');
     recent.textContent='최근 등장';
-    counter.textContent='포로지지 카운터';
+    counter.textContent='포로지지';
     counter.href=meta?.positions?.[lane.role]?.source||'https://poro.gg/?hl=ko-KR&region=KR';
     counter.target='_blank';
     counter.rel='noopener noreferrer';
@@ -3430,6 +3655,16 @@ function renderTodayQuick(content,index,meta){
       recentPick.className='today-quick-recent';
       recentPick.append(todayQuickChampion(pick.champ,lane.role,38),
         todayMatchHistoryLink('내전 '+pick.games+'경기',pick.champ,pick.items,'경기'));
+      if(pick.source&&pick.counters.length){
+        var source=document.createElement('a');
+        source.className='today-quick-source';
+        source.textContent='상성 통계';
+        source.href=pick.source;
+        source.target='_blank';
+        source.rel='noopener noreferrer';
+        source.setAttribute('aria-label',pick.champ+' '+matchPositionLabels[lane.role]+' 포로지지 상성 통계 새 탭에서 열기');
+        recentPick.append(source);
+      }
       row.append(recentPick);
       if(pick.counters.length){
         var counters=document.createElement('ul');
@@ -3465,6 +3700,14 @@ function initTodayPick(){
   var opponentSearch=document.getElementById('today-opponent-search');
   var quickContent=document.getElementById('today-quick-content');
   var hideQuickTooltip=initTodayQuickTooltip(quickContent);
+  var metaStatus=document.getElementById('today-meta-status'),metaOption=mode.querySelector('[value="meta"]');
+  function setMetaState(message){
+    metaOption.disabled=!!message;
+    metaStatus.textContent=message;
+    metaStatus.hidden=!message;
+    if(message&&mode.value==='meta'){mode.value='';clearPick();}
+  }
+  setMetaState('최신 패치 통계를 확인 중이에요.');
   function updateQuick(){
     hideQuickTooltip();
     renderTodayQuick(quickContent,getMatchAppearances(),meta);
@@ -3543,18 +3786,26 @@ function initTodayPick(){
     });
   }
   function fetchJson(url){
-    return fetch(url).then(function(response){
+    return fetch(url,{signal:AbortSignal.timeout(12000)}).then(function(response){
       if(!response.ok)throw new Error('HTTP '+response.status);
       return response.json();
     });
   }
-  Promise.all([fetchJson('./today-pick-meta.json'),fetchJson('https://ddragon.leagueoflegends.com/realms/kr.json')])
-    .then(function(pair){
-      var data=pair[0],live=pair[1];
-      roster=data.champions||data.matchups.map(function(row){return row.opponent;});
-      if(data.realmPatch===String(live.v).split('.').slice(0,2).join('.'))meta=data;
+  Promise.allSettled([fetchJson('./today-pick-meta.json'),fetchJson('https://ddragon.leagueoflegends.com/realms/kr.json')])
+    .then(function(results){
+      var data=results[0].value,live=results[1].value;
+      if(data)roster=data.champions||(data.matchups||[]).map(function(row){return row.opponent;});
+      if(!data?.positions||!Array.isArray(data.matchups)||!live?.v){
+        setMetaState('최신 패치 통계를 불러오지 못했어요. 내전 기록으로 셔플할 수 있습니다.');
+      }else if(data.realmPatch===String(live.v).split('.').slice(0,2).join('.')){
+        meta=data;
+        setMetaState('');
+      }else{
+        setMetaState('새 패치 통계가 갱신되면 메타 픽을 사용할 수 있어요.');
+      }
       updateOpponents();
-    }).catch(function(){ /* 내전 기록 셔플은 계속 사용할 수 있다. */ }).finally(updateQuick);
+      updateQuick();
+    });
 
   updateOpponents();
   document.addEventListener('match-log-updated',function(){
@@ -3667,6 +3918,13 @@ function buildMatchPopupHtml(match){
   var win1=match.result==='1팀 승', winCol='#4ade80', loseCol='#64748b';
   var yearCol={'2026':'#818cf8','2025':'#34d399','2024':'#fb923c'}[match.year]||'#94a3b8';
   var mom=parseAward(match.mom), spc=parseAward(match.special), spi=parseAward(match.spirit);
+  var positionSlots=matchPositionSlots(match);
+  var winners=win1?t1:t2,losers=win1?t2:t1;
+  function awardOnWrongTeam(award,otherTeam){
+    return award&&otherTeam.some(function(player){return player.player===award.player;});
+  }
+  var disputedAwards=(match.result==='1팀 승'||match.result==='2팀 승')
+    &&(awardOnWrongTeam(mom,losers)||awardOnWrongTeam(spc,losers)||awardOnWrongTeam(spi,winners));
 
   // 전 선수 스탯 파싱
   // 2024/2025: "pName:k/d/a|..."  (3개 값)
@@ -3793,7 +4051,7 @@ function buildMatchPopupHtml(match){
       if(kd.k+kd.a>teamMaxKA)teamMaxKA=kd.k+kd.a;
       teamK+=kd.k;teamD+=kd.d;teamA+=kd.a;teamDmg+=kd.ddealt||0;
     });
-    var posArr=_POS_MAP[players.length]||_POS_MAP[5];
+    var posArr=positionSlots;
     // 팀 합계 K/D/A — 로스터 라벨 우측에 표기
     var teamKdaHtml=hasKda
       ? '<span style="margin-left:auto;display:flex;align-items:center;gap:3px;font-size:.74rem;font-weight:800">'
@@ -3881,6 +4139,7 @@ function buildMatchPopupHtml(match){
       +'<span style="font-size:.85rem;font-weight:500;color:'+(win1?winCol:'#f87171')+'">'+match.result+'</span>'
       +(durStr?'<span style="font-size:.75rem;color:#475569">⏱ '+durStr+'</span>':'')
     +'</div>'
+    +(!positionSlots.length&&(t1.length||t2.length)?'<p class="rec-note">포지션 미확인 · 포지션·맞라인 전적에서 제외</p>':'')
     +'<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px">'
       +((t1.length||t2.length)
         ?teamBlock(t1,win1,'1팀')+teamBlock(t2,!win1,'2팀')
@@ -3888,6 +4147,7 @@ function buildMatchPopupHtml(match){
     +'</div>'
     +''
     +'<div style="font-size:.78rem;font-weight:800;color:#94a3b8;margin-bottom:8px;letter-spacing:.5px">🏅 수상</div>'
+    +(disputedAwards?recordsNotice('수상 기록 확인 필요 · 저장된 수상 팀이 경기 결과와 일부 다릅니다.',false):'')
     +'<div style="display:flex;flex-direction:column;gap:6px">'
       +awardRow(mom,'👑','#fbbf24','MOM — 승리의 인도자')
       +awardRow(spc,'⭐','#818cf8','스페셜 — 숨겨진 조력자')
@@ -3898,9 +4158,8 @@ function buildMatchPopupHtml(match){
 // ── 경기 로그 페이지 ──────────────────────────────────────────────
 function renderMatchLogPage(insights){
   if(!insights||!insights.matchLog||!insights.matchLog.length){
-    return'<div class="spinner">💡 Apps Script에서 🚀 전체 데이터 추출을 실행해주세요.</div>';
+    return emptyMatchDetails('경기 상세');
   }
-  var YCOL={'2026':'#818cf8','2025':'#34d399','2024':'#fb923c'};
   var filters='<form class="match-log-filters" aria-label="경기 로그 검색">'
     +'<label>선수<input type="search" name="player" placeholder="선수 이름" autocomplete="off"></label>'
     +'<label>챔피언<input type="search" name="champion" placeholder="챔피언 이름" autocomplete="off"></label>'
@@ -3911,15 +4170,18 @@ function renderMatchLogPage(insights){
     +'<p class="rec-note">선수와 챔피언을 함께 입력하면 해당 선수의 챔피언 출전 기록을 찾습니다.</p>'
     +'<p class="rec-note" data-log-status role="status"></p>';
   // 타임라인 — 시즌별 그룹핑, 최신순
-  var byYear={'2026':[],'2025':[],'2024':[]};
-  insights.matchLog.forEach(function(m,idx){
-    if(byYear[m.year])byYear[m.year].push({m:m,idx:idx});
+  return filters+'<div data-log-timeline></div>'
+    +'<button type="button" class="yb2 log-more" data-log-more hidden>경기 더 보기</button>';
+}
+function renderMatchLogTimeline(matches,seasonTotals){
+  var byYear=new Map();
+  matches.forEach(function(entry){
+    if(!byYear.has(entry.m.year))byYear.set(entry.m.year,[]);
+    byYear.get(entry.m.year).push(entry);
   });
-
-  var timeline=['2026','2025','2024'].map(function(y){
-    var games=byYear[y];
-    if(!games||!games.length)return'';
-    var col=YCOL[y]||'#94a3b8';
+  var colors={'2026':'#818cf8','2025':'#34d399','2024':'#fb923c'};
+  return [...byYear].map(function(pair){
+    var y=pair[0],games=pair[1],col=colors[y]||'#94a3b8';
     var rows=games.map(function(g){
       var m=g.m, idx=g.idx;
       var t1=parseTeam(m.team1), t2=parseTeam(m.team2);
@@ -3936,7 +4198,7 @@ function renderMatchLogPage(insights){
       if(spc)awards+='<span style="font-size:.72rem;color:#64748b;margin-left:8px">⭐<span style="color:#818cf8;font-weight:700"> '+spc.player+'</span></span>';
       if(spi)awards+='<span style="font-size:.72rem;color:#64748b;margin-left:8px">💪<span style="color:#f472b6;font-weight:700"> '+spi.player+'</span></span>';
 
-      return'<div class="match-log-row" data-match-index="'+idx+'" onclick="showMatchPopup('+idx+')" '
+      return'<div class="match-log-row" role="button" tabindex="0" aria-haspopup="dialog" data-match-index="'+idx+'" onclick="showMatchPopup('+idx+')" '
         +'style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:#1e293b;border-radius:10px;'
         +'border:1px solid #334155;cursor:pointer;transition:.15s;flex-wrap:wrap" '
         +'onmouseover="this.style.borderColor=\''+col+'\'" onmouseout="this.style.borderColor=\'#334155\'">'
@@ -3950,7 +4212,7 @@ function renderMatchLogPage(insights){
           +'<span style="font-size:.72rem;font-weight:800;color:'+resCol+';background:rgba(255,255,255,.05);padding:2px 8px;border-radius:4px">'+m.result+'</span>'
         +'</div>'
         // 팀 아이콘
-        +'<div style="display:flex;align-items:center;gap:6px;flex:1;min-width:200px">'
+        +'<div class="match-log-lineups" style="display:flex;align-items:center;gap:6px;flex:1;min-width:200px">'
           +'<div style="display:flex;gap:2px;border-right:1px solid #334155;padding-right:8px">'+icons1+'</div>'
           +'<span style="font-size:.7rem;color:#475569;flex-shrink:0">vs</span>'
           +'<div style="display:flex;gap:2px">'+icons2+'</div>'
@@ -3964,13 +4226,11 @@ function renderMatchLogPage(insights){
       +'<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">'
         +'<div style="width:3px;height:20px;background:'+col+';border-radius:2px"></div>'
         +'<span style="font-size:1rem;font-weight:900;color:'+col+'">'+y+'시즌</span>'
-        +'<span style="font-size:.75rem;color:#475569" data-log-year-count>'+games.length+'경기</span>'
+        +'<span style="font-size:.75rem;color:#475569" data-log-year-count>'+(games.length<seasonTotals.get(y)?games.length+' / '+seasonTotals.get(y):games.length)+'경기</span>'
       +'</div>'
       +'<div style="display:flex;flex-direction:column;gap:6px">'+rows+'</div>'
     +'</div>';
   }).join('');
-
-  return filters+timeline;
 }
 
 function initMatchLogPage(insights){
@@ -3983,39 +4243,43 @@ function initMatchLogPage(insights){
   function searchText(text){
     return text.trim().normalize('NFKC').toLowerCase();
   }
-  var groups=Array.from(panel.querySelectorAll('[data-log-year]'),function(section){
-    var matches=Array.from(section.querySelectorAll('[data-match-index]'),function(row){
-      var m=insights.matchLog[Number(row.dataset.matchIndex)];
-      var participants=parseTeam(m.team1).concat(parseTeam(m.team2)).map(function(p){
-        return {player:searchText(p.player),champion:searchText(p.champ)};
-      });
-      return {row:row,date:m.date,participants:participants};
+  var pageSize=30,limit=pageSize,filtered=[];
+  var timeline=panel.querySelector('[data-log-timeline]'),more=panel.querySelector('[data-log-more]');
+  var matches=insights.matchLog.map(function(m,idx){
+    var participants=parseTeam(m.team1).concat(parseTeam(m.team2)).map(function(p){
+      return {player:searchText(p.player),champion:searchText(p.champ)};
     });
-    return {section:section,count:section.querySelector('[data-log-year-count]'),matches:matches};
+    return {m:m,idx:idx,participants:participants};
   });
+  function renderVisible(){
+    var counts=new Map();
+    filtered.forEach(function(match){counts.set(match.m.year,(counts.get(match.m.year)||0)+1);});
+    timeline.innerHTML=renderMatchLogTimeline(filtered.slice(0,limit),counts);
+    more.hidden=filtered.length<=limit;
+    more.textContent='경기 더 보기 ('+Math.min(limit,filtered.length)+' / '+filtered.length+')';
+  }
   function applyFilters(){
     var player=searchText(form.elements.player.value),champion=searchText(form.elements.champion.value);
     var from=form.elements.from.value,to=form.elements.to.value;
     var invalid=from&&to&&from>to;
-    var count=0;
-    groups.forEach(function(group){
-      var yearCount=0;
-      group.matches.forEach(function(match){
-        var visible=!invalid&&(!from||match.date>=from)&&(!to||match.date<=to)
-          &&((!player&&!champion)||match.participants.some(function(p){
-            return p.player.includes(player)&&p.champion.includes(champion);
-          }));
-        match.row.hidden=!visible;
-        if(visible)yearCount++;
-      });
-      group.section.hidden=yearCount===0;
-      group.count.textContent=yearCount+'경기';
-      count+=yearCount;
+    filtered=invalid?[]:matches.filter(function(match){
+      return (!from||match.m.date>=from)&&(!to||match.m.date<=to)
+        &&((!player&&!champion)||match.participants.some(function(p){
+          return p.player.includes(player)&&p.champion.includes(champion);
+        }));
     });
+    limit=pageSize;
     status.textContent=invalid?'시작일은 종료일보다 늦을 수 없습니다.'
-      :count===0?'조건에 맞는 경기가 없습니다.'
-      :'전체 '+total+'경기 중 '+count+'경기';
+      :!filtered.length?'조건에 맞는 경기가 없습니다.'
+      :'전체 '+total+'경기 중 '+filtered.length+'경기';
+    renderVisible();
   }
+  more.addEventListener('click',function(){
+    var firstNew=filtered[limit];
+    limit+=pageSize;
+    renderVisible();
+    if(firstNew)timeline.querySelector('[data-match-index="'+firstNew.idx+'"]')?.focus();
+  });
   form.addEventListener('input',applyFilters);
   form.addEventListener('submit',function(event){event.preventDefault();applyFilters();});
   form.querySelector('[data-log-reset]').addEventListener('click',function(){
@@ -4035,7 +4299,7 @@ function buildPairStats(matchLog,yearStr){
     return(s||'').split('|').map(function(e){var b=e.lastIndexOf('(');return b<0?null:e.substring(0,b).trim();})
       .filter(function(n){return n&&ALL.indexOf(n)>=0;});
   }
-  (matchLog||[]).forEach(function(m){
+  (matchLog||[]).forEach(function(m,idx){
     if(yearStr&&m.year!==yearStr)return;
     var t1=roster(m.team1),t2=roster(m.team2);
     if(!t1.length||!t2.length)return;
@@ -4044,19 +4308,29 @@ function buildPairStats(matchLog,yearStr){
       var team=pair[0],won=pair[1];
       for(var i=0;i<team.length;i++)for(var j=i+1;j<team.length;j++){
         var k=key(team[i],team[j]);
-        if(!duo[k])duo[k]={g:0,w:0};
-        duo[k].g++;if(won)duo[k].w++;
+        if(!duo[k])duo[k]={g:0,w:0,indices:[]};
+        duo[k].g++;duo[k].indices.push(idx);if(won)duo[k].w++;
       }
     });
     t1.forEach(function(a){t2.forEach(function(b){
       var k=key(a,b);
-      if(!vs[k])vs[k]={g:0,aWin:0};
-      vs[k].g++;
+      if(!vs[k])vs[k]={g:0,aWin:0,indices:[]};
+      vs[k].g++;vs[k].indices.push(idx);
       var firstIsOnT1=(k.split('|')[0]===a);
       if((firstIsOnT1&&win1)||(!firstIsOnT1&&!win1))vs[k].aWin++;
     });});
   });
   return{duo:duo,vs:vs};
+}
+function showPairHistory(a,b,year,relation){
+  var stats=buildPairStats(window._matchLog||[],year);
+  var pair=stats[relation][a<b?a+'|'+b:b+'|'+a];
+  var first=playerHistoryByIndex(a), second=playerHistoryByIndex(b);
+  var rows=(pair?.indices||[]).filter(function(idx){return first.has(idx)&&second.has(idx);}).map(function(idx){
+    return {...first.get(idx),partner:second.get(idx),opposed:relation==='vs'};
+  });
+  var label=relation==='vs'?' 상대 경기':' 동행 경기';
+  window.showMatchHistory(a+(relation==='vs'?' vs ':' + ')+b+label+' ('+(year?year+'시즌':seasonTotalLabel)+')',rows);
 }
 // 특정 선수의 파트너 목록 (동행 많은 순 정렬 전 raw)
 function duoPartners(duo,player,minGames){
@@ -4070,11 +4344,11 @@ function duoPartners(duo,player,minGames){
   });
   return out;
 }
-var _SYN_YEARS=[['26','2026년','2026'],['25','2025년','2025'],['24','2024년','2024'],['all','🌐 3년 종합',null]];
+var _SYN_YEARS=seasonChoices().map(function(season){return [season[2]?season[2].slice(-2):season[0],season[1],season[2]];});
 function renderSynergyPage(insights){
   var log=(insights&&insights.matchLog)||window._matchLog||[];
   if(!log.length){
-    return'<div class="spinner">💡 Apps Script에서 🔥 인사이트 데이터 추출을 실행해주세요.</div>';
+    return emptyMatchDetails('듀오 기록');
   }
   return'<div class="yt" style="margin-bottom:14px">'
     +_SYN_YEARS.map(function(p,i){
@@ -4092,6 +4366,7 @@ function renderSynergyBody(yr){
   var subLbl=ent[1].replace('🌐 ','');
   var stats=buildPairStats(window._matchLog||[],ent[2]);
   window._synCur=stats.duo; // 상세 토글이 참조
+  window._synYear=ent[2];
   var MIN=5;
   var synInfo='<div style="margin-bottom:10px;padding:8px 14px;background:#1e293b;border-radius:8px;border-left:3px solid #818cf8;font-size:.82rem;color:#94a3b8">🤝 '+subLbl+' 선수별 베스트 파트너 · 선수 행 클릭 시 전체 목록 펼쳐져요 (최소 '+MIN+'경기 이상 기준)</div>';
   var synRows='';
@@ -4101,26 +4376,26 @@ function renderSynergyBody(yr){
     var wrCol=best?(best.wr>=60?'#4ade80':best.wr>=50?'#60a5fa':'#f87171'):'#475569';
     var uid='syn-'+p.replace(/\s/g,'_');
     var partnerBadge=best?(at(AN[best.partner]?AN[best.partner].t:'B')+' '+best.partner):'—';
-    synRows+='<tr style="cursor:pointer" onclick="toggleSynRow(\''+uid+'\',\''+p+'\')">'
+    synRows+='<tr tabindex="0" style="cursor:pointer" onclick="toggleSynRow(\''+uid+'\',\''+p+'\')">'
       +'<td class="nm" style="font-weight:800">'+at(AN[p]?AN[p].t:'B')+' '+p+'</td>'
       +'<td class="nm" style="color:#f1f5f9">'+partnerBadge+'</td>'
       +'<td style="color:'+wrCol+';font-weight:700">'+(best?best.wr+'%':'—')+'</td>'
-      +'<td style="color:#64748b">'+(best?best.together+'판':'—')+'</td>'
+      +'<td style="color:#64748b">'+(best?matchHistoryButton(best.together+'판','pair',[p,best.partner,ent[2],'duo']):'—')+'</td>'
       +'<td style="color:#818cf8;font-size:.8rem">▼ 상세</td>'
       +'</tr>'
       +'<tr id="'+uid+'" style="display:none"><td colspan="5" style="padding:0">'
       +'<div style="padding:10px;background:rgba(129,140,248,.05);border-top:1px solid #334155" id="'+uid+'-detail"></div>'
       +'</td></tr>';
   });
-  return'<div style="padding-bottom:20px">'+renderDuoHighlight(stats.duo,subLbl,MIN)+synInfo
+  return'<div style="padding-bottom:20px">'+renderDuoHighlight(stats.duo,subLbl,MIN,ent[2])+synInfo
     +'<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="t" style="min-width:480px"><thead><tr><th style="text-align:left">선수</th><th style="text-align:left">베스트 파트너</th><th>함께 승률</th><th>동행</th><th></th></tr></thead>'
     +'<tbody>'+synRows+'</tbody></table></div>'
-    +renderDuoHeatmap(stats.duo,subLbl,MIN)
+    +renderDuoHeatmap(stats.duo,subLbl,MIN,ent[2])
     +'</div>';
 }
 // 최고·최악의 듀오 — 중복 없는 「쌍」 기준 요약
 // (아래 선수별 표는 각자의 베스트 파트너라 같은 쌍이 두 번 나오므로, 쌍 관점 답을 먼저 제시)
-function renderDuoHighlight(duo,subLbl,minGames){
+function renderDuoHighlight(duo,subLbl,minGames,year){
   var pairs=Object.keys(duo).map(function(k){
     var ab=k.split('|'),d=duo[k];
     return{a:ab[0],b:ab[1],g:d.g,w:d.w,wr:Math.round(d.w/d.g*100)};
@@ -4133,18 +4408,18 @@ function renderDuoHighlight(duo,subLbl,minGames){
     return'<div style="padding:9px 12px;background:#1e293b;border-radius:9px;border-left:3px solid '+col+';min-width:190px;flex:1">'
       +'<div style="font-size:.78rem;font-weight:800;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+p.a+' + '+p.b+'</div>'
       +'<div style="font-size:.7rem;color:#64748b;margin-top:2px">'
-        +'<b style="color:'+col+';font-size:.85rem">'+p.wr+'%</b> · '+p.g+'판 '+p.w+'승</div>'
+        +'<b style="color:'+col+';font-size:.85rem">'+p.wr+'%</b> · '+matchHistoryButton(p.g+'판','pair',[p.a,p.b,year,'duo'])+' '+p.w+'승</div>'
     +'</div>';
   }
   return'<div class="kda-section-wrap" style="margin-bottom:16px">'
     +'<div class="kda-section-title">🏆 최고 · 최악의 듀오 <span class="ka-sub">'+subLbl+' · '+minGames+'경기 이상 함께한 조합</span></div>'
-    +'<div style="font-size:.72rem;color:#64748b;margin-bottom:8px">가장 많이 함께한 조합은 <b style="color:#94a3b8">'+most.a+' + '+most.b+'</b> ('+most.g+'판 · '+most.wr+'%)</div>'
+    +'<div style="font-size:.72rem;color:#64748b;margin-bottom:8px">가장 많이 함께한 조합은 <b style="color:#94a3b8">'+most.a+' + '+most.b+'</b> ('+matchHistoryButton(most.g+'판','pair',[most.a,most.b,year,'duo'])+' · '+most.wr+'%)</div>'
     +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">'+best.map(function(p){return chip(p,'#4ade80');}).join('')+'</div>'
     +'<div style="display:flex;gap:8px;flex-wrap:wrap">'+worst.map(function(p){return chip(p,'#f87171');}).join('')+'</div>'
     +'</div>';
 }
 // 듀오 승률 히트맵 — 12×12, 같은 팀으로 함께 뛴 승률을 색으로
-function renderDuoHeatmap(duo,subLbl,minGames){
+function renderDuoHeatmap(duo,subLbl,minGames,year){
   function cellColor(wr,g){
     if(g<minGames)return'background:#111827;color:#334155';
     // 50% 기준 양방향: 높으면 초록, 낮으면 빨강 (세기는 50%에서 떨어진 정도)
@@ -4166,7 +4441,7 @@ function renderDuoHeatmap(duo,subLbl,minGames){
       var wr=Math.round(d.w/d.g*100);
       return'<td title="'+a+' + '+b+' · '+d.g+'판 '+d.w+'승 ('+wr+'%)" '
         +'style="'+cellColor(wr,d.g)+';font-size:.88rem;font-weight:800;padding:12px 4px;text-align:center;border-radius:4px">'
-        +(d.g>=minGames?wr:'<span style="opacity:.45">'+wr+'</span>')+'</td>';
+        +matchHistoryButton(d.g>=minGames?String(wr):'<span style="opacity:.6">'+wr+'</span>','pair',[a,b,year,'duo'])+'</td>';
     }).join('');
     return'<tr><td style="position:sticky;left:0;background:#1e293b;font-size:.78rem;font-weight:800;color:#e2e8f0;white-space:nowrap;padding:8px 12px;z-index:1">'
       +a+'</td>'+tds+'</tr>';
@@ -4186,7 +4461,7 @@ function renderDuoHeatmap(duo,subLbl,minGames){
 function renderRivalsPage(insights){
   var log=(insights&&insights.matchLog)||window._matchLog||[];
   if(!log.length){
-    return'<div class="spinner">💡 Apps Script에서 🔥 인사이트 데이터 추출을 실행해주세요.</div>';
+    return emptyMatchDetails('라이벌 기록');
   }
   return'<div class="yt" style="margin-bottom:14px">'
     +_SYN_YEARS.map(function(p,i){
@@ -4203,10 +4478,10 @@ function renderRivalsBody(yr){
   var ent=_SYN_YEARS.filter(function(p){return p[0]===yr;})[0]||_SYN_YEARS[0];
   var subLbl=ent[1].replace('🌐 ','');
   var stats=buildPairStats(window._matchLog||[],ent[2]);
-  return renderHeadToHead(stats.vs,subLbl)+renderAceDuel(window._insights,subLbl,ent[2]);
+  return renderHeadToHead(stats.vs,subLbl,ent[2])+renderAceDuel(window._insights,subLbl,ent[2]);
 }
 // 상대 전적 — 서로 다른 팀으로 맞붙은 실제 승패
-function renderHeadToHead(vs,subLbl){
+function renderHeadToHead(vs,subLbl,year){
   var MIN=5;
   var list=Object.keys(vs).map(function(k){
     var ab=k.split('|'),d=vs[k];
@@ -4228,7 +4503,7 @@ function renderHeadToHead(vs,subLbl){
           +'<div style="width:'+pct+'%;background:'+(tie?'#64748b':aLead?'#4ade80':'#f87171')+'"></div>'
           +'<div style="flex:1;background:'+(tie?'#64748b':aLead?'#f87171':'#4ade80')+'"></div>'
         +'</div>'
-        +'<div style="font-size:.6rem;color:#475569;margin-top:2px">'+r.g+'회 맞대결</div>'
+        +'<div style="font-size:.6rem;color:#475569;margin-top:2px">'+matchHistoryButton(r.g+'회 맞대결','pair',[r.a,r.b,year,'vs'])+'</div>'
       +'</td>'
       +'<td class="nm"><span style="color:'+bCol+';font-weight:800">'+r.bw+'</span> '
         +at(AN[r.b]?AN[r.b].t:'B')+' '+r.b+'</td>'
@@ -4285,67 +4560,76 @@ function renderAceDuel(insights,subLbl,yearStr){
 
 
 
+var FORM_MATCH_LIMIT=10;
+function recentAwardMatches(index,player,award){
+  return (index.byPlayer.get(player)||[]).filter(function(item){
+    return item.idx<FORM_MATCH_LIMIT&&item.awards.includes(award);
+  });
+}
+function showRecentAwardHistory(player,award){
+  var index=getMatchAppearances();
+  var rows=recentAwardMatches(index,player,award);
+  var windowSize=Math.min(FORM_MATCH_LIMIT,index.matchCount);
+  window.showMatchHistory(player+' '+matchAwardLabels[award]+' 수상 경기 (최근 '+windowSize+'경기 기준)',rows);
+}
 function renderFormWidget(insights){
   if(!insights)return'';
+  var index=getMatchAppearances(), hasLog=index.matchCount>0;
+  var groups=[
+    {key:'mom',label:'🔥 승리 견인',award:'MOM'},
+    {key:'special',label:'⭐ 묵묵 활약',award:'스페셜'},
+    {key:'spirit',label:'💜 고통 감내',award:'투혼상'}
+  ];
+  var recent=(insights.recentAwards||[]).slice(0,FORM_MATCH_LIMIT*groups.length);
+  var hasRecentAwards=recent.some(function(row){
+    return ALL.includes(row.player)&&groups.some(function(group){return group.award===(row.type||'').trim();});
+  });
+  var periodLabel=hasLog?'최근 '+Math.min(FORM_MATCH_LIMIT,index.matchCount)+'경기 기준'
+    :hasRecentAwards?'최근 수상 기록':'누적 수상 기준';
 
-  // 경기당 수상 3개(MOM·스페셜·투혼상) → 30건 = 약 10경기 분량
-  var RECENT_SLICE=30;
-  var momCnt={},spcCnt={},spiCnt={};
-  // 동률 시 최신순 타이브레이커: 각 선수의 가장 최근 수상 인덱스 (낮을수록 최신)
-  var momRecent={},spcRecent={},spiRecent={};
-  ALL.forEach(function(p){momCnt[p]=0;spcCnt[p]=0;spiCnt[p]=0;momRecent[p]=Infinity;spcRecent[p]=Infinity;spiRecent[p]=Infinity;});
-  var hasData=false;
-  var usingFallback=false; // fallback 여부를 별도 추적
-
-  if(insights.recentAwards&&insights.recentAwards.length){
-    insights.recentAwards.slice(0,RECENT_SLICE).forEach(function(a,idx){
-      var t=(a.type||'').trim();
-      if(momCnt[a.player]!==undefined){
-        if(t==='MOM')    {momCnt[a.player]++;if(idx<momRecent[a.player])momRecent[a.player]=idx;hasData=true;}
-        if(t==='스페셜') {spcCnt[a.player]++;if(idx<spcRecent[a.player])spcRecent[a.player]=idx;hasData=true;}
-        if(t==='투혼상') {spiCnt[a.player]++;if(idx<spiRecent[a.player])spiRecent[a.player]=idx;hasData=true;}
-      }
-    });
+  function record(player,group){
+    if(hasLog){
+      var rows=recentAwardMatches(index,player,group.key);
+      return {player:player,count:rows.length,recent:rows[0]?.idx??Infinity};
+    }
+    if(hasRecentAwards){
+      var count=0, latest=Infinity;
+      recent.forEach(function(row,idx){
+        if(row.player!==player||(row.type||'').trim()!==group.award)return;
+        count++;
+        latest=Math.min(latest,idx);
+      });
+      return {player:player,count:count,recent:latest};
+    }
+    var total=(insights.champAwards||[]).reduce(function(sum,row){
+      return row.player===player?sum+(row[group.key]||0):sum;
+    },0);
+    return {player:player,count:total,recent:Infinity};
   }
+  groups.forEach(function(group){
+    group.leaders=ALL.map(function(player){return record(player,group);}).sort(function(a,b){
+      return b.count-a.count||a.recent-b.recent;
+    }).slice(0,3);
+  });
 
-  // fallback: recentAwards 타입 값 없으면 champAwards 누적치 사용
-  // hasData는 덮어쓰지 않고 usingFallback으로만 추적
-  if(!hasData&&insights.champAwards&&insights.champAwards.length){
-    usingFallback=true;
-    insights.champAwards.forEach(function(a){
-      if(momCnt[a.player]!==undefined){
-        momCnt[a.player]+=(a.mom||0);
-        spcCnt[a.player]+=(a.special||0);
-        spiCnt[a.player]+=(a.spirit||0);
-      }
-    });
-    hasData=ALL.some(function(p){return momCnt[p]+spcCnt[p]+spiCnt[p]>0;});
-  }
-
-  var periodLabel=usingFallback?'누적 수상 기준':'최근 10경기 기준';
+  var hasData=groups.some(function(group){return group.leaders.some(function(row){return row.count>0;});});
   var header='<section class="lb-form-board" aria-labelledby="lb-form-title"><div class="lb-form-head">'
-    +'<h2 id="lb-form-title">내전 전광판</h2>'
+    +'<h2 id="lb-form-title">최근 폼이 좋은 선수</h2>'
     +(hasData?'<p>'+periodLabel+'</p>':'')+'</div>';
   if(!hasData)return header+'<p class="lb-form-empty">표시할 수상 기록이 없습니다.</p></section>';
 
-  var groups=[
-    {key:'mom',label:'🔥 승리 견인',award:'MOM',counts:momCnt,recent:momRecent},
-    {key:'special',label:'⭐ 묵묵한 활약',award:'스페셜',counts:spcCnt,recent:spcRecent},
-    {key:'spirit',label:'💜 고통 감내',award:'투혼상',counts:spiCnt,recent:spiRecent}
-  ];
-  function scoreRow(player,count){
-    var encoded=player.replace(/'/g,"\\'");
-    return '<li class="lb-form-row'+(count?'':' is-empty')+'">'
-      +at(AN[player]?AN[player].t:'B')
-      +'<button type="button" class="lb-form-player" onclick="showPlayerMatches(\''+encoded+'\',null)">'+player+'</button>'
-      +'<span class="lb-form-count">'+(count?count+'<small>회</small>':'—')+'</span></li>';
+  function scoreRow(row,award){
+    var encoded=row.player.replace(/'/g,"\\'");
+    var count=row.count?row.count+'<small>회</small>':'—';
+    if(hasLog&&row.count)count=matchHistoryButton(count,'recentAward',[row.player,award]);
+    return '<li class="lb-form-row'+(row.count?'':' is-empty')+'">'
+      +at(AN[row.player]?AN[row.player].t:'B')
+      +'<button type="button" class="lb-form-player" onclick="showPlayerMatches(\''+encoded+'\',null)">'+row.player+'</button>'
+      +'<span class="lb-form-count">'+count+'</span></li>';
   }
   var grid=groups.map(function(group){
-    var leaders=ALL.slice().sort(function(a,b){
-      return group.counts[b]-group.counts[a]||group.recent[a]-group.recent[b];
-    }).slice(0,3);
     return '<section class="lb-form-col lb-form-col--'+group.key+'"><h3>'+group.label+' <small>'+group.award+'</small></h3>'
-      +'<ul class="lb-form-list">'+leaders.map(function(player){return scoreRow(player,group.counts[player]);}).join('')+'</ul></section>';
+      +'<ul class="lb-form-list">'+group.leaders.map(function(row){return scoreRow(row,group.key);}).join('')+'</ul></section>';
   }).join('');
   return header+'<div class="lb-form-grid">'+grid+'</div></section>';
 }
@@ -4373,9 +4657,9 @@ function buildPerfRecords(matchLog,yearStr){
   (matchLog||[]).forEach(function(m,matchIndex){
     if(yearStr&&m.year!==yearStr)return;
     var champOf={},wonBy={},positionOf={};
+    var positions=matchPositionSlots(m);
     [[m.team1,m.result==='1팀 승'],[m.team2,m.result==='2팀 승']].forEach(function(pair){
       var entries=(pair[0]||'').split('|');
-      var positions=_POS_MAP[entries.length]||_POS_MAP[5];
       entries.forEach(function(e,i){
         var b=e.lastIndexOf('(');if(b<0)return;
         var nm=e.substring(0,b).trim();
@@ -4410,11 +4694,11 @@ function buildPerfRecords(matchLog,yearStr){
   takenRec.sort(function(x,y){return y.val-x.val;});
   return{topKDA:kdaRec,topDmgDealt:dealtRec,topDmgTaken:takenRec};
 }
-var _PERF_YEARS=[['26','2026년','2026'],['25','2025년','2025'],['24','2024년','2024'],['all','🌐 3년 종합',null]];
+var _PERF_YEARS=_SYN_YEARS;
 function renderPerfPage(insights){
   var log=(insights&&insights.matchLog)||window._matchLog||[];
   if(!log.length){
-    return'<div class="spinner">💡 Apps Script에서 🔥 인사이트 데이터 추출을 실행해주세요.</div>';
+    return emptyMatchDetails('퍼포먼스 기록');
   }
   return'<div class="yt" style="margin-bottom:14px">'
     +_PERF_YEARS.map(function(p,i){
@@ -4507,7 +4791,7 @@ window.toggleSynRow=function(uid,p){
     var wrCol=s.wr>=60?'#4ade80':s.wr>=50?'#60a5fa':'#f87171';
     return'<tr><td class="rk">'+(i+1)+'</td>'
       +'<td class="nm">'+at(AN[s.partner]?AN[s.partner].t:'B')+' '+s.partner+'</td>'
-      +'<td>'+s.together+'판</td>'
+      +'<td>'+matchHistoryButton(s.together+'판','pair',[p,s.partner,window._synYear,'duo'])+'</td>'
       +'<td style="color:'+wrCol+';font-weight:700">'+s.wr+'%</td>'
       +'<td style="color:'+wrCol+'">'+(s.wr>=65?'💚 최고 파트너':s.wr<40?'🔴 어려운 조합':'')+'</td></tr>';
   }).join('');
@@ -4515,7 +4799,10 @@ window.toggleSynRow=function(uid,p){
 };
 window.toggleAllAcc=function(open){
   document.querySelectorAll('.acc-body').forEach(function(b){b.classList.toggle('open',open);});
-  document.querySelectorAll('.acc-header').forEach(function(h){h.classList.toggle('open',open);});
+  document.querySelectorAll('.acc-header').forEach(function(h){
+    h.classList.toggle('open',open);
+    h.setAttribute('aria-expanded',String(open));
+  });
   document.querySelectorAll('.acc-arrow').forEach(function(a){a.textContent=open?'▲':'▼';});
   // 버튼 활성/비활성 전환
   var ACT='border:1px solid #818cf8;background:rgba(129,140,248,.15);color:#818cf8';
@@ -4528,6 +4815,7 @@ window.toggleAcc=function(uid){
   var body=document.getElementById(uid);var hd=document.getElementById('hd-'+uid);var ar=document.getElementById('ar-'+uid);
   var open=body.classList.contains('open');
   body.classList.toggle('open',!open);hd.classList.toggle('open',!open);ar.textContent=open?'▼':'▲';
+  hd.setAttribute('aria-expanded',String(!open));
 };
 var TIPS={
   'grade-s':'<b>S급 : 리그의 지배자.</b><br>팀의 에이스이자 슈퍼 캐리.<br>경기의 흐름을 단독으로 바꿀 수 있는 플레이어.',
@@ -4537,7 +4825,7 @@ var TIPS={
   'grade-c':'<b>C급 : 가능성의 선수.</b><br>현재 스탯보다 앞으로의 가능성이 더 빛나는 단계.<br>경험이 쌓일수록 데이터가 바뀌고 등급이 올라간다.<br>지금 이 순간도 성장의 여정 속에 있음.',
   cs26:'📊 종합점수 산정식 (2026)<br><br>60 + 8 × (0.9×z_킬관여율 + 0.7×z_킬지분<br>+ 0.6×z_데스회피 + 0.6×z_딜지분 + 0.9×z_보정승률)<br><br>모든 지표는 <b>같은 포지션 평균 대비</b> 상대값(롤 보정)이며, 시즌 경기 수가 적으면 평균으로 수축 보정됩니다.',
   cs2425:'📊 종합점수 산정식 (2024·2025)<br><br>60 + 8 × (1.0×z_킬관여율 + 0.8×z_킬지분<br>+ 0.7×z_데스회피 + 1.0×z_보정승률)<br><br>딜량 데이터가 없는 시즌은 K/D/A 파생 지표와 승률로만 산출합니다. 모든 지표는 같은 포지션 평균 대비 상대값입니다.',
-  score:'💰 승점이란?<br><br><b>1000점에서 시작해, 이기면 +30 · 지면 −30</b> 하는 승패 기록 점수입니다.<br><br><b>승점 = 1000 + (승 − 패) × 30</b><br><br>· 승패만 반영합니다 — KDA·딜량·기여도는 들어가지 않습니다.<br>· 누적 방식이라 <b>많이 뛸수록 증폭</b>됩니다. 같은 승률이어도 경기 수가 많으면 승점 변동이 커집니다.<br>· 개인 기량을 보려면 <b>종합 점수</b>(KDA·딜량·골드·승률 통합)를 보세요.<br><br>· <b>시즌 승점</b>: 해당 연도 기록<br>· <b>합산 승점</b>: 2024+2025+2026 합계',
+  score:'💰 승점이란?<br><br><b>1000점에서 시작해, 이기면 +30 · 지면 −30</b> 하는 승패 기록 점수입니다.<br><br><b>승점 = 1000 + (승 − 패) × 30</b><br><br>· 승패만 반영합니다 — KDA·딜량·기여도는 들어가지 않습니다.<br>· 누적 방식이라 <b>많이 뛸수록 증폭</b>됩니다. 같은 승률이어도 경기 수가 많으면 승점 변동이 커집니다.<br>· 개인 기량을 보려면 <b>종합 점수</b>(KDA·딜량·골드·승률 통합)를 보세요.<br><br>· <b>시즌 승점</b>: 해당 연도 기록<br>· <b>합산 승점</b>: 시즌별 승점의 합계',
   stierScore:'📊 시즌 티어 종합점수 (compScore)<br><br>프로씬 지표 방식을 참조해, 해당 시즌의 <b>킬관여율(KP%)·킬지분·데스회피·딜지분·승률</b>을 <b>같은 포지션 평균 대비</b> 상대값(z-score)으로 환산해 산출합니다. 서포터·탱커 등 롤 특성에 따른 구조적 불리함이 보정됩니다.<br><br><b>2026</b>: 60 + 8 × (0.9×z_킬관여 + 0.7×z_킬지분 + 0.6×z_데스회피 + 0.6×z_딜지분 + 0.9×z_보정승률)<br><b>2024·2025</b>: 60 + 8 × (1.0×z_킬관여 + 0.8×z_킬지분 + 0.7×z_데스회피 + 1.0×z_보정승률)<br><br>이 점수가 높을수록 높은 시즌 티어(다이아·플래 등)가 배정됩니다.',
   'popup-kda':'⚡ KDA 점수<br><br>(킬 + 어시스트) ÷ 데스 = KDA<br><br>이 경기에서 얼마나 효율적으로 활약했는지를 나타냅니다.<br><br>· 색상 기준: 🟣 무데스(PD) / 🟢 4.0+ / 🔵 2.5+ / 🟡 1.5+ / 🔴 1.5 미만<br>· PD (Perfect Death): 데스 없이 킬+어시스트 5 이상 달성',
   'popup-bar':'📊 팀 내 K+A 기여도<br><br>이 경기에서 팀원 중 킬+어시스트 합계 기준으로 얼마나 기여했는지 비율을 나타냅니다.<br><br>· 🟢 초록 = 킬 기여 / 🔵 파랑 = 어시스트 기여<br>· 바 길이 = 팀 내 최고 기여자 대비 상대적 비율<br>· 옆 숫자 = 이 선수의 킬+어시스트 합계',
@@ -4547,9 +4835,9 @@ var TIPS={
   'stat-atk':'⚔️ 공격력\n\n같은 포지션 평균 대비 딜지분(DMG%) + 킬지분\n\n팀 전체 딜량·킬 중 본인이 차지한 비율을, 같은 포지션 리그 평균과 비교한 값 (1.0 = 롤 평균). 딜지분은 2026 시즌부터 집계되며, 킬지분은 전 시즌 반영. 서포터·탱커도 자기 롤 기준으로 공정하게 평가됨.',
   'stat-survive':'🛡️ 생존력\n\n같은 포지션 평균 대비 데스 회피율\n\n팀 전체 데스 중 본인 데스 비율이 롤 평균보다 낮을수록 높은 점수. 킬·어시스트와 완전히 분리된 "죽지 않는 능력" 순수 지표. KDA와 달리 캐리력이 섞이지 않음.',
   'stat-teamwork':'🤝 팀워크\n\n같은 포지션 평균 대비 킬관여율 (KP%)\n\n팀 킬 중 본인이 킬 또는 어시스트로 관여한 비율(프로씬 표준 지표)을 롤 평균과 비교. 서포터는 서포터 평균과, 미드는 미드 평균과 비교하므로 포지션 간 공정한 비교가 가능.',
-  'stat-compete':'🏆 승부력\n\n베이지안 보정 가중 승률 + 수상 결정력\n\n연도가중(2026×5·2025×2·2024×0.5) 승률에 표본 보정을 적용하고, MOM(×1.0)·스페셜(×0.6)·투혼상(×0.4) 수상률을 가산한 "이기게 만드는 힘". 경기 수가 적으면 50%로 수렴해 소수 경기 뻥튀기를 방지.',
+  'stat-compete':'🏆 승부력\n\n베이지안 보정 가중 승률 + 수상 결정력\n\n연도가중(2026×5·2025×2·2024×0.5) 승률에 표본 보정을 적용하고, MOM(×1.0)·스페셜(×0.6)·투혼상(×0.4) 수상률을 가산한 "이기게 만드는 힘". 경기 수가 적을수록 승률을 50%에 가깝게 보정합니다.',
   'stat-stability':'📊 안정성\n\n경기별 기여 지수의 기복(표준편차) — 낮을수록 고득점\n\n매 경기 롤 보정 킬관여율과 데스지분으로 "그 경기 기여도"를 산출하고, 그 기복이 작을수록 높은 점수. 잘할 때와 못할 때의 편차가 적은, 계산이 서는 선수를 의미. 6경기 이상부터 산출.',
-  'stat-champpool':'🎮 챔피언폭\n\n√(픽 챔피언 수) × 베이지안 보정 챔프 평균 승률\n\n다양한 챔피언을 실제로 얼마나 잘 다루는지. 1~2판 챔프의 승률 뻥튀기를 통계 보정으로 완화해, 넓으면서도 검증된 챔프폭일수록 높은 점수.',
+  'stat-champpool':'🎮 챔피언폭\n\n√(픽 챔피언 수) × 베이지안 보정 챔프 평균 승률\n\n다양한 챔피언을 실제로 얼마나 잘 다루는지. 경기 수가 적은 챔피언의 승률은 보정합니다.',
   'champ-kda':'⚡ 챔피언별 KDA<br><br>그 챔피언으로 <b>실제 출전한 경기</b>의 K/D/A만 모아 산출합니다.<br><br><b>KDA = (총킬 + 총어시스트) ÷ 총데스</b><br>아래 작은 숫자는 <b>경기당 평균 K / D / A</b>입니다.<br><br>· 승률과 함께 보면 유용합니다 — 승률은 낮은데 KDA가 높으면 "개인은 잘했는데 팀이 졌다", 둘 다 높으면 "진짜 주력 챔프"<br>· <b>3픽 미만은 흐리게</b> 표시됩니다 (표본 부족 — 한두 판 기록은 편차가 큼)<br>· <b>PD</b> = 데스 0 (Perfect Death)',
   'roster-recent':'🔥 최근 폼 반영<br><br>체크하면 각 선수의 <b>최근 10경기 성적(폼)</b>을 팀 배정에 추가로 반영합니다.<br><br>기본 복합점수(레이더 STAT 50% + 통산 보정승률 50%)를 <b>70%</b>로 낮추고, 최근 10경기 승률을 <b>30%</b> 섞습니다.<br><br>· 최근 10경기 승률은 소수 표본 왜곡을 막기 위해 베이지안 보정(가상 2승 2패 가산)을 적용<br>· 요즘 물오른 선수는 점수↑, 최근 부진한 선수는 점수↓ → 그날의 실제 컨디션에 가까운 대진<br>· 통산 실력보다 “지금 잘하는 사람”을 중시하고 싶을 때 사용'
 };
@@ -4561,16 +4849,46 @@ document.addEventListener('click',function(e){
   if(el){
     var id=el.getAttribute('data-tip-id');
     if(_tipOpen===id){tip.style.display='none';_tipOpen=null;}
-    else{tip.innerHTML=TIPS[id]||'';tip.style.display='block';var r=el.getBoundingClientRect();var left=r.left-120;if(left<8)left=8;if(left+310>window.innerWidth)left=window.innerWidth-318;tip.style.left=left+'px';tip.style.top=(r.bottom+8)+'px';_tipOpen=id;}
+    else{
+      tip.innerHTML=TIPS[id]||'';
+      tip.style.display='block';
+      var anchor=el.getBoundingClientRect(),bounds=tip.getBoundingClientRect();
+      var left=Math.max(8,Math.min(anchor.left-120,document.documentElement.clientWidth-bounds.width-8));
+      var top=anchor.bottom+8+bounds.height<=innerHeight?anchor.bottom+8:Math.max(8,anchor.top-bounds.height-8);
+      tip.style.left=left+'px';
+      tip.style.top=top+'px';
+      _tipOpen=id;
+    }
     e.stopPropagation();
   } else if(tip&&tip.style.display==='block'){tip.style.display='none';_tipOpen=null;}
 });
 (function(){
-  render([],{},{},{});
-  document.getElementById('champ-player-btns').innerHTML='';
+  document.getElementById('lb-seasons').innerHTML=seasonTabs('data-yr',SEASON_YEARS[0].slice(-1),'a');
   document.getElementById('champ-inner').innerHTML='<div class="spinner">⏳ 데이터 로딩 중...</div>';
   document.getElementById('awards-inner').innerHTML='<div class="spinner">⏳ 데이터 로딩 중...</div>';
   document.getElementById('champ-inner').addEventListener('click',openLeagueChampHistory);
+  var historyActions={player:function(name,year){window.showPlayerMatches(name,year);},award:function(name,year,key){window.showPlayerAwardMatches(name,year,key);},position:showPositionHistory,pair:showPairHistory,streak:showStreakHistory,recentAward:showRecentAwardHistory};
+  document.addEventListener('click',function(event){
+    var button=event.target.closest('button[data-history-kind]');
+    var action=button&&historyActions[button.dataset.historyKind];
+    if(!action)return;
+    event.stopPropagation();
+    action(...JSON.parse(decodeURIComponent(button.dataset.historyParams)));
+  },true);
+  document.addEventListener('click',function(event){
+    var button=event.target.closest('button');
+    if(!button)return;
+    if(button.hasAttribute('data-retry-records')){doFetch();return;}
+    if(button.dataset.yr){sY(button.dataset.yr);return;}
+    if(button.matches('#pa [data-s]')){sortCareerLeaderboard(button);return;}
+    var filters=[['data-cyr',setChampYear],['data-ayr',setAwardsYear]];
+    filters.forEach(function(entry){
+      var attribute=entry[0];
+      if(!button.hasAttribute(attribute))return;
+      document.querySelectorAll('['+attribute+']').forEach(function(item){item.classList.toggle('act',item===button);});
+      entry[1](button.getAttribute(attribute));
+    });
+  });
   initTodayPick();
   doFetch();
 // IIFE 내부 함수를 외부 onclick에서 사용할 수 있도록 window에 노출
@@ -4597,13 +4915,14 @@ window._matchAwardIcons=matchAwardIcons;
       <label>수상<select id="match-list-award"></select></label>
     </div>
     <p id="match-list-summary" class="match-list-summary" role="status"></p>
+    <p id="match-list-coverage" class="match-list-coverage" hidden></p>
     <div id="match-list-body" class="match-list-rows"></div>
   </div>
 </div>
 <!-- 경기 상세 팝업 -->
 <div id="match-popup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9990;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)closeMatchPopup()">
-  <div style="background:#1e293b;border-radius:16px;max-width:680px;width:100%;max-height:88vh;overflow-y:auto;padding:28px 28px 24px;position:relative;border:1px solid #334155;box-shadow:0 24px 64px rgba(0,0,0,.7)">
-    <button onclick="closeMatchPopup()" style="position:absolute;top:14px;right:16px;background:rgba(255,255,255,.08);border:none;color:#94a3b8;font-size:1rem;width:30px;height:30px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1">✕</button>
+  <div class="match-detail-panel" role="dialog" aria-modal="true" aria-label="경기 상세" style="background:#1e293b;border-radius:16px;max-width:680px;width:100%;max-height:88vh;overflow-y:auto;padding:28px 28px 24px;position:relative;border:1px solid #334155;box-shadow:0 24px 64px rgba(0,0,0,.7)">
+    <button type="button" aria-label="경기 상세 닫기" onclick="closeMatchPopup()" style="position:absolute;top:14px;right:16px;background:rgba(255,255,255,.08);border:none;color:#94a3b8;font-size:1rem;width:30px;height:30px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1">✕</button>
     <div id="match-popup-body"></div>
   </div>
 </div>
@@ -4613,18 +4932,20 @@ window.showMatchPopup=function(idx){
   var m=(window._matchLog||[])[idx];
   if(!m)return;
   // buildMatchPopupHtml은 IIFE 안에 있으므로 window로 노출된 버전 사용
+  if(!matchListReturnFocus)matchListReturnFocus=document.activeElement;
   var html=window._buildMatchPopupHtml?window._buildMatchPopupHtml(m):'팝업 로딩 중...';
   document.getElementById('match-popup-body').innerHTML=html;
   var pop=document.getElementById('match-popup');
   pop.style.display='flex';
   document.body.style.overflow='hidden';
+  pop.querySelector('button').focus({preventScroll:true});
 };
 window.closeMatchPopup=function(){
   document.getElementById('match-popup').style.display='none';
   // 목록 팝업이 열려있으면 overflow 유지
   var listPop=document.getElementById('match-list-popup');
   if(!listPop||listPop.style.display==='none') document.body.style.overflow='';
-  if(matchListReturnFocus&&listPop.style.display!=='none')matchListReturnFocus.focus({preventScroll:true});
+  if(matchListReturnFocus?.isConnected)matchListReturnFocus.focus({preventScroll:true});
   matchListReturnFocus=null;
 };
 window.showMatchByDate=function(date){
@@ -4638,10 +4959,12 @@ window.showMatchByDate=function(date){
       '<div style="padding:30px;text-align:center;color:#64748b">'
       +'<div style="font-size:2rem;margin-bottom:12px">📋</div>'
       +'<div style="font-weight:700;color:#94a3b8;margin-bottom:6px">'+date+' 경기 로그 없음</div>'
-      +'<div style="font-size:.82rem">인사이트 데이터를 재추출하면 경기 로그가 채워집니다.</div>'
+      +'<div style="font-size:.82rem">이 날짜에 열 수 있는 경기 상세가 없습니다.</div>'
       +'</div>';
+    matchListReturnFocus=document.activeElement;
     document.getElementById('match-popup').style.display='flex';
     document.body.style.overflow='hidden';
+    document.querySelector('#match-popup button').focus({preventScroll:true});
   }
 };
 // ── 경기 목록 팝업 공통 함수 ─────────────────────────────────────
@@ -4666,11 +4989,12 @@ window._parsePlayerKDA=function(kdaStr,playerName){
   var heading=document.getElementById('match-list-heading');
   var body=document.getElementById('match-list-body');
   var summary=document.getElementById('match-list-summary');
+  var coverage=document.getElementById('match-list-coverage');
   var position=document.getElementById('match-list-position');
   var champion=document.getElementById('match-list-champion');
   var award=document.getElementById('match-list-award');
   var awards=window._matchAwardLabels, icons=window._matchAwardIcons;
-  var items=[],historyUnit='',opener=null;
+  var items=[],historyUnit='경기',showParticipants=false,opener=null;
   position.add(new Option('전체 포지션',''));
   Object.entries(window._matchPositionLabels).forEach(function(pair){position.add(new Option(pair[1],pair[0]));});
   award.add(new Option('전체 경기',''));
@@ -4682,27 +5006,34 @@ window._parsePlayerKDA=function(kdaStr,playerName){
   }
   function renderRows(){
     var filtered=items.filter(function(item){
-      return (!position.value||position.value===item.pos)&&(!champion.value||champion.value===item.champ)
-        &&(!award.value||(award.value==='any'?item.awards.length:item.awards.includes(award.value)));
+      return (item.partner?[item,item.partner]:[item]).some(function(participant){
+        return (!position.value||position.value===participant.pos)&&(!champion.value||champion.value===participant.champ)
+          &&(!award.value||(award.value==='any'?participant.awards.length:participant.awards.includes(award.value)));
+      });
     });
-    var unit=historyUnit||'경기';
-    summary.textContent='전체 '+items.length+unit+' 중 '+filtered.length+unit;
+    summary.textContent='전체 '+items.length+historyUnit+' 중 '+filtered.length+historyUnit;
     body.innerHTML=filtered.map(function(item){
       var yearCol=({'2026':'#818cf8','2025':'#34d399','2024':'#fb923c'})[item.year]||'#94a3b8';
       var resCol=item.won==null?'#94a3b8':item.won?'#4ade80':'#f87171';
-      var resLabel=item.won==null?'—':item.won?'승':'패';
-      var kda=window._parsePlayerKDA(window._matchLog[item.idx]?.playerKda,item.player);
+      var resLabel=item.won==null?'—':item.opposed?(item.won?item.player:item.partner.player)+' 승':item.won?'승':'패';
+      var kda=item.partner?null:window._parsePlayerKDA(window._matchLog[item.idx]?.playerKda,item.player);
+      function playerRole(player){
+        return escapeText(window._matchPositionLabels[player.pos]||'포지션 미확인');
+      }
+      var lineup=item.partner?'<span class="match-list-pair">'+[item,item.partner].map(function(player){
+        return '<span><b>'+escapeText(player.player)+'</b><br>'+escapeText(player.champ)+' · '+playerRole(player)+'</span>';
+      }).join('')+'</span>':'<span style="display:block;font-size:.72rem;color:#94a3b8">'+escapeText(item.champ)
+        +(showParticipants?' · '+escapeText(item.displayPlayer||item.player)+' · '+playerRole(item):'')+'</span>';
       var kdaCol=kda?(kda.d===0&&kda.k+kda.a>=5?'#a78bfa':kda.kda>=4?'#4ade80':kda.kda>=2.5?'#60a5fa':'#94a3b8'):'#94a3b8';
       return '<button type="button" class="match-list-entry" data-match-index="'+item.idx+'">'
         +'<span style="font-size:.68rem;color:'+yearCol+';font-weight:700">'+escapeText(item.year)+'</span>'
-        +(item.champ?window._champIcon(item.champ,24):'')
-        +(item.pos?window._posTag(item.pos):'')
+        +(item.champ&&!item.partner?window._champIcon(item.champ,24):'')
+        +(item.pos&&!item.partner?window._posTag(item.pos):'')
         +'<span style="flex:1;min-width:0"><strong style="display:block;font-size:.82rem">'+escapeText(item.date)+'</strong>'
-          +'<span style="display:block;font-size:.72rem;color:#94a3b8">'+escapeText(item.champ)
-          +(historyUnit?' · '+escapeText(item.displayPlayer||item.player)+' · '+escapeText(window._matchPositionLabels[item.pos]||'포지션 미기록'):'')+'</span></span>'
+          +lineup+'</span>'
         +(kda?'<span style="text-align:right;flex-shrink:0;color:'+kdaCol+';font-size:.75rem"><strong>'+kda.kda
           +(kda.d===0?' PD':'')+'</strong><small style="display:block;color:#94a3b8">'+kda.k+'/'+kda.d+'/'+kda.a+'</small></span>':'')
-        +'<span style="text-align:right;color:'+resCol+';font-size:.82rem;font-weight:800">'+resLabel
+        +'<span style="text-align:right;color:'+resCol+';font-size:.82rem;font-weight:800">'+escapeText(resLabel)
         +(item.awards.length?'<span title="'+item.awards.map(function(key){return awards[key];}).join(', ')+'" style="display:block">'
           +item.awards.map(function(key){return icons[key];}).join('')+'</span>':'')+'</span></button>';
     }).join('')||'<p class="spinner">해당 조건의 경기 기록이 없습니다.</p>';
@@ -4717,13 +5048,17 @@ window._parsePlayerKDA=function(kdaStr,playerName){
     document.querySelector('#match-popup button').focus({preventScroll:true});
   });
 
-  function openList(rows,title,initial={},unit=''){
+  function openList(rows,title,initial={},options={}){
     items=rows;
-    historyUnit=unit;
+    historyUnit=options.unit||'경기';
+    showParticipants=!!options.showParticipants;
     opener=document.activeElement;
     heading.textContent=title;
-    champion.closest('label').hidden=!!historyUnit;
-    var champions=[...new Set(items.map(function(item){return item.champ;}).filter(Boolean))];
+    coverage.textContent=options.coverage||'';
+    coverage.hidden=!options.coverage;
+    champion.closest('label').hidden=!!options.championLocked;
+    award.closest('label').hidden=!!options.awardLocked;
+    var champions=[...new Set(items.flatMap(function(item){return [item.champ,item.partner?.champ];}).filter(Boolean))];
     if(initial.champ&&!champions.includes(initial.champ))champions.push(initial.champ);
     champions.sort(function(a,b){return a.localeCompare(b,'ko');});
     champion.replaceChildren(new Option('전체 챔피언',''));
@@ -4741,7 +5076,22 @@ window._parsePlayerKDA=function(kdaStr,playerName){
     var rows=(window._getMatchAppearances().byPlayer.get(player)||[]).filter(function(item){
       return (!year||item.year===year)&&(item.listed||initial.award);
     });
-    openList(rows,player+' 출전 경기'+(year?' ('+year+'시즌)':''),initial);
+    var note='';
+    if(window._recordDetailsFailed&&!window._matchLog.length){
+      note='경기 상세를 불러오지 못했어요. 상단에서 다시 시도할 수 있습니다.';
+    }else if(!initial.champ&&!initial.pos&&!initial.award){
+      var source=window._seasonSummaries||{};
+      var summaries=year?[source[year]]:Object.values(source);
+      if(summaries.length&&summaries.every(Array.isArray)){
+        var sheetCount=summaries.reduce(function(total,list){
+          return total+(list.find(function(entry){return entry.name===player;})?.games||0);
+        },0);
+        if(sheetCount!==rows.length){
+          note='시즌 집계 '+sheetCount+'경기 · 열 수 있는 경기 로그 '+rows.length+'경기';
+        }
+      }
+    }
+    openList(rows,player+' 출전 경기'+(year?' ('+year+'시즌)':''),initial,{coverage:note});
   }
 
   window.closeMatchListPopup=function(){
@@ -4750,24 +5100,56 @@ window._parsePlayerKDA=function(kdaStr,playerName){
     if(opener?.isConnected)opener.focus({preventScroll:true});
     opener=null;
   };
-  window.showChampionPickMatches=function(champ,rows,unit,scope=''){openList(rows,champ+' 출전 기록'+scope,{},unit);};
+  window.showMatchHistory=function(title,rows){openList(rows,title,{},{showParticipants:true});};
+  window.showChampionPickMatches=function(champ,rows,unit,scope=''){
+    openList(rows,champ+' 출전 기록'+scope,{},{unit:unit,showParticipants:true,championLocked:true});
+  };
   window.showPlayerMatches=function(player,year){open(player,year);};
   window.showPosMatches=function(player,pos){open(player,null,{pos:pos});};
-  window.showPlayerChampMatches=function(player,champ,year){open(player,year,{champ:champ});};
-  window.showPlayerAwardMatches=function(player){open(player,null,{award:'any'});};
+  window.showPlayerChampMatches=function(player,champ,year,locked=false){
+    if(!locked){open(player,year,{champ:champ});return;}
+    var rows=(window._getMatchAppearances().byPlayer.get(player)||[]).filter(function(item){
+      return item.listed&&item.champ===champ&&(!year||item.year===year);
+    });
+    openList(rows,player+' · '+champ+' 출전 기록'+(year?' ('+year+'시즌)':''),{champ:champ},{championLocked:true});
+  };
+  window.showPlayerAwardMatches=function(player,year,key='any'){
+    var rows=(window._getMatchAppearances().byPlayer.get(player)||[]).filter(function(item){
+      return (!year||item.year===year)&&(key==='any'?item.awards.length:item.awards.includes(key));
+    });
+    var label=awards[key]||'';
+    openList(rows,player+' '+(label?label+' ':'')+'수상 경기'+(year?' ('+year+'시즌)':''),{award:key},{awardLocked:key!=='any'});
+  };
 })();
 
-document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'){
-    var mp=document.getElementById('match-popup');
-    var lp=document.getElementById('match-list-popup');
-    if(mp&&mp.style.display!=='none')closeMatchPopup();
-    else if(lp&&lp.style.display!=='none')closeMatchListPopup();
+document.addEventListener('keydown',function(event){
+  var detail=document.getElementById('match-popup');
+  var list=document.getElementById('match-list-popup');
+  var activeModal=detail.style.display!=='none'?detail:list.style.display!=='none'?list:null;
+  if(event.key==='Escape'){
+    if(activeModal===detail)closeMatchPopup();
+    else if(activeModal===list)closeMatchListPopup();
+    return;
+  }
+  if(event.key==='Tab'&&activeModal){
+    var focusable=[...activeModal.querySelectorAll('button:not([disabled]),select:not([disabled]),a[href],[tabindex="0"]')]
+      .filter(function(el){return el.getClientRects().length;});
+    var first=focusable[0],last=focusable.at(-1),current=document.activeElement;
+    if(event.shiftKey&&(current===first||!activeModal.contains(current))){
+      event.preventDefault();last?.focus();
+    }else if(!event.shiftKey&&(current===last||!activeModal.contains(current))){
+      event.preventDefault();first?.focus();
+    }
+    return;
+  }
+  if((event.key==='Enter'||event.key===' ')&&event.target.matches('[role="button"][onclick],[role="button"][data-tip-id],tr[tabindex="0"][onclick]')){
+    event.preventDefault();
+    event.target.click();
   }
 });
 </script>
 <footer style="margin-top:60px;padding:36px 20px 40px;border-top:1px solid #1e293b;text-align:center;background:#0a111e">
-  <p style="font-size:clamp(.72rem,3.2vw,1rem);font-weight:700;color:#f1f5f9;letter-spacing:.5px;margin-bottom:8px;font-style:italic;white-space:nowrap">
+  <p class="footer-motto">
     "Victory is temporary. Match history is forever."
   </p>
   <p style="font-size:.78rem;font-weight:600;color:#334155;letter-spacing:2px;text-transform:uppercase">
