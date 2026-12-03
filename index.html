@@ -247,6 +247,7 @@ a.today-counter-champion:focus-visible{outline:2px solid #93c5fd;outline-offset:
 a.today-quick-champ:hover strong,a.today-quick-champ:focus-visible strong{text-decoration:underline;text-underline-offset:2px}
 a.today-quick-champ:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;border-radius:4px}
 .today-quick-champ small{color:#b2c4de;font-size:.7rem}
+.today-quick-champ .today-quick-matchup-stats{display:grid;justify-items:center;font-size:clamp(.58rem,3.8cqw,.7rem);line-height:1.35;white-space:nowrap}
 .today-quick-champ .today-quick-sample-low{color:#fcd897;font-weight:700}
 .today-quick-common{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;min-height:50px;margin-top:9px;padding:7px 8px;border-top:1px solid #554775;background:linear-gradient(90deg,#30264180,transparent 82%)}
 .today-quick-common .today-quick-champ{flex:0 0 auto;grid-auto-flow:column;align-items:center;gap:6px}
@@ -3227,9 +3228,9 @@ function todayQuickChampion(name,role,size,{detail='',counter}={}){
   var url=todayPickGuideUrl(name,role);
   var champ=document.createElement(url?'a':'span');
   champ.className='today-quick-champ';
-  var rate=counter?.games&&Number.isFinite(counter.wins)?'승률 '+(100*counter.wins/counter.games).toFixed(1)+'%':'';
-  var sample=counter?.games?'상성 '+counter.games.toLocaleString('ko-KR')+'경기':'상성 표본 미확인';
-  var stats=counter?[rate,sample].filter(Boolean).join(' · '):detail;
+  var rate=counter?.games&&Number.isFinite(counter.wins)?'승률 '+(100*counter.wins/counter.games).toFixed(1)+'%':'승률 미확인';
+  var sample=counter?.games?'상성 '+counter.games.toLocaleString('ko-KR')+'경기':'상성 미확인';
+  var stats=counter?rate+' · '+sample:detail;
   if(url){
     champ.href=url;
     champ.target='_blank';
@@ -3243,11 +3244,13 @@ function todayQuickChampion(name,role,size,{detail='',counter}={}){
   if(stats){
     var note=document.createElement('small');
     if(counter){
+      note.className='today-quick-matchup-stats';
+      var winRate=document.createElement('span');
+      winRate.textContent=rate;
       var games=document.createElement('span');
       if(counter.lowSample)games.className='today-quick-sample-low';
       games.textContent=sample;
-      if(rate)note.append(rate+' · ');
-      note.append(games);
+      note.append(winRate,games);
     }else{
       note.textContent=detail;
     }
