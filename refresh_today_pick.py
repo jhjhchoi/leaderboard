@@ -115,7 +115,7 @@ def matchup_shortlists(rows, champions_by_id):
             threats[cid][1] >= RELIABLE_MATCHES,
             (threats[cid][0] + 10) / (threats[cid][1] + 20), threats[cid][1], cid
         ), reverse=True)
-        selected = {champions_by_id[cid]['name']: threats[cid] for cid in ranked[:2]}
+        selected = {champions_by_id[cid]['name']: threats[cid] for cid in ranked[:3]}
         names = sorted(selected)
         matchups.append({
             'position': role,

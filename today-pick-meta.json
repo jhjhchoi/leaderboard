@@ -59,6 +59,7 @@
       "opponent": "올라프",
       "champions": [
         "다리우스",
+        "아트록스",
         "워윅"
       ],
       "source": "https://poro.gg/champions/olaf/sr/top?hl=ko-KR&region=KR",
@@ -66,6 +67,10 @@
         "다리우스": {
           "wins": 475,
           "games": 903
+        },
+        "아트록스": {
+          "wins": 401,
+          "games": 767
         },
         "워윅": {
           "wins": 145,
@@ -77,11 +82,16 @@
       "position": "T",
       "opponent": "갈리오",
       "champions": [
+        "레넥톤",
         "사이온",
         "올라프"
       ],
       "source": "https://poro.gg/champions/galio/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "레넥톤": {
+          "wins": 42,
+          "games": 75
+        },
         "사이온": {
           "wins": 33,
           "games": 55
@@ -97,7 +107,8 @@
       "opponent": "트위스티드 페이트",
       "champions": [
         "야스오",
-        "올라프"
+        "올라프",
+        "피오라"
       ],
       "source": "https://poro.gg/champions/twistedfate/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -108,6 +119,10 @@
         "올라프": {
           "wins": 51,
           "games": 79
+        },
+        "피오라": {
+          "wins": 38,
+          "games": 58
         }
       }
     },
@@ -116,6 +131,7 @@
       "opponent": "신 짜오",
       "champions": [
         "말파이트",
+        "아트록스",
         "이렐리아"
       ],
       "source": "https://poro.gg/champions/xinzhao/sr/top?hl=ko-KR&region=KR",
@@ -123,6 +139,10 @@
         "말파이트": {
           "wins": 63,
           "games": 103
+        },
+        "아트록스": {
+          "wins": 50,
+          "games": 85
         },
         "이렐리아": {
           "wins": 43,
@@ -134,11 +154,16 @@
       "position": "T",
       "opponent": "우르곳",
       "champions": [
+        "나피리",
         "말파이트",
         "워윅"
       ],
       "source": "https://poro.gg/champions/urgot/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "나피리": {
+          "wins": 11,
+          "games": 13
+        },
         "말파이트": {
           "wins": 119,
           "games": 224
@@ -153,11 +178,16 @@
       "position": "T",
       "opponent": "르블랑",
       "champions": [
+        "사일러스",
         "야스오",
         "오른"
       ],
       "source": "https://poro.gg/champions/leblanc/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "사일러스": {
+          "wins": 5,
+          "games": 5
+        },
         "야스오": {
           "wins": 14,
           "games": 19
@@ -173,6 +203,7 @@
       "opponent": "블라디미르",
       "champions": [
         "말파이트",
+        "요네",
         "이렐리아"
       ],
       "source": "https://poro.gg/champions/vladimir/sr/top?hl=ko-KR&region=KR",
@@ -180,6 +211,10 @@
         "말파이트": {
           "wins": 120,
           "games": 228
+        },
+        "요네": {
+          "wins": 184,
+          "games": 360
         },
         "이렐리아": {
           "wins": 125,
@@ -192,6 +227,7 @@
       "opponent": "피들스틱",
       "champions": [
         "말파이트",
+        "비에고",
         "사일러스"
       ],
       "source": "https://poro.gg/champions/fiddlesticks/sr/top?hl=ko-KR&region=KR",
@@ -199,6 +235,10 @@
         "말파이트": {
           "wins": 31,
           "games": 59
+        },
+        "비에고": {
+          "wins": 3,
+          "games": 3
         },
         "사일러스": {
           "wins": 10,
@@ -211,6 +251,7 @@
       "opponent": "케일",
       "champions": [
         "말파이트",
+        "요네",
         "이렐리아"
       ],
       "source": "https://poro.gg/champions/kayle/sr/top?hl=ko-KR&region=KR",
@@ -218,6 +259,10 @@
         "말파이트": {
           "wins": 141,
           "games": 256
+        },
+        "요네": {
+          "wins": 248,
+          "games": 481
         },
         "이렐리아": {
           "wins": 153,
@@ -229,11 +274,16 @@
       "position": "T",
       "opponent": "마스터 이",
       "champions": [
+        "레넥톤",
         "세트",
         "잭스"
       ],
       "source": "https://poro.gg/champions/masteryi/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "레넥톤": {
+          "wins": 82,
+          "games": 145
+        },
         "세트": {
           "wins": 61,
           "games": 88
@@ -248,11 +298,16 @@
       "position": "T",
       "opponent": "알리스타",
       "champions": [
+        "레넥톤",
         "모데카이저",
         "잭스"
       ],
       "source": "https://poro.gg/champions/alistar/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "레넥톤": {
+          "wins": 11,
+          "games": 16
+        },
         "모데카이저": {
           "wins": 7,
           "games": 8
@@ -267,11 +322,16 @@
       "position": "T",
       "opponent": "라이즈",
       "champions": [
+        "세트",
         "워윅",
         "이렐리아"
       ],
       "source": "https://poro.gg/champions/ryze/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "세트": {
+          "wins": 69,
+          "games": 124
+        },
         "워윅": {
           "wins": 36,
           "games": 57
@@ -287,6 +347,7 @@
       "opponent": "사이온",
       "champions": [
         "다리우스",
+        "요네",
         "크산테"
       ],
       "source": "https://poro.gg/champions/sion/sr/top?hl=ko-KR&region=KR",
@@ -294,6 +355,10 @@
         "다리우스": {
           "wins": 392,
           "games": 734
+        },
+        "요네": {
+          "wins": 1027,
+          "games": 1997
         },
         "크산테": {
           "wins": 482,
@@ -306,7 +371,8 @@
       "opponent": "티모",
       "champions": [
         "나피리",
-        "말파이트"
+        "말파이트",
+        "빅토르"
       ],
       "source": "https://poro.gg/champions/teemo/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -317,6 +383,10 @@
         "말파이트": {
           "wins": 1057,
           "games": 1951
+        },
+        "빅토르": {
+          "wins": 128,
+          "games": 237
         }
       }
     },
@@ -325,6 +395,7 @@
       "opponent": "워윅",
       "champions": [
         "사이온",
+        "신지드",
         "오른"
       ],
       "source": "https://poro.gg/champions/warwick/sr/top?hl=ko-KR&region=KR",
@@ -332,6 +403,10 @@
         "사이온": {
           "wins": 103,
           "games": 190
+        },
+        "신지드": {
+          "wins": 71,
+          "games": 132
         },
         "오른": {
           "wins": 89,
@@ -344,7 +419,8 @@
       "opponent": "미스 포츈",
       "champions": [
         "그웬",
-        "요릭"
+        "요릭",
+        "잭스"
       ],
       "source": "https://poro.gg/champions/missfortune/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -355,6 +431,10 @@
         "요릭": {
           "wins": 7,
           "games": 8
+        },
+        "잭스": {
+          "wins": 8,
+          "games": 11
         }
       }
     },
@@ -363,7 +443,8 @@
       "opponent": "애쉬",
       "champions": [
         "다리우스",
-        "말파이트"
+        "말파이트",
+        "아칼리"
       ],
       "source": "https://poro.gg/champions/ashe/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -374,6 +455,10 @@
         "말파이트": {
           "wins": 26,
           "games": 33
+        },
+        "아칼리": {
+          "wins": 11,
+          "games": 14
         }
       }
     },
@@ -382,6 +467,7 @@
       "opponent": "트린다미어",
       "champions": [
         "말파이트",
+        "사일러스",
         "세트"
       ],
       "source": "https://poro.gg/champions/tryndamere/sr/top?hl=ko-KR&region=KR",
@@ -389,6 +475,10 @@
         "말파이트": {
           "wins": 384,
           "games": 694
+        },
+        "사일러스": {
+          "wins": 60,
+          "games": 116
         },
         "세트": {
           "wins": 157,
@@ -401,6 +491,7 @@
       "opponent": "잭스",
       "champions": [
         "신지드",
+        "아리",
         "자크"
       ],
       "source": "https://poro.gg/champions/jax/sr/top?hl=ko-KR&region=KR",
@@ -408,6 +499,10 @@
         "신지드": {
           "wins": 345,
           "games": 590
+        },
+        "아리": {
+          "wins": 38,
+          "games": 65
         },
         "자크": {
           "wins": 99,
@@ -420,6 +515,7 @@
       "opponent": "신지드",
       "champions": [
         "다리우스",
+        "르블랑",
         "카이사"
       ],
       "source": "https://poro.gg/champions/singed/sr/top?hl=ko-KR&region=KR",
@@ -427,6 +523,10 @@
         "다리우스": {
           "wins": 229,
           "games": 451
+        },
+        "르블랑": {
+          "wins": 4,
+          "games": 5
         },
         "카이사": {
           "wins": 13,
@@ -438,11 +538,16 @@
       "position": "T",
       "opponent": "카서스",
       "champions": [
+        "갈리오",
         "리 신",
         "이렐리아"
       ],
       "source": "https://poro.gg/champions/karthus/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "갈리오": {
+          "wins": 4,
+          "games": 6
+        },
         "리 신": {
           "wins": 2,
           "games": 2
@@ -458,6 +563,7 @@
       "opponent": "초가스",
       "champions": [
         "세트",
+        "아트록스",
         "요네"
       ],
       "source": "https://poro.gg/champions/chogath/sr/top?hl=ko-KR&region=KR",
@@ -465,6 +571,10 @@
         "세트": {
           "wins": 109,
           "games": 192
+        },
+        "아트록스": {
+          "wins": 145,
+          "games": 274
         },
         "요네": {
           "wins": 265,
@@ -477,6 +587,7 @@
       "opponent": "애니비아",
       "champions": [
         "다리우스",
+        "아칼리",
         "이렐리아"
       ],
       "source": "https://poro.gg/champions/anivia/sr/top?hl=ko-KR&region=KR",
@@ -484,6 +595,10 @@
         "다리우스": {
           "wins": 76,
           "games": 136
+        },
+        "아칼리": {
+          "wins": 61,
+          "games": 109
         },
         "이렐리아": {
           "wins": 90,
@@ -496,7 +611,8 @@
       "opponent": "문도 박사",
       "champions": [
         "오공",
-        "워윅"
+        "워윅",
+        "제드"
       ],
       "source": "https://poro.gg/champions/drmundo/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -507,6 +623,10 @@
         "워윅": {
           "wins": 74,
           "games": 127
+        },
+        "제드": {
+          "wins": 51,
+          "games": 88
         }
       }
     },
@@ -515,7 +635,8 @@
       "opponent": "카사딘",
       "champions": [
         "다리우스",
-        "아칼리"
+        "아칼리",
+        "이렐리아"
       ],
       "source": "https://poro.gg/champions/kassadin/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -526,6 +647,10 @@
         "아칼리": {
           "wins": 29,
           "games": 55
+        },
+        "이렐리아": {
+          "wins": 15,
+          "games": 25
         }
       }
     },
@@ -534,6 +659,7 @@
       "opponent": "이렐리아",
       "champions": [
         "리산드라",
+        "세주아니",
         "잭스"
       ],
       "source": "https://poro.gg/champions/irelia/sr/top?hl=ko-KR&region=KR",
@@ -541,6 +667,10 @@
         "리산드라": {
           "wins": 54,
           "games": 91
+        },
+        "세주아니": {
+          "wins": 30,
+          "games": 50
         },
         "잭스": {
           "wins": 1060,
@@ -553,6 +683,7 @@
       "opponent": "갱플랭크",
       "champions": [
         "말파이트",
+        "오공",
         "워윅"
       ],
       "source": "https://poro.gg/champions/gangplank/sr/top?hl=ko-KR&region=KR",
@@ -560,6 +691,10 @@
         "말파이트": {
           "wins": 602,
           "games": 1140
+        },
+        "오공": {
+          "wins": 95,
+          "games": 184
         },
         "워윅": {
           "wins": 174,
@@ -572,6 +707,7 @@
       "opponent": "코르키",
       "champions": [
         "말파이트",
+        "아칼리",
         "아트록스"
       ],
       "source": "https://poro.gg/champions/corki/sr/top?hl=ko-KR&region=KR",
@@ -579,6 +715,10 @@
         "말파이트": {
           "wins": 88,
           "games": 153
+        },
+        "아칼리": {
+          "wins": 46,
+          "games": 87
         },
         "아트록스": {
           "wins": 71,
@@ -591,6 +731,7 @@
       "opponent": "카르마",
       "champions": [
         "라이즈",
+        "아칼리",
         "제이스"
       ],
       "source": "https://poro.gg/champions/karma/sr/top?hl=ko-KR&region=KR",
@@ -598,6 +739,10 @@
         "라이즈": {
           "wins": 14,
           "games": 17
+        },
+        "아칼리": {
+          "wins": 17,
+          "games": 24
         },
         "제이스": {
           "wins": 34,
@@ -609,11 +754,16 @@
       "position": "T",
       "opponent": "베이가",
       "champions": [
+        "레넥톤",
         "빅토르",
         "요네"
       ],
       "source": "https://poro.gg/champions/veigar/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "레넥톤": {
+          "wins": 12,
+          "games": 19
+        },
         "빅토르": {
           "wins": 6,
           "games": 7
@@ -628,11 +778,16 @@
       "position": "T",
       "opponent": "트런들",
       "champions": [
+        "말파이트",
         "아칼리",
         "잭스"
       ],
       "source": "https://poro.gg/champions/trundle/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "말파이트": {
+          "wins": 110,
+          "games": 200
+        },
         "아칼리": {
           "wins": 97,
           "games": 148
@@ -647,11 +802,16 @@
       "position": "T",
       "opponent": "스웨인",
       "champions": [
+        "다리우스",
         "레넥톤",
         "사일러스"
       ],
       "source": "https://poro.gg/champions/swain/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "다리우스": {
+          "wins": 64,
+          "games": 110
+        },
         "레넥톤": {
           "wins": 84,
           "games": 141
@@ -667,7 +827,8 @@
       "opponent": "케이틀린",
       "champions": [
         "말파이트",
-        "야스오"
+        "야스오",
+        "티모"
       ],
       "source": "https://poro.gg/champions/caitlyn/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -678,6 +839,10 @@
         "야스오": {
           "wins": 17,
           "games": 19
+        },
+        "티모": {
+          "wins": 20,
+          "games": 26
         }
       }
     },
@@ -685,11 +850,16 @@
       "position": "T",
       "opponent": "블리츠크랭크",
       "champions": [
+        "아트록스",
         "암베사",
         "크산테"
       ],
       "source": "https://poro.gg/champions/blitzcrank/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "아트록스": {
+          "wins": 3,
+          "games": 3
+        },
         "암베사": {
           "wins": 3,
           "games": 3
@@ -704,11 +874,16 @@
       "position": "T",
       "opponent": "말파이트",
       "champions": [
+        "신지드",
         "자크",
         "카사딘"
       ],
       "source": "https://poro.gg/champions/malphite/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "신지드": {
+          "wins": 177,
+          "games": 317
+        },
         "자크": {
           "wins": 110,
           "games": 175
@@ -723,11 +898,16 @@
       "position": "T",
       "opponent": "마오카이",
       "champions": [
+        "갈리오",
         "레넥톤",
         "이렐리아"
       ],
       "source": "https://poro.gg/champions/maokai/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "갈리오": {
+          "wins": 13,
+          "games": 19
+        },
         "레넥톤": {
           "wins": 94,
           "games": 166
@@ -742,11 +922,16 @@
       "position": "T",
       "opponent": "레넥톤",
       "champions": [
+        "오로라",
         "일라오이",
         "탐 켄치"
       ],
       "source": "https://poro.gg/champions/renekton/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "오로라": {
+          "wins": 76,
+          "games": 134
+        },
         "일라오이": {
           "wins": 377,
           "games": 667
@@ -761,11 +946,16 @@
       "position": "T",
       "opponent": "자르반 4세",
       "champions": [
+        "문도 박사",
         "이렐리아",
         "카밀"
       ],
       "source": "https://poro.gg/champions/jarvaniv/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "문도 박사": {
+          "wins": 9,
+          "games": 11
+        },
         "이렐리아": {
           "wins": 17,
           "games": 23
@@ -781,6 +971,7 @@
       "opponent": "오공",
       "champions": [
         "나르",
+        "사이온",
         "일라오이"
       ],
       "source": "https://poro.gg/champions/monkeyking/sr/top?hl=ko-KR&region=KR",
@@ -788,6 +979,10 @@
         "나르": {
           "wins": 76,
           "games": 134
+        },
+        "사이온": {
+          "wins": 52,
+          "games": 93
         },
         "일라오이": {
           "wins": 44,
@@ -800,7 +995,8 @@
       "opponent": "브랜드",
       "champions": [
         "갈리오",
-        "요네"
+        "요네",
+        "이렐리아"
       ],
       "source": "https://poro.gg/champions/brand/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -811,6 +1007,10 @@
         "요네": {
           "wins": 35,
           "games": 68
+        },
+        "이렐리아": {
+          "wins": 31,
+          "games": 47
         }
       }
     },
@@ -818,11 +1018,16 @@
       "position": "T",
       "opponent": "리 신",
       "champions": [
+        "말파이트",
         "요네",
         "제이스"
       ],
       "source": "https://poro.gg/champions/leesin/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "말파이트": {
+          "wins": 30,
+          "games": 54
+        },
         "요네": {
           "wins": 47,
           "games": 69
@@ -837,11 +1042,16 @@
       "position": "T",
       "opponent": "베인",
       "champions": [
+        "루시안",
         "말파이트",
         "아칼리"
       ],
       "source": "https://poro.gg/champions/vayne/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "루시안": {
+          "wins": 41,
+          "games": 64
+        },
         "말파이트": {
           "wins": 551,
           "games": 873
@@ -857,6 +1067,7 @@
       "opponent": "럼블",
       "champions": [
         "갈리오",
+        "다리우스",
         "이렐리아"
       ],
       "source": "https://poro.gg/champions/rumble/sr/top?hl=ko-KR&region=KR",
@@ -864,6 +1075,10 @@
         "갈리오": {
           "wins": 177,
           "games": 309
+        },
+        "다리우스": {
+          "wins": 239,
+          "games": 425
         },
         "이렐리아": {
           "wins": 280,
@@ -876,7 +1091,8 @@
       "opponent": "카시오페아",
       "champions": [
         "말파이트",
-        "아칼리"
+        "아칼리",
+        "크산테"
       ],
       "source": "https://poro.gg/champions/cassiopeia/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -887,6 +1103,10 @@
         "아칼리": {
           "wins": 34,
           "games": 58
+        },
+        "크산테": {
+          "wins": 67,
+          "games": 119
         }
       }
     },
@@ -895,6 +1115,7 @@
       "opponent": "스카너",
       "champions": [
         "요네",
+        "워윅",
         "크산테"
       ],
       "source": "https://poro.gg/champions/skarner/sr/top?hl=ko-KR&region=KR",
@@ -902,6 +1123,10 @@
         "요네": {
           "wins": 44,
           "games": 76
+        },
+        "워윅": {
+          "wins": 8,
+          "games": 12
         },
         "크산테": {
           "wins": 33,
@@ -914,6 +1139,7 @@
       "opponent": "하이머딩거",
       "champions": [
         "말파이트",
+        "빅토르",
         "아칼리"
       ],
       "source": "https://poro.gg/champions/heimerdinger/sr/top?hl=ko-KR&region=KR",
@@ -921,6 +1147,10 @@
         "말파이트": {
           "wins": 170,
           "games": 308
+        },
+        "빅토르": {
+          "wins": 48,
+          "games": 87
         },
         "아칼리": {
           "wins": 124,
@@ -933,6 +1163,7 @@
       "opponent": "나서스",
       "champions": [
         "오공",
+        "요네",
         "크산테"
       ],
       "source": "https://poro.gg/champions/nasus/sr/top?hl=ko-KR&region=KR",
@@ -940,6 +1171,10 @@
         "오공": {
           "wins": 44,
           "games": 83
+        },
+        "요네": {
+          "wins": 502,
+          "games": 970
         },
         "크산테": {
           "wins": 285,
@@ -952,6 +1187,7 @@
       "opponent": "우디르",
       "champions": [
         "말파이트",
+        "세트",
         "잭스"
       ],
       "source": "https://poro.gg/champions/udyr/sr/top?hl=ko-KR&region=KR",
@@ -959,6 +1195,10 @@
         "말파이트": {
           "wins": 42,
           "games": 71
+        },
+        "세트": {
+          "wins": 32,
+          "games": 57
         },
         "잭스": {
           "wins": 63,
@@ -970,11 +1210,16 @@
       "position": "T",
       "opponent": "뽀삐",
       "champions": [
+        "나피리",
         "말파이트",
         "워윅"
       ],
       "source": "https://poro.gg/champions/poppy/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "나피리": {
+          "wins": 7,
+          "games": 9
+        },
         "말파이트": {
           "wins": 105,
           "games": 206
@@ -990,7 +1235,8 @@
       "opponent": "그라가스",
       "champions": [
         "아트록스",
-        "이렐리아"
+        "이렐리아",
+        "크산테"
       ],
       "source": "https://poro.gg/champions/gragas/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -1001,6 +1247,10 @@
         "이렐리아": {
           "wins": 193,
           "games": 361
+        },
+        "크산테": {
+          "wins": 317,
+          "games": 608
         }
       }
     },
@@ -1009,7 +1259,8 @@
       "opponent": "판테온",
       "champions": [
         "말파이트",
-        "오공"
+        "오공",
+        "제드"
       ],
       "source": "https://poro.gg/champions/pantheon/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -1020,6 +1271,10 @@
         "오공": {
           "wins": 62,
           "games": 108
+        },
+        "제드": {
+          "wins": 51,
+          "games": 93
         }
       }
     },
@@ -1028,6 +1283,7 @@
       "opponent": "이즈리얼",
       "champions": [
         "가렌",
+        "이렐리아",
         "피오라"
       ],
       "source": "https://poro.gg/champions/ezreal/sr/top?hl=ko-KR&region=KR",
@@ -1035,6 +1291,10 @@
         "가렌": {
           "wins": 44,
           "games": 63
+        },
+        "이렐리아": {
+          "wins": 86,
+          "games": 128
         },
         "피오라": {
           "wins": 44,
@@ -1047,6 +1307,7 @@
       "opponent": "모데카이저",
       "champions": [
         "갈리오",
+        "사일러스",
         "제드"
       ],
       "source": "https://poro.gg/champions/mordekaiser/sr/top?hl=ko-KR&region=KR",
@@ -1054,6 +1315,10 @@
         "갈리오": {
           "wins": 51,
           "games": 85
+        },
+        "사일러스": {
+          "wins": 95,
+          "games": 179
         },
         "제드": {
           "wins": 50,
@@ -1066,7 +1331,8 @@
       "opponent": "요릭",
       "champions": [
         "다리우스",
-        "요네"
+        "요네",
+        "워윅"
       ],
       "source": "https://poro.gg/champions/yorick/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -1077,6 +1343,10 @@
         "요네": {
           "wins": 598,
           "games": 1114
+        },
+        "워윅": {
+          "wins": 96,
+          "games": 180
         }
       }
     },
@@ -1084,11 +1354,16 @@
       "position": "T",
       "opponent": "아칼리",
       "champions": [
+        "갱플랭크",
         "리산드라",
         "우르곳"
       ],
       "source": "https://poro.gg/champions/akali/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "갱플랭크": {
+          "wins": 418,
+          "games": 738
+        },
         "리산드라": {
           "wins": 67,
           "games": 112
@@ -1104,7 +1379,8 @@
       "opponent": "케넨",
       "champions": [
         "갈리오",
-        "말파이트"
+        "말파이트",
+        "이렐리아"
       ],
       "source": "https://poro.gg/champions/kennen/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -1115,6 +1391,10 @@
         "말파이트": {
           "wins": 500,
           "games": 923
+        },
+        "이렐리아": {
+          "wins": 368,
+          "games": 686
         }
       }
     },
@@ -1123,7 +1403,8 @@
       "opponent": "가렌",
       "champions": [
         "다리우스",
-        "세트"
+        "세트",
+        "워윅"
       ],
       "source": "https://poro.gg/champions/garen/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -1134,6 +1415,10 @@
         "세트": {
           "wins": 353,
           "games": 670
+        },
+        "워윅": {
+          "wins": 83,
+          "games": 158
         }
       }
     },
@@ -1141,11 +1426,16 @@
       "position": "T",
       "opponent": "레오나",
       "champions": [
+        "다리우스",
         "레넥톤",
         "제이스"
       ],
       "source": "https://poro.gg/champions/leona/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "다리우스": {
+          "wins": 2,
+          "games": 2
+        },
         "레넥톤": {
           "wins": 3,
           "games": 3
@@ -1161,6 +1451,7 @@
       "opponent": "말자하",
       "champions": [
         "다리우스",
+        "레넥톤",
         "말파이트"
       ],
       "source": "https://poro.gg/champions/malzahar/sr/top?hl=ko-KR&region=KR",
@@ -1168,6 +1459,10 @@
         "다리우스": {
           "wins": 46,
           "games": 84
+        },
+        "레넥톤": {
+          "wins": 32,
+          "games": 59
         },
         "말파이트": {
           "wins": 68,
@@ -1180,7 +1475,8 @@
       "opponent": "리븐",
       "champions": [
         "레넥톤",
-        "말파이트"
+        "말파이트",
+        "오공"
       ],
       "source": "https://poro.gg/champions/riven/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -1191,6 +1487,10 @@
         "말파이트": {
           "wins": 209,
           "games": 359
+        },
+        "오공": {
+          "wins": 30,
+          "games": 53
         }
       }
     },
@@ -1199,7 +1499,8 @@
       "opponent": "코그모",
       "champions": [
         "요네",
-        "이렐리아"
+        "이렐리아",
+        "제이스"
       ],
       "source": "https://poro.gg/champions/kogmaw/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -1210,6 +1511,10 @@
         "이렐리아": {
           "wins": 48,
           "games": 79
+        },
+        "제이스": {
+          "wins": 48,
+          "games": 91
         }
       }
     },
@@ -1218,6 +1523,7 @@
       "opponent": "쉔",
       "champions": [
         "다리우스",
+        "비에고",
         "워윅"
       ],
       "source": "https://poro.gg/champions/shen/sr/top?hl=ko-KR&region=KR",
@@ -1225,6 +1531,10 @@
         "다리우스": {
           "wins": 235,
           "games": 439
+        },
+        "비에고": {
+          "wins": 7,
+          "games": 10
         },
         "워윅": {
           "wins": 64,
@@ -1237,6 +1547,7 @@
       "opponent": "럭스",
       "champions": [
         "말파이트",
+        "세트",
         "야스오"
       ],
       "source": "https://poro.gg/champions/lux/sr/top?hl=ko-KR&region=KR",
@@ -1244,6 +1555,10 @@
         "말파이트": {
           "wins": 10,
           "games": 15
+        },
+        "세트": {
+          "wins": 7,
+          "games": 10
         },
         "야스오": {
           "wins": 4,
@@ -1256,6 +1571,7 @@
       "opponent": "쉬바나",
       "champions": [
         "레넥톤",
+        "아트록스",
         "오공"
       ],
       "source": "https://poro.gg/champions/shyvana/sr/top?hl=ko-KR&region=KR",
@@ -1263,6 +1579,10 @@
         "레넥톤": {
           "wins": 28,
           "games": 39
+        },
+        "아트록스": {
+          "wins": 28,
+          "games": 45
         },
         "오공": {
           "wins": 8,
@@ -1275,6 +1595,7 @@
       "opponent": "아리",
       "champions": [
         "우르곳",
+        "트린다미어",
         "티모"
       ],
       "source": "https://poro.gg/champions/ahri/sr/top?hl=ko-KR&region=KR",
@@ -1282,6 +1603,10 @@
         "우르곳": {
           "wins": 6,
           "games": 7
+        },
+        "트린다미어": {
+          "wins": 8,
+          "games": 11
         },
         "티모": {
           "wins": 27,
@@ -1293,11 +1618,16 @@
       "position": "T",
       "opponent": "볼리베어",
       "champions": [
+        "말파이트",
         "워윅",
         "제드"
       ],
       "source": "https://poro.gg/champions/volibear/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "말파이트": {
+          "wins": 366,
+          "games": 660
+        },
         "워윅": {
           "wins": 152,
           "games": 261
@@ -1313,7 +1643,8 @@
       "opponent": "렝가",
       "champions": [
         "다리우스",
-        "아트록스"
+        "아트록스",
+        "크산테"
       ],
       "source": "https://poro.gg/champions/rengar/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -1324,6 +1655,10 @@
         "아트록스": {
           "wins": 58,
           "games": 95
+        },
+        "크산테": {
+          "wins": 65,
+          "games": 120
         }
       }
     },
@@ -1332,6 +1667,7 @@
       "opponent": "바루스",
       "champions": [
         "아트록스",
+        "이렐리아",
         "제이스"
       ],
       "source": "https://poro.gg/champions/varus/sr/top?hl=ko-KR&region=KR",
@@ -1339,6 +1675,10 @@
         "아트록스": {
           "wins": 78,
           "games": 132
+        },
+        "이렐리아": {
+          "wins": 102,
+          "games": 177
         },
         "제이스": {
           "wins": 131,
@@ -1350,11 +1690,16 @@
       "position": "T",
       "opponent": "노틸러스",
       "champions": [
+        "다리우스",
         "아트록스",
         "올라프"
       ],
       "source": "https://poro.gg/champions/nautilus/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "다리우스": {
+          "wins": 6,
+          "games": 8
+        },
         "아트록스": {
           "wins": 9,
           "games": 12
@@ -1369,11 +1714,16 @@
       "position": "T",
       "opponent": "빅토르",
       "champions": [
+        "아트록스",
         "케넨",
         "판테온"
       ],
       "source": "https://poro.gg/champions/viktor/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "아트록스": {
+          "wins": 44,
+          "games": 76
+        },
         "케넨": {
           "wins": 39,
           "games": 65
@@ -1389,6 +1739,7 @@
       "opponent": "세주아니",
       "champions": [
         "나피리",
+        "오공",
         "요네"
       ],
       "source": "https://poro.gg/champions/sejuani/sr/top?hl=ko-KR&region=KR",
@@ -1396,6 +1747,10 @@
         "나피리": {
           "wins": 4,
           "games": 5
+        },
+        "오공": {
+          "wins": 5,
+          "games": 7
         },
         "요네": {
           "wins": 60,
@@ -1407,11 +1762,16 @@
       "position": "T",
       "opponent": "피오라",
       "champions": [
+        "말파이트",
         "세트",
         "워윅"
       ],
       "source": "https://poro.gg/champions/fiora/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "말파이트": {
+          "wins": 615,
+          "games": 1166
+        },
         "세트": {
           "wins": 367,
           "games": 677
@@ -1426,11 +1786,16 @@
       "position": "T",
       "opponent": "룰루",
       "champions": [
+        "자헨",
         "크산테",
         "티모"
       ],
       "source": "https://poro.gg/champions/lulu/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "자헨": {
+          "wins": 5,
+          "games": 5
+        },
         "크산테": {
           "wins": 10,
           "games": 13
@@ -1445,11 +1810,16 @@
       "position": "T",
       "opponent": "드레이븐",
       "champions": [
+        "다리우스",
         "말파이트",
         "요네"
       ],
       "source": "https://poro.gg/champions/draven/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "다리우스": {
+          "wins": 15,
+          "games": 22
+        },
         "말파이트": {
           "wins": 24,
           "games": 31
@@ -1465,6 +1835,7 @@
       "opponent": "다리우스",
       "champions": [
         "리산드라",
+        "우디르",
         "케일"
       ],
       "source": "https://poro.gg/champions/darius/sr/top?hl=ko-KR&region=KR",
@@ -1472,6 +1843,10 @@
         "리산드라": {
           "wins": 48,
           "games": 83
+        },
+        "우디르": {
+          "wins": 51,
+          "games": 90
         },
         "케일": {
           "wins": 113,
@@ -1484,6 +1859,7 @@
       "opponent": "제이스",
       "champions": [
         "갈리오",
+        "렝가",
         "애니비아"
       ],
       "source": "https://poro.gg/champions/jayce/sr/top?hl=ko-KR&region=KR",
@@ -1491,6 +1867,10 @@
         "갈리오": {
           "wins": 59,
           "games": 96
+        },
+        "렝가": {
+          "wins": 121,
+          "games": 209
         },
         "애니비아": {
           "wins": 142,
@@ -1502,11 +1882,16 @@
       "position": "T",
       "opponent": "리산드라",
       "champions": [
+        "빅토르",
         "사일러스",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/lissandra/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "빅토르": {
+          "wins": 7,
+          "games": 12
+        },
         "사일러스": {
           "wins": 25,
           "games": 45
@@ -1522,6 +1907,7 @@
       "opponent": "퀸",
       "champions": [
         "말파이트",
+        "아트록스",
         "이렐리아"
       ],
       "source": "https://poro.gg/champions/quinn/sr/top?hl=ko-KR&region=KR",
@@ -1529,6 +1915,10 @@
         "말파이트": {
           "wins": 137,
           "games": 234
+        },
+        "아트록스": {
+          "wins": 92,
+          "games": 172
         },
         "이렐리아": {
           "wins": 102,
@@ -1541,6 +1931,7 @@
       "opponent": "아우렐리온 솔",
       "champions": [
         "요네",
+        "이렐리아",
         "제이스"
       ],
       "source": "https://poro.gg/champions/aurelionsol/sr/top?hl=ko-KR&region=KR",
@@ -1548,6 +1939,10 @@
         "요네": {
           "wins": 13,
           "games": 21
+        },
+        "이렐리아": {
+          "wins": 13,
+          "games": 22
         },
         "제이스": {
           "wins": 16,
@@ -1559,11 +1954,16 @@
       "position": "T",
       "opponent": "케인",
       "champions": [
+        "말파이트",
         "이렐리아",
         "제이스"
       ],
       "source": "https://poro.gg/champions/kayn/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "말파이트": {
+          "wins": 35,
+          "games": 61
+        },
         "이렐리아": {
           "wins": 41,
           "games": 61
@@ -1579,7 +1979,8 @@
       "opponent": "카이사",
       "champions": [
         "말파이트",
-        "이렐리아"
+        "이렐리아",
+        "잭스"
       ],
       "source": "https://poro.gg/champions/kaisa/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -1590,6 +1991,10 @@
         "이렐리아": {
           "wins": 43,
           "games": 72
+        },
+        "잭스": {
+          "wins": 33,
+          "games": 62
         }
       }
     },
@@ -1617,7 +2022,8 @@
       "opponent": "나르",
       "champions": [
         "나피리",
-        "말파이트"
+        "말파이트",
+        "아칼리"
       ],
       "source": "https://poro.gg/champions/gnar/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -1628,6 +2034,10 @@
         "말파이트": {
           "wins": 974,
           "games": 1749
+        },
+        "아칼리": {
+          "wins": 327,
+          "games": 618
         }
       }
     },
@@ -1636,6 +2046,7 @@
       "opponent": "자크",
       "champions": [
         "다리우스",
+        "세트",
         "이렐리아"
       ],
       "source": "https://poro.gg/champions/zac/sr/top?hl=ko-KR&region=KR",
@@ -1643,6 +2054,10 @@
         "다리우스": {
           "wins": 68,
           "games": 131
+        },
+        "세트": {
+          "wins": 57,
+          "games": 113
         },
         "이렐리아": {
           "wins": 74,
@@ -1655,6 +2070,7 @@
       "opponent": "야스오",
       "champions": [
         "다리우스",
+        "세트",
         "오공"
       ],
       "source": "https://poro.gg/champions/yasuo/sr/top?hl=ko-KR&region=KR",
@@ -1662,6 +2078,10 @@
         "다리우스": {
           "wins": 272,
           "games": 455
+        },
+        "세트": {
+          "wins": 229,
+          "games": 412
         },
         "오공": {
           "wins": 48,
@@ -1674,7 +2094,8 @@
       "opponent": "카밀",
       "champions": [
         "갈리오",
-        "오공"
+        "오공",
+        "잭스"
       ],
       "source": "https://poro.gg/champions/camille/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -1685,6 +2106,10 @@
         "오공": {
           "wins": 85,
           "games": 155
+        },
+        "잭스": {
+          "wins": 1079,
+          "games": 1995
         }
       }
     },
@@ -1692,11 +2117,16 @@
       "position": "T",
       "opponent": "아크샨",
       "champions": [
+        "리 신",
         "말파이트",
         "제드"
       ],
       "source": "https://poro.gg/champions/akshan/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "리 신": {
+          "wins": 3,
+          "games": 3
+        },
         "말파이트": {
           "wins": 38,
           "games": 60
@@ -1712,6 +2142,7 @@
       "opponent": "진",
       "champions": [
         "말파이트",
+        "아칼리",
         "제이스"
       ],
       "source": "https://poro.gg/champions/jhin/sr/top?hl=ko-KR&region=KR",
@@ -1719,6 +2150,10 @@
         "말파이트": {
           "wins": 38,
           "games": 65
+        },
+        "아칼리": {
+          "wins": 31,
+          "games": 43
         },
         "제이스": {
           "wins": 34,
@@ -1730,11 +2165,16 @@
       "position": "T",
       "opponent": "탐 켄치",
       "champions": [
+        "다리우스",
         "세트",
         "이렐리아"
       ],
       "source": "https://poro.gg/champions/tahmkench/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "다리우스": {
+          "wins": 126,
+          "games": 249
+        },
         "세트": {
           "wins": 103,
           "games": 195
@@ -1750,7 +2190,8 @@
       "opponent": "브라이어",
       "champions": [
         "말파이트",
-        "아칼리"
+        "아칼리",
+        "잭스"
       ],
       "source": "https://poro.gg/champions/briar/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -1761,6 +2202,10 @@
         "아칼리": {
           "wins": 27,
           "games": 50
+        },
+        "잭스": {
+          "wins": 41,
+          "games": 79
         }
       }
     },
@@ -1769,7 +2214,8 @@
       "opponent": "비에고",
       "champions": [
         "요네",
-        "잭스"
+        "잭스",
+        "제이스"
       ],
       "source": "https://poro.gg/champions/viego/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -1780,6 +2226,10 @@
         "잭스": {
           "wins": 33,
           "games": 47
+        },
+        "제이스": {
+          "wins": 27,
+          "games": 40
         }
       }
     },
@@ -1788,7 +2238,8 @@
       "opponent": "루시안",
       "champions": [
         "말파이트",
-        "이렐리아"
+        "이렐리아",
+        "잭스"
       ],
       "source": "https://poro.gg/champions/lucian/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -1799,6 +2250,10 @@
         "이렐리아": {
           "wins": 39,
           "games": 62
+        },
+        "잭스": {
+          "wins": 31,
+          "games": 54
         }
       }
     },
@@ -1807,7 +2262,8 @@
       "opponent": "제드",
       "champions": [
         "카밀",
-        "케넨"
+        "케넨",
+        "피오라"
       ],
       "source": "https://poro.gg/champions/zed/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -1818,6 +2274,10 @@
         "케넨": {
           "wins": 31,
           "games": 53
+        },
+        "피오라": {
+          "wins": 37,
+          "games": 64
         }
       }
     },
@@ -1826,6 +2286,7 @@
       "opponent": "클레드",
       "champions": [
         "다리우스",
+        "세트",
         "워윅"
       ],
       "source": "https://poro.gg/champions/kled/sr/top?hl=ko-KR&region=KR",
@@ -1833,6 +2294,10 @@
         "다리우스": {
           "wins": 177,
           "games": 334
+        },
+        "세트": {
+          "wins": 133,
+          "games": 261
         },
         "워윅": {
           "wins": 65,
@@ -1845,6 +2310,7 @@
       "opponent": "바이",
       "champions": [
         "갱플랭크",
+        "야스오",
         "요네"
       ],
       "source": "https://poro.gg/champions/vi/sr/top?hl=ko-KR&region=KR",
@@ -1852,6 +2318,10 @@
         "갱플랭크": {
           "wins": 9,
           "games": 12
+        },
+        "야스오": {
+          "wins": 6,
+          "games": 7
         },
         "요네": {
           "wins": 23,
@@ -1864,7 +2334,8 @@
       "opponent": "아트록스",
       "champions": [
         "브라이어",
-        "카시오페아"
+        "카시오페아",
+        "하이머딩거"
       ],
       "source": "https://poro.gg/champions/aatrox/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -1875,6 +2346,10 @@
         "카시오페아": {
           "wins": 53,
           "games": 82
+        },
+        "하이머딩거": {
+          "wins": 162,
+          "games": 281
         }
       }
     },
@@ -1882,11 +2357,16 @@
       "position": "T",
       "opponent": "쓰레쉬",
       "champions": [
+        "럼블",
         "아트록스",
         "자헨"
       ],
       "source": "https://poro.gg/champions/thresh/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "럼블": {
+          "wins": 2,
+          "games": 2
+        },
         "아트록스": {
           "wins": 2,
           "games": 2
@@ -1902,7 +2382,8 @@
       "opponent": "일라오이",
       "champions": [
         "다리우스",
-        "말파이트"
+        "말파이트",
+        "아칼리"
       ],
       "source": "https://poro.gg/champions/illaoi/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -1913,6 +2394,10 @@
         "말파이트": {
           "wins": 264,
           "games": 524
+        },
+        "아칼리": {
+          "wins": 130,
+          "games": 259
         }
       }
     },
@@ -1920,11 +2405,16 @@
       "position": "T",
       "opponent": "렉사이",
       "champions": [
+        "레넥톤",
         "사일러스",
         "세트"
       ],
       "source": "https://poro.gg/champions/reksai/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "레넥톤": {
+          "wins": 10,
+          "games": 16
+        },
         "사일러스": {
           "wins": 3,
           "games": 3
@@ -1939,11 +2429,16 @@
       "position": "T",
       "opponent": "아이번",
       "champions": [
+        "갈리오",
         "요네",
         "이렐리아"
       ],
       "source": "https://poro.gg/champions/ivern/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "갈리오": {
+          "wins": 2,
+          "games": 2
+        },
         "요네": {
           "wins": 19,
           "games": 30
@@ -1959,7 +2454,8 @@
       "opponent": "칼리스타",
       "champions": [
         "말파이트",
-        "세트"
+        "세트",
+        "이렐리아"
       ],
       "source": "https://poro.gg/champions/kalista/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -1970,6 +2466,10 @@
         "세트": {
           "wins": 44,
           "games": 63
+        },
+        "이렐리아": {
+          "wins": 73,
+          "games": 113
         }
       }
     },
@@ -1978,7 +2478,8 @@
       "opponent": "자야",
       "champions": [
         "볼리베어",
-        "아트록스"
+        "아트록스",
+        "판테온"
       ],
       "source": "https://poro.gg/champions/xayah/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -1989,6 +2490,10 @@
         "아트록스": {
           "wins": 6,
           "games": 8
+        },
+        "판테온": {
+          "wins": 2,
+          "games": 2
         }
       }
     },
@@ -1996,11 +2501,16 @@
       "position": "T",
       "opponent": "오른",
       "champions": [
+        "릴리아",
         "요네",
         "제드"
       ],
       "source": "https://poro.gg/champions/ornn/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "릴리아": {
+          "wins": 8,
+          "games": 11
+        },
         "요네": {
           "wins": 607,
           "games": 1171
@@ -2015,11 +2525,16 @@
       "position": "T",
       "opponent": "사일러스",
       "champions": [
+        "신지드",
         "요릭",
         "일라오이"
       ],
       "source": "https://poro.gg/champions/sylas/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "신지드": {
+          "wins": 48,
+          "games": 79
+        },
         "요릭": {
           "wins": 56,
           "games": 92
@@ -2035,6 +2550,7 @@
       "opponent": "렐",
       "champions": [
         "말파이트",
+        "세트",
         "쉔"
       ],
       "source": "https://poro.gg/champions/rell/sr/top?hl=ko-KR&region=KR",
@@ -2042,6 +2558,10 @@
         "말파이트": {
           "wins": 3,
           "games": 3
+        },
+        "세트": {
+          "wins": 2,
+          "games": 2
         },
         "쉔": {
           "wins": 3,
@@ -2053,11 +2573,16 @@
       "position": "T",
       "opponent": "요네",
       "champions": [
+        "리산드라",
         "워윅",
         "카시오페아"
       ],
       "source": "https://poro.gg/champions/yone/sr/top?hl=ko-KR&region=KR",
       "stats": {
+        "리산드라": {
+          "wins": 109,
+          "games": 192
+        },
         "워윅": {
           "wins": 320,
           "games": 556
@@ -2073,6 +2598,7 @@
       "opponent": "암베사",
       "champions": [
         "빅토르",
+        "오공",
         "이렐리아"
       ],
       "source": "https://poro.gg/champions/ambessa/sr/top?hl=ko-KR&region=KR",
@@ -2080,6 +2606,10 @@
         "빅토르": {
           "wins": 38,
           "games": 64
+        },
+        "오공": {
+          "wins": 105,
+          "games": 187
         },
         "이렐리아": {
           "wins": 630,
@@ -2092,7 +2622,8 @@
       "opponent": "유나라",
       "champions": [
         "갱플랭크",
-        "야스오"
+        "야스오",
+        "자헨"
       ],
       "source": "https://poro.gg/champions/yunara/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -2103,6 +2634,10 @@
         "야스오": {
           "wins": 3,
           "games": 3
+        },
+        "자헨": {
+          "wins": 2,
+          "games": 2
         }
       }
     },
@@ -2111,7 +2646,8 @@
       "opponent": "세트",
       "champions": [
         "제드",
-        "케인"
+        "케인",
+        "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/sett/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -2122,6 +2658,10 @@
         "케인": {
           "wins": 35,
           "games": 55
+        },
+        "트위스티드 페이트": {
+          "wins": 49,
+          "games": 85
         }
       }
     },
@@ -2130,7 +2670,8 @@
       "opponent": "릴리아",
       "champions": [
         "세트",
-        "자크"
+        "자크",
+        "케넨"
       ],
       "source": "https://poro.gg/champions/lillia/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -2141,6 +2682,10 @@
         "자크": {
           "wins": 4,
           "games": 4
+        },
+        "케넨": {
+          "wins": 4,
+          "games": 4
         }
       }
     },
@@ -2149,7 +2694,8 @@
       "opponent": "그웬",
       "champions": [
         "아칼리",
-        "요네"
+        "요네",
+        "잭스"
       ],
       "source": "https://poro.gg/champions/gwen/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -2160,6 +2706,10 @@
         "요네": {
           "wins": 398,
           "games": 696
+        },
+        "잭스": {
+          "wins": 396,
+          "games": 715
         }
       }
     },
@@ -2168,6 +2718,7 @@
       "opponent": "오로라",
       "champions": [
         "아칼리",
+        "이렐리아",
         "제이스"
       ],
       "source": "https://poro.gg/champions/aurora/sr/top?hl=ko-KR&region=KR",
@@ -2175,6 +2726,10 @@
         "아칼리": {
           "wins": 45,
           "games": 85
+        },
+        "이렐리아": {
+          "wins": 58,
+          "games": 111
         },
         "제이스": {
           "wins": 98,
@@ -2187,6 +2742,7 @@
       "opponent": "크산테",
       "champions": [
         "말자하",
+        "케인",
         "케일"
       ],
       "source": "https://poro.gg/champions/ksante/sr/top?hl=ko-KR&region=KR",
@@ -2194,6 +2750,10 @@
         "말자하": {
           "wins": 54,
           "games": 82
+        },
+        "케인": {
+          "wins": 48,
+          "games": 81
         },
         "케일": {
           "wins": 450,
@@ -2206,6 +2766,7 @@
       "opponent": "스몰더",
       "champions": [
         "아트록스",
+        "요네",
         "제이스"
       ],
       "source": "https://poro.gg/champions/smolder/sr/top?hl=ko-KR&region=KR",
@@ -2213,6 +2774,10 @@
         "아트록스": {
           "wins": 32,
           "games": 50
+        },
+        "요네": {
+          "wins": 55,
+          "games": 93
         },
         "제이스": {
           "wins": 38,
@@ -2225,6 +2790,7 @@
       "opponent": "자헨",
       "champions": [
         "말파이트",
+        "세트",
         "요네"
       ],
       "source": "https://poro.gg/champions/zaahen/sr/top?hl=ko-KR&region=KR",
@@ -2232,6 +2798,10 @@
         "말파이트": {
           "wins": 397,
           "games": 745
+        },
+        "세트": {
+          "wins": 316,
+          "games": 631
         },
         "요네": {
           "wins": 695,
@@ -2244,7 +2814,8 @@
       "opponent": "나피리",
       "champions": [
         "다리우스",
-        "요네"
+        "요네",
+        "이렐리아"
       ],
       "source": "https://poro.gg/champions/naafiri/sr/top?hl=ko-KR&region=KR",
       "stats": {
@@ -2255,6 +2826,10 @@
         "요네": {
           "wins": 60,
           "games": 92
+        },
+        "이렐리아": {
+          "wins": 36,
+          "games": 60
         }
       }
     },
@@ -2263,7 +2838,8 @@
       "opponent": "올라프",
       "champions": [
         "나피리",
-        "릴리아"
+        "릴리아",
+        "자르반 4세"
       ],
       "source": "https://poro.gg/champions/olaf/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -2274,6 +2850,10 @@
         "릴리아": {
           "wins": 32,
           "games": 50
+        },
+        "자르반 4세": {
+          "wins": 50,
+          "games": 91
         }
       }
     },
@@ -2281,11 +2861,16 @@
       "position": "J",
       "opponent": "갈리오",
       "champions": [
+        "로크",
         "리 신",
         "에코"
       ],
       "source": "https://poro.gg/champions/galio/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "로크": {
+          "wins": 3,
+          "games": 3
+        },
         "리 신": {
           "wins": 10,
           "games": 15
@@ -2301,6 +2886,7 @@
       "opponent": "트위스티드 페이트",
       "champions": [
         "나피리",
+        "바이",
         "자르반 4세"
       ],
       "source": "https://poro.gg/champions/twistedfate/sr/jng?hl=ko-KR&region=KR",
@@ -2308,6 +2894,10 @@
         "나피리": {
           "wins": 6,
           "games": 7
+        },
+        "바이": {
+          "wins": 5,
+          "games": 6
         },
         "자르반 4세": {
           "wins": 8,
@@ -2319,11 +2909,16 @@
       "position": "J",
       "opponent": "신 짜오",
       "champions": [
+        "말파이트",
         "아트록스",
         "워윅"
       ],
       "source": "https://poro.gg/champions/xinzhao/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "말파이트": {
+          "wins": 45,
+          "games": 84
+        },
         "아트록스": {
           "wins": 82,
           "games": 145
@@ -2353,7 +2948,8 @@
       "opponent": "피들스틱",
       "champions": [
         "바이",
-        "사일러스"
+        "사일러스",
+        "제드"
       ],
       "source": "https://poro.gg/champions/fiddlesticks/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -2364,6 +2960,10 @@
         "사일러스": {
           "wins": 236,
           "games": 452
+        },
+        "제드": {
+          "wins": 71,
+          "games": 136
         }
       }
     },
@@ -2372,6 +2972,7 @@
       "opponent": "마스터 이",
       "champions": [
         "다리우스",
+        "사일러스",
         "잭스"
       ],
       "source": "https://poro.gg/champions/masteryi/sr/jng?hl=ko-KR&region=KR",
@@ -2379,6 +2980,10 @@
         "다리우스": {
           "wins": 30,
           "games": 52
+        },
+        "사일러스": {
+          "wins": 663,
+          "games": 1227
         },
         "잭스": {
           "wins": 180,
@@ -2410,7 +3015,8 @@
       "opponent": "티모",
       "champions": [
         "나피리",
-        "바이"
+        "바이",
+        "자르반 4세"
       ],
       "source": "https://poro.gg/champions/teemo/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -2421,6 +3027,10 @@
         "바이": {
           "wins": 99,
           "games": 175
+        },
+        "자르반 4세": {
+          "wins": 123,
+          "games": 225
         }
       }
     },
@@ -2429,6 +3039,7 @@
       "opponent": "워윅",
       "champions": [
         "초가스",
+        "카서스",
         "퀸"
       ],
       "source": "https://poro.gg/champions/warwick/sr/jng?hl=ko-KR&region=KR",
@@ -2436,6 +3047,10 @@
         "초가스": {
           "wins": 184,
           "games": 347
+        },
+        "카서스": {
+          "wins": 49,
+          "games": 92
         },
         "퀸": {
           "wins": 37,
@@ -2448,6 +3063,7 @@
       "opponent": "누누와 윌럼프",
       "champions": [
         "오공",
+        "자르반 4세",
         "제드"
       ],
       "source": "https://poro.gg/champions/nunu/sr/jng?hl=ko-KR&region=KR",
@@ -2455,6 +3071,10 @@
         "오공": {
           "wins": 291,
           "games": 523
+        },
+        "자르반 4세": {
+          "wins": 287,
+          "games": 556
         },
         "제드": {
           "wins": 103,
@@ -2467,7 +3087,8 @@
       "opponent": "애쉬",
       "champions": [
         "리 신",
-        "사일러스"
+        "사일러스",
+        "자르반 4세"
       ],
       "source": "https://poro.gg/champions/ashe/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -2478,6 +3099,10 @@
         "사일러스": {
           "wins": 2,
           "games": 2
+        },
+        "자르반 4세": {
+          "wins": 2,
+          "games": 2
         }
       }
     },
@@ -2486,7 +3111,8 @@
       "opponent": "트린다미어",
       "champions": [
         "리 신",
-        "사일러스"
+        "사일러스",
+        "잭스"
       ],
       "source": "https://poro.gg/champions/tryndamere/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -2497,6 +3123,10 @@
         "사일러스": {
           "wins": 30,
           "games": 55
+        },
+        "잭스": {
+          "wins": 2,
+          "games": 2
         }
       }
     },
@@ -2505,7 +3135,8 @@
       "opponent": "잭스",
       "champions": [
         "릴리아",
-        "엘리스"
+        "엘리스",
+        "자크"
       ],
       "source": "https://poro.gg/champions/jax/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -2516,6 +3147,10 @@
         "엘리스": {
           "wins": 43,
           "games": 68
+        },
+        "자크": {
+          "wins": 37,
+          "games": 67
         }
       }
     },
@@ -2523,11 +3158,16 @@
       "position": "J",
       "opponent": "모르가나",
       "champions": [
+        "나피리",
         "비에고",
         "사일러스"
       ],
       "source": "https://poro.gg/champions/morgana/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "나피리": {
+          "wins": 44,
+          "games": 80
+        },
         "비에고": {
           "wins": 42,
           "games": 67
@@ -2543,7 +3183,8 @@
       "opponent": "이블린",
       "champions": [
         "바이",
-        "아트록스"
+        "아트록스",
+        "워윅"
       ],
       "source": "https://poro.gg/champions/evelynn/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -2554,6 +3195,10 @@
         "아트록스": {
           "wins": 56,
           "games": 99
+        },
+        "워윅": {
+          "wins": 141,
+          "games": 270
         }
       }
     },
@@ -2561,11 +3206,16 @@
       "position": "J",
       "opponent": "트위치",
       "champions": [
+        "바이",
         "비에고",
         "사일러스"
       ],
       "source": "https://poro.gg/champions/twitch/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "바이": {
+          "wins": 36,
+          "games": 65
+        },
         "비에고": {
           "wins": 32,
           "games": 55
@@ -2581,6 +3231,7 @@
       "opponent": "카서스",
       "champions": [
         "릴리아",
+        "바이",
         "오공"
       ],
       "source": "https://poro.gg/champions/karthus/sr/jng?hl=ko-KR&region=KR",
@@ -2588,6 +3239,10 @@
         "릴리아": {
           "wins": 88,
           "games": 163
+        },
+        "바이": {
+          "wins": 128,
+          "games": 246
         },
         "오공": {
           "wins": 133,
@@ -2600,7 +3255,8 @@
       "opponent": "초가스",
       "champions": [
         "릴리아",
-        "아트록스"
+        "아트록스",
+        "잭스"
       ],
       "source": "https://poro.gg/champions/chogath/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -2611,6 +3267,10 @@
         "아트록스": {
           "wins": 62,
           "games": 115
+        },
+        "잭스": {
+          "wins": 44,
+          "games": 83
         }
       }
     },
@@ -2619,6 +3279,7 @@
       "opponent": "아무무",
       "champions": [
         "나피리",
+        "바이",
         "사일러스"
       ],
       "source": "https://poro.gg/champions/amumu/sr/jng?hl=ko-KR&region=KR",
@@ -2626,6 +3287,10 @@
         "나피리": {
           "wins": 163,
           "games": 305
+        },
+        "바이": {
+          "wins": 200,
+          "games": 379
         },
         "사일러스": {
           "wins": 316,
@@ -2638,6 +3303,7 @@
       "opponent": "람머스",
       "champions": [
         "나피리",
+        "릴리아",
         "오공"
       ],
       "source": "https://poro.gg/champions/rammus/sr/jng?hl=ko-KR&region=KR",
@@ -2645,6 +3311,10 @@
         "나피리": {
           "wins": 151,
           "games": 282
+        },
+        "릴리아": {
+          "wins": 177,
+          "games": 337
         },
         "오공": {
           "wins": 163,
@@ -2657,6 +3327,7 @@
       "opponent": "샤코",
       "champions": [
         "릴리아",
+        "바이",
         "아트록스"
       ],
       "source": "https://poro.gg/champions/shaco/sr/jng?hl=ko-KR&region=KR",
@@ -2664,6 +3335,10 @@
         "릴리아": {
           "wins": 397,
           "games": 710
+        },
+        "바이": {
+          "wins": 522,
+          "games": 966
         },
         "아트록스": {
           "wins": 80,
@@ -2676,6 +3351,7 @@
       "opponent": "문도 박사",
       "champions": [
         "나피리",
+        "릴리아",
         "사일러스"
       ],
       "source": "https://poro.gg/champions/drmundo/sr/jng?hl=ko-KR&region=KR",
@@ -2683,6 +3359,10 @@
         "나피리": {
           "wins": 45,
           "games": 70
+        },
+        "릴리아": {
+          "wins": 40,
+          "games": 77
         },
         "사일러스": {
           "wins": 66,
@@ -2709,6 +3389,7 @@
       "opponent": "트런들",
       "champions": [
         "바이",
+        "사일러스",
         "오공"
       ],
       "source": "https://poro.gg/champions/trundle/sr/jng?hl=ko-KR&region=KR",
@@ -2716,6 +3397,10 @@
         "바이": {
           "wins": 106,
           "games": 189
+        },
+        "사일러스": {
+          "wins": 84,
+          "games": 158
         },
         "오공": {
           "wins": 93,
@@ -2742,7 +3427,8 @@
       "opponent": "블리츠크랭크",
       "champions": [
         "리 신",
-        "사일러스"
+        "사일러스",
+        "자르반 4세"
       ],
       "source": "https://poro.gg/champions/blitzcrank/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -2753,6 +3439,10 @@
         "사일러스": {
           "wins": 4,
           "games": 4
+        },
+        "자르반 4세": {
+          "wins": 4,
+          "games": 4
         }
       }
     },
@@ -2761,6 +3451,7 @@
       "opponent": "말파이트",
       "champions": [
         "바이",
+        "사일러스",
         "워윅"
       ],
       "source": "https://poro.gg/champions/malphite/sr/jng?hl=ko-KR&region=KR",
@@ -2768,6 +3459,10 @@
         "바이": {
           "wins": 104,
           "games": 175
+        },
+        "사일러스": {
+          "wins": 98,
+          "games": 168
         },
         "워윅": {
           "wins": 36,
@@ -2780,7 +3475,8 @@
       "opponent": "녹턴",
       "champions": [
         "릴리아",
-        "아트록스"
+        "아트록스",
+        "오공"
       ],
       "source": "https://poro.gg/champions/nocturne/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -2791,6 +3487,10 @@
         "아트록스": {
           "wins": 96,
           "games": 155
+        },
+        "오공": {
+          "wins": 812,
+          "games": 1497
         }
       }
     },
@@ -2799,7 +3499,8 @@
       "opponent": "마오카이",
       "champions": [
         "나피리",
-        "릴리아"
+        "릴리아",
+        "자르반 4세"
       ],
       "source": "https://poro.gg/champions/maokai/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -2810,6 +3511,10 @@
         "릴리아": {
           "wins": 112,
           "games": 199
+        },
+        "자르반 4세": {
+          "wins": 130,
+          "games": 253
         }
       }
     },
@@ -2818,6 +3523,7 @@
       "opponent": "레넥톤",
       "champions": [
         "리 신",
+        "마스터 이",
         "킨드레드"
       ],
       "source": "https://poro.gg/champions/renekton/sr/jng?hl=ko-KR&region=KR",
@@ -2825,6 +3531,10 @@
         "리 신": {
           "wins": 4,
           "games": 5
+        },
+        "마스터 이": {
+          "wins": 3,
+          "games": 4
         },
         "킨드레드": {
           "wins": 2,
@@ -2837,7 +3547,8 @@
       "opponent": "자르반 4세",
       "champions": [
         "문도 박사",
-        "볼리베어"
+        "볼리베어",
+        "피즈"
       ],
       "source": "https://poro.gg/champions/jarvaniv/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -2848,6 +3559,10 @@
         "볼리베어": {
           "wins": 83,
           "games": 146
+        },
+        "피즈": {
+          "wins": 169,
+          "games": 309
         }
       }
     },
@@ -2855,11 +3570,16 @@
       "position": "J",
       "opponent": "엘리스",
       "champions": [
+        "오공",
         "워윅",
         "자르반 4세"
       ],
       "source": "https://poro.gg/champions/elise/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "오공": {
+          "wins": 327,
+          "games": 645
+        },
         "워윅": {
           "wins": 111,
           "games": 196
@@ -2875,7 +3595,8 @@
       "opponent": "오공",
       "champions": [
         "다리우스",
-        "올라프"
+        "올라프",
+        "트린다미어"
       ],
       "source": "https://poro.gg/champions/monkeyking/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -2886,6 +3607,10 @@
         "올라프": {
           "wins": 46,
           "games": 80
+        },
+        "트린다미어": {
+          "wins": 32,
+          "games": 56
         }
       }
     },
@@ -2894,6 +3619,7 @@
       "opponent": "브랜드",
       "champions": [
         "나피리",
+        "릴리아",
         "바이"
       ],
       "source": "https://poro.gg/champions/brand/sr/jng?hl=ko-KR&region=KR",
@@ -2901,6 +3627,10 @@
         "나피리": {
           "wins": 21,
           "games": 35
+        },
+        "릴리아": {
+          "wins": 17,
+          "games": 28
         },
         "바이": {
           "wins": 36,
@@ -2913,7 +3643,8 @@
       "opponent": "리 신",
       "champions": [
         "그웬",
-        "브랜드"
+        "브랜드",
+        "엘리스"
       ],
       "source": "https://poro.gg/champions/leesin/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -2924,6 +3655,10 @@
         "브랜드": {
           "wins": 85,
           "games": 147
+        },
+        "엘리스": {
+          "wins": 1697,
+          "games": 3138
         }
       }
     },
@@ -2932,7 +3667,8 @@
       "opponent": "스카너",
       "champions": [
         "릴리아",
-        "비에고"
+        "비에고",
+        "사일러스"
       ],
       "source": "https://poro.gg/champions/skarner/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -2943,6 +3679,10 @@
         "비에고": {
           "wins": 133,
           "games": 239
+        },
+        "사일러스": {
+          "wins": 212,
+          "games": 389
         }
       }
     },
@@ -2950,11 +3690,16 @@
       "position": "J",
       "opponent": "니달리",
       "champions": [
+        "나피리",
         "릴리아",
         "잭스"
       ],
       "source": "https://poro.gg/champions/nidalee/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "나피리": {
+          "wins": 617,
+          "games": 1210
+        },
         "릴리아": {
           "wins": 359,
           "games": 702
@@ -2970,7 +3715,8 @@
       "opponent": "우디르",
       "champions": [
         "릴리아",
-        "바이"
+        "바이",
+        "자르반 4세"
       ],
       "source": "https://poro.gg/champions/udyr/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -2981,6 +3727,10 @@
         "바이": {
           "wins": 111,
           "games": 204
+        },
+        "자르반 4세": {
+          "wins": 110,
+          "games": 210
         }
       }
     },
@@ -2989,6 +3739,7 @@
       "opponent": "뽀삐",
       "champions": [
         "릴리아",
+        "바이",
         "오공"
       ],
       "source": "https://poro.gg/champions/poppy/sr/jng?hl=ko-KR&region=KR",
@@ -2996,6 +3747,10 @@
         "릴리아": {
           "wins": 55,
           "games": 100
+        },
+        "바이": {
+          "wins": 127,
+          "games": 238
         },
         "오공": {
           "wins": 80,
@@ -3007,11 +3762,16 @@
       "position": "J",
       "opponent": "그라가스",
       "champions": [
+        "나피리",
         "릴리아",
         "자르반 4세"
       ],
       "source": "https://poro.gg/champions/gragas/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "나피리": {
+          "wins": 77,
+          "games": 141
+        },
         "릴리아": {
           "wins": 52,
           "games": 93
@@ -3027,6 +3787,7 @@
       "opponent": "판테온",
       "champions": [
         "릴리아",
+        "비에고",
         "제드"
       ],
       "source": "https://poro.gg/champions/pantheon/sr/jng?hl=ko-KR&region=KR",
@@ -3034,6 +3795,10 @@
         "릴리아": {
           "wins": 129,
           "games": 231
+        },
+        "비에고": {
+          "wins": 200,
+          "games": 368
         },
         "제드": {
           "wins": 79,
@@ -3046,7 +3811,8 @@
       "opponent": "이즈리얼",
       "champions": [
         "리 신",
-        "바이"
+        "바이",
+        "브라이어"
       ],
       "source": "https://poro.gg/champions/ezreal/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -3057,6 +3823,10 @@
         "바이": {
           "wins": 12,
           "games": 15
+        },
+        "브라이어": {
+          "wins": 10,
+          "games": 13
         }
       }
     },
@@ -3079,11 +3849,16 @@
       "opponent": "레오나",
       "champions": [
         "나피리",
+        "바이",
         "제이스"
       ],
       "source": "https://poro.gg/champions/leona/sr/jng?hl=ko-KR&region=KR",
       "stats": {
         "나피리": {
+          "wins": 2,
+          "games": 2
+        },
+        "바이": {
           "wins": 2,
           "games": 2
         },
@@ -3098,7 +3873,8 @@
       "opponent": "탈론",
       "champions": [
         "리 신",
-        "아트록스"
+        "아트록스",
+        "오공"
       ],
       "source": "https://poro.gg/champions/talon/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -3109,6 +3885,10 @@
         "아트록스": {
           "wins": 78,
           "games": 134
+        },
+        "오공": {
+          "wins": 645,
+          "games": 1230
         }
       }
     },
@@ -3117,6 +3897,7 @@
       "opponent": "쉔",
       "champions": [
         "나피리",
+        "사일러스",
         "오공"
       ],
       "source": "https://poro.gg/champions/shen/sr/jng?hl=ko-KR&region=KR",
@@ -3124,6 +3905,10 @@
         "나피리": {
           "wins": 33,
           "games": 57
+        },
+        "사일러스": {
+          "wins": 54,
+          "games": 100
         },
         "오공": {
           "wins": 37,
@@ -3150,7 +3935,8 @@
       "opponent": "쉬바나",
       "champions": [
         "릴리아",
-        "사일러스"
+        "사일러스",
+        "제드"
       ],
       "source": "https://poro.gg/champions/shyvana/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -3161,6 +3947,10 @@
         "사일러스": {
           "wins": 217,
           "games": 374
+        },
+        "제드": {
+          "wins": 51,
+          "games": 98
         }
       }
     },
@@ -3168,11 +3958,16 @@
       "position": "J",
       "opponent": "그레이브즈",
       "champions": [
+        "나피리",
         "다리우스",
         "오공"
       ],
       "source": "https://poro.gg/champions/graves/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "나피리": {
+          "wins": 928,
+          "games": 1698
+        },
         "다리우스": {
           "wins": 73,
           "games": 107
@@ -3206,11 +4001,16 @@
       "position": "J",
       "opponent": "볼리베어",
       "champions": [
+        "리 신",
         "릴리아",
         "워윅"
       ],
       "source": "https://poro.gg/champions/volibear/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "리 신": {
+          "wins": 262,
+          "games": 493
+        },
         "릴리아": {
           "wins": 52,
           "games": 91
@@ -3226,7 +4026,8 @@
       "opponent": "렝가",
       "champions": [
         "나피리",
-        "릴리아"
+        "릴리아",
+        "오공"
       ],
       "source": "https://poro.gg/champions/rengar/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -3237,6 +4038,10 @@
         "릴리아": {
           "wins": 127,
           "games": 226
+        },
+        "오공": {
+          "wins": 204,
+          "games": 371
         }
       }
     },
@@ -3245,7 +4050,8 @@
       "opponent": "노틸러스",
       "champions": [
         "니달리",
-        "리 신"
+        "리 신",
+        "카서스"
       ],
       "source": "https://poro.gg/champions/nautilus/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -3256,6 +4062,10 @@
         "리 신": {
           "wins": 29,
           "games": 52
+        },
+        "카서스": {
+          "wins": 5,
+          "games": 5
         }
       }
     },
@@ -3264,7 +4074,8 @@
       "opponent": "세주아니",
       "champions": [
         "릴리아",
-        "아트록스"
+        "아트록스",
+        "워윅"
       ],
       "source": "https://poro.gg/champions/sejuani/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -3275,6 +4086,10 @@
         "아트록스": {
           "wins": 35,
           "games": 52
+        },
+        "워윅": {
+          "wins": 90,
+          "games": 175
         }
       }
     },
@@ -3282,11 +4097,16 @@
       "position": "J",
       "opponent": "헤카림",
       "champions": [
+        "다리우스",
         "워윅",
         "잭스"
       ],
       "source": "https://poro.gg/champions/hecarim/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "다리우스": {
+          "wins": 39,
+          "games": 67
+        },
         "워윅": {
           "wins": 173,
           "games": 303
@@ -3302,6 +4122,7 @@
       "opponent": "카직스",
       "champions": [
         "나피리",
+        "오공",
         "워윅"
       ],
       "source": "https://poro.gg/champions/khazix/sr/jng?hl=ko-KR&region=KR",
@@ -3309,6 +4130,10 @@
         "나피리": {
           "wins": 677,
           "games": 1171
+        },
+        "오공": {
+          "wins": 437,
+          "games": 817
         },
         "워윅": {
           "wins": 157,
@@ -3320,11 +4145,16 @@
       "position": "J",
       "opponent": "다리우스",
       "champions": [
+        "녹턴",
         "신 짜오",
         "초가스"
       ],
       "source": "https://poro.gg/champions/darius/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "녹턴": {
+          "wins": 38,
+          "games": 68
+        },
         "신 짜오": {
           "wins": 43,
           "games": 66
@@ -3340,7 +4170,8 @@
       "opponent": "제이스",
       "champions": [
         "스카너",
-        "올라프"
+        "올라프",
+        "피즈"
       ],
       "source": "https://poro.gg/champions/jayce/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -3351,6 +4182,10 @@
         "올라프": {
           "wins": 52,
           "games": 85
+        },
+        "피즈": {
+          "wins": 175,
+          "games": 294
         }
       }
     },
@@ -3358,11 +4193,16 @@
       "position": "J",
       "opponent": "다이애나",
       "champions": [
+        "비에고",
         "아트록스",
         "오공"
       ],
       "source": "https://poro.gg/champions/diana/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "비에고": {
+          "wins": 285,
+          "games": 530
+        },
         "아트록스": {
           "wins": 34,
           "games": 52
@@ -3378,7 +4218,8 @@
       "opponent": "퀸",
       "champions": [
         "나피리",
-        "비에고"
+        "비에고",
+        "제드"
       ],
       "source": "https://poro.gg/champions/quinn/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -3389,6 +4230,10 @@
         "비에고": {
           "wins": 95,
           "games": 179
+        },
+        "제드": {
+          "wins": 38,
+          "games": 73
         }
       }
     },
@@ -3397,6 +4242,7 @@
       "opponent": "케인",
       "champions": [
         "다리우스",
+        "오공",
         "워윅"
       ],
       "source": "https://poro.gg/champions/kayn/sr/jng?hl=ko-KR&region=KR",
@@ -3404,6 +4250,10 @@
         "다리우스": {
           "wins": 39,
           "games": 64
+        },
+        "오공": {
+          "wins": 687,
+          "games": 1281
         },
         "워윅": {
           "wins": 217,
@@ -3415,11 +4265,16 @@
       "position": "J",
       "opponent": "자이라",
       "champions": [
+        "바이",
         "비에고",
         "잭스"
       ],
       "source": "https://poro.gg/champions/zyra/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "바이": {
+          "wins": 378,
+          "games": 740
+        },
         "비에고": {
           "wins": 334,
           "games": 632
@@ -3434,11 +4289,16 @@
       "position": "J",
       "opponent": "카이사",
       "champions": [
+        "그레이브즈",
         "리 신",
         "자르반 4세"
       ],
       "source": "https://poro.gg/champions/kaisa/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "그레이브즈": {
+          "wins": 15,
+          "games": 20
+        },
         "리 신": {
           "wins": 61,
           "games": 98
@@ -3454,6 +4314,7 @@
       "opponent": "자크",
       "champions": [
         "릴리아",
+        "오공",
         "자르반 4세"
       ],
       "source": "https://poro.gg/champions/zac/sr/jng?hl=ko-KR&region=KR",
@@ -3461,6 +4322,10 @@
         "릴리아": {
           "wins": 431,
           "games": 768
+        },
+        "오공": {
+          "wins": 415,
+          "games": 798
         },
         "자르반 4세": {
           "wins": 423,
@@ -3473,7 +4338,8 @@
       "opponent": "탈리야",
       "champions": [
         "다리우스",
-        "아트록스"
+        "아트록스",
+        "제드"
       ],
       "source": "https://poro.gg/champions/taliyah/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -3484,6 +4350,10 @@
         "아트록스": {
           "wins": 71,
           "games": 128
+        },
+        "제드": {
+          "wins": 246,
+          "games": 463
         }
       }
     },
@@ -3492,6 +4362,7 @@
       "opponent": "벨베스",
       "champions": [
         "릴리아",
+        "바이",
         "잭스"
       ],
       "source": "https://poro.gg/champions/belveth/sr/jng?hl=ko-KR&region=KR",
@@ -3499,6 +4370,10 @@
         "릴리아": {
           "wins": 107,
           "games": 205
+        },
+        "바이": {
+          "wins": 154,
+          "games": 306
         },
         "잭스": {
           "wins": 34,
@@ -3511,6 +4386,7 @@
       "opponent": "진",
       "champions": [
         "리 신",
+        "릴리아",
         "바이"
       ],
       "source": "https://poro.gg/champions/jhin/sr/jng?hl=ko-KR&region=KR",
@@ -3518,6 +4394,10 @@
         "리 신": {
           "wins": 9,
           "games": 11
+        },
+        "릴리아": {
+          "wins": 4,
+          "games": 4
         },
         "바이": {
           "wins": 5,
@@ -3530,7 +4410,8 @@
       "opponent": "킨드레드",
       "champions": [
         "리 신",
-        "오공"
+        "오공",
+        "워윅"
       ],
       "source": "https://poro.gg/champions/kindred/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -3541,6 +4422,10 @@
         "오공": {
           "wins": 330,
           "games": 645
+        },
+        "워윅": {
+          "wins": 113,
+          "games": 224
         }
       }
     },
@@ -3549,7 +4434,8 @@
       "opponent": "브라이어",
       "champions": [
         "다리우스",
-        "오공"
+        "오공",
+        "제드"
       ],
       "source": "https://poro.gg/champions/briar/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -3560,6 +4446,10 @@
         "오공": {
           "wins": 536,
           "games": 1021
+        },
+        "제드": {
+          "wins": 160,
+          "games": 313
         }
       }
     },
@@ -3568,6 +4458,7 @@
       "opponent": "비에고",
       "champions": [
         "그라가스",
+        "벨베스",
         "자크"
       ],
       "source": "https://poro.gg/champions/viego/sr/jng?hl=ko-KR&region=KR",
@@ -3575,6 +4466,10 @@
         "그라가스": {
           "wins": 97,
           "games": 163
+        },
+        "벨베스": {
+          "wins": 181,
+          "games": 313
         },
         "자크": {
           "wins": 409,
@@ -3587,7 +4482,8 @@
       "opponent": "루시안",
       "champions": [
         "리 신",
-        "비에고"
+        "비에고",
+        "사일러스"
       ],
       "source": "https://poro.gg/champions/lucian/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -3598,6 +4494,10 @@
         "비에고": {
           "wins": 3,
           "games": 3
+        },
+        "사일러스": {
+          "wins": 2,
+          "games": 2
         }
       }
     },
@@ -3606,6 +4506,7 @@
       "opponent": "제드",
       "champions": [
         "마오카이",
+        "스카너",
         "오공"
       ],
       "source": "https://poro.gg/champions/zed/sr/jng?hl=ko-KR&region=KR",
@@ -3613,6 +4514,10 @@
         "마오카이": {
           "wins": 48,
           "games": 74
+        },
+        "스카너": {
+          "wins": 65,
+          "games": 109
         },
         "오공": {
           "wins": 463,
@@ -3625,6 +4530,7 @@
       "opponent": "에코",
       "champions": [
         "릴리아",
+        "오공",
         "워윅"
       ],
       "source": "https://poro.gg/champions/ekko/sr/jng?hl=ko-KR&region=KR",
@@ -3632,6 +4538,10 @@
         "릴리아": {
           "wins": 299,
           "games": 555
+        },
+        "오공": {
+          "wins": 474,
+          "games": 912
         },
         "워윅": {
           "wins": 140,
@@ -3643,11 +4553,16 @@
       "position": "J",
       "opponent": "키아나",
       "champions": [
+        "아트록스",
         "오공",
         "워윅"
       ],
       "source": "https://poro.gg/champions/qiyana/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "아트록스": {
+          "wins": 90,
+          "games": 165
+        },
         "오공": {
           "wins": 869,
           "games": 1545
@@ -3663,7 +4578,8 @@
       "opponent": "바이",
       "champions": [
         "그웬",
-        "쉔"
+        "쉔",
+        "아이번"
       ],
       "source": "https://poro.gg/champions/vi/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -3674,6 +4590,10 @@
         "쉔": {
           "wins": 67,
           "games": 99
+        },
+        "아이번": {
+          "wins": 86,
+          "games": 157
         }
       }
     },
@@ -3681,11 +4601,16 @@
       "position": "J",
       "opponent": "아트록스",
       "champions": [
+        "비에고",
         "자이라",
         "헤카림"
       ],
       "source": "https://poro.gg/champions/aatrox/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "비에고": {
+          "wins": 137,
+          "games": 248
+        },
         "자이라": {
           "wins": 42,
           "games": 72
@@ -3701,7 +4626,8 @@
       "opponent": "렉사이",
       "champions": [
         "사일러스",
-        "아트록스"
+        "아트록스",
+        "워윅"
       ],
       "source": "https://poro.gg/champions/reksai/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -3712,6 +4638,10 @@
         "아트록스": {
           "wins": 33,
           "games": 55
+        },
+        "워윅": {
+          "wins": 61,
+          "games": 115
         }
       }
     },
@@ -3720,7 +4650,8 @@
       "opponent": "아이번",
       "champions": [
         "나피리",
-        "리 신"
+        "리 신",
+        "아트록스"
       ],
       "source": "https://poro.gg/champions/ivern/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -3731,6 +4662,10 @@
         "리 신": {
           "wins": 318,
           "games": 631
+        },
+        "아트록스": {
+          "wins": 14,
+          "games": 22
         }
       }
     },
@@ -3738,11 +4673,16 @@
       "position": "J",
       "opponent": "사일러스",
       "champions": [
+        "그웬",
         "아이번",
         "워윅"
       ],
       "source": "https://poro.gg/champions/sylas/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "그웬": {
+          "wins": 103,
+          "games": 185
+        },
         "아이번": {
           "wins": 121,
           "games": 203
@@ -3758,7 +4698,8 @@
       "opponent": "렐",
       "champions": [
         "리 신",
-        "브라이어"
+        "브라이어",
+        "비에고"
       ],
       "source": "https://poro.gg/champions/rell/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -3769,6 +4710,10 @@
         "브라이어": {
           "wins": 3,
           "games": 3
+        },
+        "비에고": {
+          "wins": 2,
+          "games": 2
         }
       }
     },
@@ -3777,7 +4722,8 @@
       "opponent": "요네",
       "champions": [
         "녹턴",
-        "리 신"
+        "리 신",
+        "킨드레드"
       ],
       "source": "https://poro.gg/champions/yone/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -3788,6 +4734,10 @@
         "리 신": {
           "wins": 65,
           "games": 110
+        },
+        "킨드레드": {
+          "wins": 6,
+          "games": 6
         }
       }
     },
@@ -3795,11 +4745,16 @@
       "position": "J",
       "opponent": "암베사",
       "champions": [
+        "리 신",
         "자르반 4세",
         "제드"
       ],
       "source": "https://poro.gg/champions/ambessa/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "리 신": {
+          "wins": 333,
+          "games": 611
+        },
         "자르반 4세": {
           "wins": 99,
           "games": 176
@@ -3829,7 +4784,8 @@
       "opponent": "로크",
       "champions": [
         "오공",
-        "워윅"
+        "워윅",
+        "제드"
       ],
       "source": "https://poro.gg/champions/locke/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -3840,6 +4796,10 @@
         "워윅": {
           "wins": 83,
           "games": 142
+        },
+        "제드": {
+          "wins": 90,
+          "games": 161
         }
       }
     },
@@ -3847,11 +4807,16 @@
       "position": "J",
       "opponent": "세트",
       "champions": [
+        "릴리아",
         "브라이어",
         "키아나"
       ],
       "source": "https://poro.gg/champions/sett/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "릴리아": {
+          "wins": 8,
+          "games": 11
+        },
         "브라이어": {
           "wins": 4,
           "games": 4
@@ -3867,7 +4832,8 @@
       "opponent": "릴리아",
       "champions": [
         "다리우스",
-        "암베사"
+        "암베사",
+        "티모"
       ],
       "source": "https://poro.gg/champions/lillia/sr/jng?hl=ko-KR&region=KR",
       "stats": {
@@ -3878,6 +4844,10 @@
         "암베사": {
           "wins": 61,
           "games": 108
+        },
+        "티모": {
+          "wins": 76,
+          "games": 140
         }
       }
     },
@@ -3886,6 +4856,7 @@
       "opponent": "그웬",
       "champions": [
         "나피리",
+        "다리우스",
         "릴리아"
       ],
       "source": "https://poro.gg/champions/gwen/sr/jng?hl=ko-KR&region=KR",
@@ -3893,6 +4864,10 @@
         "나피리": {
           "wins": 74,
           "games": 143
+        },
+        "다리우스": {
+          "wins": 6,
+          "games": 7
         },
         "릴리아": {
           "wins": 52,
@@ -3905,6 +4880,7 @@
       "opponent": "크산테",
       "champions": [
         "그레이브즈",
+        "릴리아",
         "자르반 4세"
       ],
       "source": "https://poro.gg/champions/ksante/sr/jng?hl=ko-KR&region=KR",
@@ -3912,6 +4888,10 @@
         "그레이브즈": {
           "wins": 3,
           "games": 3
+        },
+        "릴리아": {
+          "wins": 2,
+          "games": 2
         },
         "자르반 4세": {
           "wins": 3,
@@ -3923,11 +4903,16 @@
       "position": "J",
       "opponent": "자헨",
       "champions": [
+        "다리우스",
         "릴리아",
         "제드"
       ],
       "source": "https://poro.gg/champions/zaahen/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "다리우스": {
+          "wins": 14,
+          "games": 23
+        },
         "릴리아": {
           "wins": 143,
           "games": 273
@@ -3942,11 +4927,16 @@
       "position": "J",
       "opponent": "나피리",
       "champions": [
+        "스카너",
         "자이라",
         "피즈"
       ],
       "source": "https://poro.gg/champions/naafiri/sr/jng?hl=ko-KR&region=KR",
       "stats": {
+        "스카너": {
+          "wins": 143,
+          "games": 265
+        },
         "자이라": {
           "wins": 458,
           "games": 810
@@ -3962,7 +4952,8 @@
       "opponent": "애니",
       "champions": [
         "나피리",
-        "럭스"
+        "럭스",
+        "카이사"
       ],
       "source": "https://poro.gg/champions/annie/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -3973,6 +4964,10 @@
         "럭스": {
           "wins": 70,
           "games": 139
+        },
+        "카이사": {
+          "wins": 4,
+          "games": 5
         }
       }
     },
@@ -3981,7 +4976,8 @@
       "opponent": "갈리오",
       "champions": [
         "가렌",
-        "신지드"
+        "신지드",
+        "클레드"
       ],
       "source": "https://poro.gg/champions/galio/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -3992,6 +4988,10 @@
         "신지드": {
           "wins": 51,
           "games": 74
+        },
+        "클레드": {
+          "wins": 39,
+          "games": 60
         }
       }
     },
@@ -4000,7 +5000,8 @@
       "opponent": "트위스티드 페이트",
       "champions": [
         "그라가스",
-        "진"
+        "진",
+        "코그모"
       ],
       "source": "https://poro.gg/champions/twistedfate/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4011,6 +5012,10 @@
         "진": {
           "wins": 34,
           "games": 54
+        },
+        "코그모": {
+          "wins": 87,
+          "games": 151
         }
       }
     },
@@ -4019,6 +5024,7 @@
       "opponent": "르블랑",
       "champions": [
         "나피리",
+        "말자하",
         "키아나"
       ],
       "source": "https://poro.gg/champions/leblanc/sr/mid?hl=ko-KR&region=KR",
@@ -4026,6 +5032,10 @@
         "나피리": {
           "wins": 145,
           "games": 241
+        },
+        "말자하": {
+          "wins": 732,
+          "games": 1309
         },
         "키아나": {
           "wins": 118,
@@ -4037,11 +5047,16 @@
       "position": "M",
       "opponent": "블라디미르",
       "champions": [
+        "노틸러스",
         "빅토르",
         "제이스"
       ],
       "source": "https://poro.gg/champions/vladimir/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "노틸러스": {
+          "wins": 3,
+          "games": 3
+        },
         "빅토르": {
           "wins": 353,
           "games": 702
@@ -4057,7 +5072,8 @@
       "opponent": "케일",
       "champions": [
         "말파이트",
-        "사일러스"
+        "사일러스",
+        "제이스"
       ],
       "source": "https://poro.gg/champions/kayle/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4068,6 +5084,10 @@
         "사일러스": {
           "wins": 58,
           "games": 113
+        },
+        "제이스": {
+          "wins": 15,
+          "games": 25
         }
       }
     },
@@ -4075,11 +5095,16 @@
       "position": "M",
       "opponent": "알리스타",
       "champions": [
+        "럭스",
         "이즈리얼",
         "카타리나"
       ],
       "source": "https://poro.gg/champions/alistar/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "럭스": {
+          "wins": 7,
+          "games": 8
+        },
         "이즈리얼": {
           "wins": 13,
           "games": 16
@@ -4094,11 +5119,16 @@
       "position": "M",
       "opponent": "라이즈",
       "champions": [
+        "갈리오",
         "아리",
         "제드"
       ],
       "source": "https://poro.gg/champions/ryze/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "갈리오": {
+          "wins": 301,
+          "games": 556
+        },
         "아리": {
           "wins": 504,
           "games": 921
@@ -4114,6 +5144,7 @@
       "opponent": "사이온",
       "champions": [
         "갈리오",
+        "아리",
         "요네"
       ],
       "source": "https://poro.gg/champions/sion/sr/mid?hl=ko-KR&region=KR",
@@ -4121,6 +5152,10 @@
         "갈리오": {
           "wins": 110,
           "games": 194
+        },
+        "아리": {
+          "wins": 163,
+          "games": 297
         },
         "요네": {
           "wins": 129,
@@ -4133,7 +5168,8 @@
       "opponent": "트리스타나",
       "champions": [
         "사일러스",
-        "제드"
+        "제드",
+        "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/tristana/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4144,6 +5180,10 @@
         "제드": {
           "wins": 67,
           "games": 115
+        },
+        "트위스티드 페이트": {
+          "wins": 155,
+          "games": 274
         }
       }
     },
@@ -4152,6 +5192,7 @@
       "opponent": "워윅",
       "champions": [
         "제드",
+        "조이",
         "트리스타나"
       ],
       "source": "https://poro.gg/champions/warwick/sr/mid?hl=ko-KR&region=KR",
@@ -4159,6 +5200,10 @@
         "제드": {
           "wins": 6,
           "games": 9
+        },
+        "조이": {
+          "wins": 2,
+          "games": 2
         },
         "트리스타나": {
           "wins": 3,
@@ -4171,6 +5216,7 @@
       "opponent": "누누와 윌럼프",
       "champions": [
         "르블랑",
+        "사일러스",
         "이렐리아"
       ],
       "source": "https://poro.gg/champions/nunu/sr/mid?hl=ko-KR&region=KR",
@@ -4178,6 +5224,10 @@
         "르블랑": {
           "wins": 116,
           "games": 203
+        },
+        "사일러스": {
+          "wins": 144,
+          "games": 261
         },
         "이렐리아": {
           "wins": 47,
@@ -4190,6 +5240,7 @@
       "opponent": "미스 포츈",
       "champions": [
         "갈리오",
+        "빅토르",
         "조이"
       ],
       "source": "https://poro.gg/champions/missfortune/sr/mid?hl=ko-KR&region=KR",
@@ -4197,6 +5248,10 @@
         "갈리오": {
           "wins": 11,
           "games": 13
+        },
+        "빅토르": {
+          "wins": 12,
+          "games": 17
         },
         "조이": {
           "wins": 5,
@@ -4208,11 +5263,16 @@
       "position": "M",
       "opponent": "애쉬",
       "champions": [
+        "애니비아",
         "트위스티드 페이트",
         "피즈"
       ],
       "source": "https://poro.gg/champions/ashe/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "애니비아": {
+          "wins": 4,
+          "games": 4
+        },
         "트위스티드 페이트": {
           "wins": 12,
           "games": 16
@@ -4227,11 +5287,16 @@
       "position": "M",
       "opponent": "트린다미어",
       "champions": [
+        "빅토르",
         "아칼리",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/tryndamere/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "빅토르": {
+          "wins": 75,
+          "games": 148
+        },
         "아칼리": {
           "wins": 75,
           "games": 142
@@ -4247,7 +5312,8 @@
       "opponent": "잭스",
       "champions": [
         "이렐리아",
-        "카타리나"
+        "카타리나",
+        "키아나"
       ],
       "source": "https://poro.gg/champions/jax/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4258,6 +5324,10 @@
         "카타리나": {
           "wins": 13,
           "games": 19
+        },
+        "키아나": {
+          "wins": 5,
+          "games": 6
         }
       }
     },
@@ -4265,11 +5335,16 @@
       "position": "M",
       "opponent": "모르가나",
       "champions": [
+        "아칼리",
         "제드",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/morgana/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "아칼리": {
+          "wins": 58,
+          "games": 107
+        },
         "제드": {
           "wins": 40,
           "games": 73
@@ -4285,7 +5360,8 @@
       "opponent": "질리언",
       "champions": [
         "사일러스",
-        "아칼리"
+        "아칼리",
+        "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/zilean/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4296,6 +5372,10 @@
         "아칼리": {
           "wins": 39,
           "games": 74
+        },
+        "트위스티드 페이트": {
+          "wins": 49,
+          "games": 97
         }
       }
     },
@@ -4304,7 +5384,8 @@
       "opponent": "신지드",
       "champions": [
         "빅토르",
-        "제드"
+        "제드",
+        "제이스"
       ],
       "source": "https://poro.gg/champions/singed/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4315,6 +5396,10 @@
         "제드": {
           "wins": 42,
           "games": 73
+        },
+        "제이스": {
+          "wins": 5,
+          "games": 7
         }
       }
     },
@@ -4323,6 +5408,7 @@
       "opponent": "초가스",
       "champions": [
         "아리",
+        "아칼리",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/chogath/sr/mid?hl=ko-KR&region=KR",
@@ -4330,6 +5416,10 @@
         "아리": {
           "wins": 77,
           "games": 137
+        },
+        "아칼리": {
+          "wins": 70,
+          "games": 128
         },
         "트위스티드 페이트": {
           "wins": 86,
@@ -4341,11 +5431,16 @@
       "position": "M",
       "opponent": "애니비아",
       "champions": [
+        "나피리",
         "제이스",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/anivia/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "나피리": {
+          "wins": 39,
+          "games": 77
+        },
         "제이스": {
           "wins": 30,
           "games": 58
@@ -4360,11 +5455,16 @@
       "position": "M",
       "opponent": "카사딘",
       "champions": [
+        "이렐리아",
         "제드",
         "제이스"
       ],
       "source": "https://poro.gg/champions/kassadin/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "이렐리아": {
+          "wins": 157,
+          "games": 294
+        },
         "제드": {
           "wins": 250,
           "games": 435
@@ -4380,7 +5480,8 @@
       "opponent": "이렐리아",
       "champions": [
         "말파이트",
-        "직스"
+        "직스",
+        "판테온"
       ],
       "source": "https://poro.gg/champions/irelia/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4391,6 +5492,10 @@
         "직스": {
           "wins": 31,
           "games": 50
+        },
+        "판테온": {
+          "wins": 99,
+          "games": 174
         }
       }
     },
@@ -4398,11 +5503,16 @@
       "position": "M",
       "opponent": "코르키",
       "champions": [
+        "사일러스",
         "아리",
         "이즈리얼"
       ],
       "source": "https://poro.gg/champions/corki/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "사일러스": {
+          "wins": 129,
+          "games": 219
+        },
         "아리": {
           "wins": 141,
           "games": 235
@@ -4418,7 +5528,8 @@
       "opponent": "카르마",
       "champions": [
         "리산드라",
-        "아우렐리온 솔"
+        "아우렐리온 솔",
+        "이즈리얼"
       ],
       "source": "https://poro.gg/champions/karma/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4429,6 +5540,10 @@
         "아우렐리온 솔": {
           "wins": 7,
           "games": 7
+        },
+        "이즈리얼": {
+          "wins": 10,
+          "games": 12
         }
       }
     },
@@ -4436,11 +5551,16 @@
       "position": "M",
       "opponent": "베이가",
       "champions": [
+        "요네",
         "이렐리아",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/veigar/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "요네": {
+          "wins": 185,
+          "games": 366
+        },
         "이렐리아": {
           "wins": 63,
           "games": 122
@@ -4456,7 +5576,8 @@
       "opponent": "스웨인",
       "champions": [
         "르블랑",
-        "이렐리아"
+        "이렐리아",
+        "제드"
       ],
       "source": "https://poro.gg/champions/swain/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4467,6 +5588,10 @@
         "이렐리아": {
           "wins": 36,
           "games": 67
+        },
+        "제드": {
+          "wins": 82,
+          "games": 155
         }
       }
     },
@@ -4475,7 +5600,8 @@
       "opponent": "케이틀린",
       "champions": [
         "로크",
-        "야스오"
+        "야스오",
+        "탈리야"
       ],
       "source": "https://poro.gg/champions/caitlyn/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4486,6 +5612,10 @@
         "야스오": {
           "wins": 16,
           "games": 20
+        },
+        "탈리야": {
+          "wins": 5,
+          "games": 5
         }
       }
     },
@@ -4494,11 +5624,16 @@
       "opponent": "블리츠크랭크",
       "champions": [
         "로크",
+        "사일러스",
         "아칼리"
       ],
       "source": "https://poro.gg/champions/blitzcrank/sr/mid?hl=ko-KR&region=KR",
       "stats": {
         "로크": {
+          "wins": 2,
+          "games": 2
+        },
+        "사일러스": {
           "wins": 2,
           "games": 2
         },
@@ -4513,7 +5648,8 @@
       "opponent": "말파이트",
       "champions": [
         "아리",
-        "카타리나"
+        "카타리나",
+        "흐웨이"
       ],
       "source": "https://poro.gg/champions/malphite/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4524,6 +5660,10 @@
         "카타리나": {
           "wins": 62,
           "games": 101
+        },
+        "흐웨이": {
+          "wins": 35,
+          "games": 56
         }
       }
     },
@@ -4532,6 +5672,7 @@
       "opponent": "카타리나",
       "champions": [
         "갈리오",
+        "레넥톤",
         "세트"
       ],
       "source": "https://poro.gg/champions/katarina/sr/mid?hl=ko-KR&region=KR",
@@ -4539,6 +5680,10 @@
         "갈리오": {
           "wins": 943,
           "games": 1725
+        },
+        "레넥톤": {
+          "wins": 59,
+          "games": 108
         },
         "세트": {
           "wins": 31,
@@ -4551,7 +5696,8 @@
       "opponent": "레넥톤",
       "champions": [
         "오리아나",
-        "제드"
+        "제드",
+        "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/renekton/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4562,6 +5708,10 @@
         "제드": {
           "wins": 90,
           "games": 153
+        },
+        "트위스티드 페이트": {
+          "wins": 39,
+          "games": 69
         }
       }
     },
@@ -4569,11 +5719,16 @@
       "position": "M",
       "opponent": "자르반 4세",
       "champions": [
+        "로크",
         "아리",
         "야스오"
       ],
       "source": "https://poro.gg/champions/jarvaniv/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "로크": {
+          "wins": 7,
+          "games": 10
+        },
         "아리": {
           "wins": 15,
           "games": 24
@@ -4589,6 +5744,7 @@
       "opponent": "오리아나",
       "champions": [
         "나피리",
+        "럭스",
         "이렐리아"
       ],
       "source": "https://poro.gg/champions/orianna/sr/mid?hl=ko-KR&region=KR",
@@ -4596,6 +5752,10 @@
         "나피리": {
           "wins": 98,
           "games": 166
+        },
+        "럭스": {
+          "wins": 282,
+          "games": 519
         },
         "이렐리아": {
           "wins": 474,
@@ -4607,11 +5767,16 @@
       "position": "M",
       "opponent": "오공",
       "champions": [
+        "말자하",
         "블라디미르",
         "야스오"
       ],
       "source": "https://poro.gg/champions/monkeyking/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "말자하": {
+          "wins": 7,
+          "games": 11
+        },
         "블라디미르": {
           "wins": 4,
           "games": 5
@@ -4626,11 +5791,16 @@
       "position": "M",
       "opponent": "브랜드",
       "champions": [
+        "이렐리아",
         "제드",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/brand/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "이렐리아": {
+          "wins": 27,
+          "games": 50
+        },
         "제드": {
           "wins": 72,
           "games": 135
@@ -4646,6 +5816,7 @@
       "opponent": "리 신",
       "champions": [
         "갈리오",
+        "아우렐리온 솔",
         "카타리나"
       ],
       "source": "https://poro.gg/champions/leesin/sr/mid?hl=ko-KR&region=KR",
@@ -4653,6 +5824,10 @@
         "갈리오": {
           "wins": 21,
           "games": 28
+        },
+        "아우렐리온 솔": {
+          "wins": 6,
+          "games": 6
         },
         "카타리나": {
           "wins": 21,
@@ -4665,7 +5840,8 @@
       "opponent": "럼블",
       "champions": [
         "아리",
-        "아칼리"
+        "아칼리",
+        "요네"
       ],
       "source": "https://poro.gg/champions/rumble/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4676,6 +5852,10 @@
         "아칼리": {
           "wins": 35,
           "games": 61
+        },
+        "요네": {
+          "wins": 34,
+          "games": 63
         }
       }
     },
@@ -4684,7 +5864,8 @@
       "opponent": "카시오페아",
       "champions": [
         "아칼리",
-        "제이스"
+        "제이스",
+        "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/cassiopeia/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4695,6 +5876,10 @@
         "제이스": {
           "wins": 47,
           "games": 78
+        },
+        "트위스티드 페이트": {
+          "wins": 324,
+          "games": 619
         }
       }
     },
@@ -4722,7 +5907,8 @@
       "opponent": "나서스",
       "champions": [
         "르블랑",
-        "아칼리"
+        "아칼리",
+        "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/nasus/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4733,6 +5919,10 @@
         "아칼리": {
           "wins": 83,
           "games": 139
+        },
+        "트위스티드 페이트": {
+          "wins": 95,
+          "games": 170
         }
       }
     },
@@ -4741,6 +5931,7 @@
       "opponent": "그라가스",
       "champions": [
         "럭스",
+        "레넥톤",
         "요네"
       ],
       "source": "https://poro.gg/champions/gragas/sr/mid?hl=ko-KR&region=KR",
@@ -4748,6 +5939,10 @@
         "럭스": {
           "wins": 15,
           "games": 21
+        },
+        "레넥톤": {
+          "wins": 7,
+          "games": 10
         },
         "요네": {
           "wins": 38,
@@ -4760,7 +5955,8 @@
       "opponent": "판테온",
       "champions": [
         "빅토르",
-        "아리"
+        "아리",
+        "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/pantheon/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4771,6 +5967,10 @@
         "아리": {
           "wins": 199,
           "games": 373
+        },
+        "트위스티드 페이트": {
+          "wins": 246,
+          "games": 472
         }
       }
     },
@@ -4779,7 +5979,8 @@
       "opponent": "이즈리얼",
       "champions": [
         "멜",
-        "벨코즈"
+        "벨코즈",
+        "애니"
       ],
       "source": "https://poro.gg/champions/ezreal/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4790,6 +5991,10 @@
         "벨코즈": {
           "wins": 59,
           "games": 76
+        },
+        "애니": {
+          "wins": 238,
+          "games": 385
         }
       }
     },
@@ -4798,6 +6003,7 @@
       "opponent": "아칼리",
       "champions": [
         "케넨",
+        "케일",
         "클레드"
       ],
       "source": "https://poro.gg/champions/akali/sr/mid?hl=ko-KR&region=KR",
@@ -4805,6 +6011,10 @@
         "케넨": {
           "wins": 58,
           "games": 93
+        },
+        "케일": {
+          "wins": 50,
+          "games": 84
         },
         "클레드": {
           "wins": 43,
@@ -4817,6 +6027,7 @@
       "opponent": "케넨",
       "champions": [
         "아리",
+        "요네",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/kennen/sr/mid?hl=ko-KR&region=KR",
@@ -4824,6 +6035,10 @@
         "아리": {
           "wins": 35,
           "games": 65
+        },
+        "요네": {
+          "wins": 45,
+          "games": 87
         },
         "트위스티드 페이트": {
           "wins": 50,
@@ -4836,7 +6051,8 @@
       "opponent": "가렌",
       "champions": [
         "빅토르",
-        "아리"
+        "아리",
+        "제이스"
       ],
       "source": "https://poro.gg/champions/garen/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4847,6 +6063,10 @@
         "아리": {
           "wins": 46,
           "games": 88
+        },
+        "제이스": {
+          "wins": 7,
+          "games": 10
         }
       }
     },
@@ -4854,11 +6074,16 @@
       "position": "M",
       "opponent": "레오나",
       "champions": [
+        "르블랑",
         "아지르",
         "요네"
       ],
       "source": "https://poro.gg/champions/leona/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "르블랑": {
+          "wins": 2,
+          "games": 2
+        },
         "아지르": {
           "wins": 2,
           "games": 2
@@ -4874,7 +6099,8 @@
       "opponent": "말자하",
       "champions": [
         "나피리",
-        "럭스"
+        "럭스",
+        "말파이트"
       ],
       "source": "https://poro.gg/champions/malzahar/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4885,6 +6111,10 @@
         "럭스": {
           "wins": 145,
           "games": 270
+        },
+        "말파이트": {
+          "wins": 36,
+          "games": 68
         }
       }
     },
@@ -4893,7 +6123,8 @@
       "opponent": "탈론",
       "champions": [
         "르블랑",
-        "이렐리아"
+        "이렐리아",
+        "제이스"
       ],
       "source": "https://poro.gg/champions/talon/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4904,6 +6135,10 @@
         "이렐리아": {
           "wins": 168,
           "games": 318
+        },
+        "제이스": {
+          "wins": 49,
+          "games": 93
         }
       }
     },
@@ -4911,11 +6146,16 @@
       "position": "M",
       "opponent": "리븐",
       "champions": [
+        "갈리오",
         "아리",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/riven/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "갈리오": {
+          "wins": 31,
+          "games": 58
+        },
         "아리": {
           "wins": 38,
           "games": 62
@@ -4931,6 +6171,7 @@
       "opponent": "코그모",
       "champions": [
         "갈리오",
+        "아리",
         "아칼리"
       ],
       "source": "https://poro.gg/champions/kogmaw/sr/mid?hl=ko-KR&region=KR",
@@ -4938,6 +6179,10 @@
         "갈리오": {
           "wins": 46,
           "games": 83
+        },
+        "아리": {
+          "wins": 74,
+          "games": 138
         },
         "아칼리": {
           "wins": 68,
@@ -4950,6 +6195,7 @@
       "opponent": "럭스",
       "champions": [
         "블라디미르",
+        "야스오",
         "판테온"
       ],
       "source": "https://poro.gg/champions/lux/sr/mid?hl=ko-KR&region=KR",
@@ -4957,6 +6203,10 @@
         "블라디미르": {
           "wins": 78,
           "games": 131
+        },
+        "야스오": {
+          "wins": 258,
+          "games": 463
         },
         "판테온": {
           "wins": 49,
@@ -4969,7 +6219,8 @@
       "opponent": "제라스",
       "champions": [
         "사일러스",
-        "아리"
+        "아리",
+        "아칼리"
       ],
       "source": "https://poro.gg/champions/xerath/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -4980,6 +6231,10 @@
         "아리": {
           "wins": 736,
           "games": 1393
+        },
+        "아칼리": {
+          "wins": 525,
+          "games": 1006
         }
       }
     },
@@ -4987,11 +6242,16 @@
       "position": "M",
       "opponent": "아리",
       "champions": [
+        "세트",
         "신지드",
         "진"
       ],
       "source": "https://poro.gg/champions/ahri/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "세트": {
+          "wins": 42,
+          "games": 77
+        },
         "신지드": {
           "wins": 68,
           "games": 106
@@ -5007,7 +6267,8 @@
       "opponent": "피즈",
       "champions": [
         "갈리오",
-        "레넥톤"
+        "레넥톤",
+        "제이스"
       ],
       "source": "https://poro.gg/champions/fizz/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -5018,6 +6279,10 @@
         "레넥톤": {
           "wins": 41,
           "games": 79
+        },
+        "제이스": {
+          "wins": 53,
+          "games": 105
         }
       }
     },
@@ -5026,6 +6291,7 @@
       "opponent": "바루스",
       "champions": [
         "갈리오",
+        "르블랑",
         "빅토르"
       ],
       "source": "https://poro.gg/champions/varus/sr/mid?hl=ko-KR&region=KR",
@@ -5033,6 +6299,10 @@
         "갈리오": {
           "wins": 48,
           "games": 76
+        },
+        "르블랑": {
+          "wins": 30,
+          "games": 54
         },
         "빅토르": {
           "wins": 57,
@@ -5045,6 +6315,7 @@
       "opponent": "노틸러스",
       "champions": [
         "아리",
+        "야스오",
         "이즈리얼"
       ],
       "source": "https://poro.gg/champions/nautilus/sr/mid?hl=ko-KR&region=KR",
@@ -5052,6 +6323,10 @@
         "아리": {
           "wins": 14,
           "games": 20
+        },
+        "야스오": {
+          "wins": 7,
+          "games": 10
         },
         "이즈리얼": {
           "wins": 5,
@@ -5064,7 +6339,8 @@
       "opponent": "빅토르",
       "champions": [
         "리븐",
-        "벨코즈"
+        "벨코즈",
+        "애니비아"
       ],
       "source": "https://poro.gg/champions/viktor/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -5075,6 +6351,10 @@
         "벨코즈": {
           "wins": 124,
           "games": 215
+        },
+        "애니비아": {
+          "wins": 515,
+          "games": 927
         }
       }
     },
@@ -5083,6 +6363,7 @@
       "opponent": "직스",
       "champions": [
         "갈리오",
+        "럭스",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/ziggs/sr/mid?hl=ko-KR&region=KR",
@@ -5090,6 +6371,10 @@
         "갈리오": {
           "wins": 41,
           "games": 78
+        },
+        "럭스": {
+          "wins": 19,
+          "games": 35
         },
         "트위스티드 페이트": {
           "wins": 105,
@@ -5102,6 +6387,7 @@
       "opponent": "룰루",
       "champions": [
         "오리아나",
+        "조이",
         "카타리나"
       ],
       "source": "https://poro.gg/champions/lulu/sr/mid?hl=ko-KR&region=KR",
@@ -5109,6 +6395,10 @@
         "오리아나": {
           "wins": 8,
           "games": 10
+        },
+        "조이": {
+          "wins": 4,
+          "games": 4
         },
         "카타리나": {
           "wins": 5,
@@ -5121,7 +6411,8 @@
       "opponent": "다리우스",
       "champions": [
         "갈리오",
-        "리산드라"
+        "리산드라",
+        "사이온"
       ],
       "source": "https://poro.gg/champions/darius/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -5132,6 +6423,10 @@
         "리산드라": {
           "wins": 5,
           "games": 6
+        },
+        "사이온": {
+          "wins": 5,
+          "games": 6
         }
       }
     },
@@ -5140,7 +6435,8 @@
       "opponent": "제이스",
       "champions": [
         "럭스",
-        "리산드라"
+        "리산드라",
+        "아지르"
       ],
       "source": "https://poro.gg/champions/jayce/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -5151,6 +6447,10 @@
         "리산드라": {
           "wins": 77,
           "games": 128
+        },
+        "아지르": {
+          "wins": 52,
+          "games": 90
         }
       }
     },
@@ -5159,7 +6459,8 @@
       "opponent": "리산드라",
       "champions": [
         "럭스",
-        "아리"
+        "아리",
+        "케이틀린"
       ],
       "source": "https://poro.gg/champions/lissandra/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -5170,6 +6471,10 @@
         "아리": {
           "wins": 1124,
           "games": 2231
+        },
+        "케이틀린": {
+          "wins": 7,
+          "games": 9
         }
       }
     },
@@ -5178,7 +6483,8 @@
       "opponent": "다이애나",
       "champions": [
         "레넥톤",
-        "말파이트"
+        "말파이트",
+        "제이스"
       ],
       "source": "https://poro.gg/champions/diana/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -5189,6 +6495,10 @@
         "말파이트": {
           "wins": 38,
           "games": 70
+        },
+        "제이스": {
+          "wins": 49,
+          "games": 91
         }
       }
     },
@@ -5197,7 +6507,8 @@
       "opponent": "퀸",
       "champions": [
         "빅토르",
-        "요네"
+        "요네",
+        "제드"
       ],
       "source": "https://poro.gg/champions/quinn/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -5208,6 +6519,10 @@
         "요네": {
           "wins": 34,
           "games": 65
+        },
+        "제드": {
+          "wins": 28,
+          "games": 46
         }
       }
     },
@@ -5216,6 +6531,7 @@
       "opponent": "신드라",
       "champions": [
         "비에고",
+        "이렐리아",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/syndra/sr/mid?hl=ko-KR&region=KR",
@@ -5223,6 +6539,10 @@
         "비에고": {
           "wins": 30,
           "games": 54
+        },
+        "이렐리아": {
+          "wins": 404,
+          "games": 764
         },
         "트위스티드 페이트": {
           "wins": 1445,
@@ -5235,7 +6555,8 @@
       "opponent": "아우렐리온 솔",
       "champions": [
         "아리",
-        "요네"
+        "요네",
+        "제드"
       ],
       "source": "https://poro.gg/champions/aurelionsol/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -5246,6 +6567,10 @@
         "요네": {
           "wins": 216,
           "games": 360
+        },
+        "제드": {
+          "wins": 131,
+          "games": 248
         }
       }
     },
@@ -5254,6 +6579,7 @@
       "opponent": "조이",
       "champions": [
         "나피리",
+        "말파이트",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/zoe/sr/mid?hl=ko-KR&region=KR",
@@ -5261,6 +6587,10 @@
         "나피리": {
           "wins": 59,
           "games": 108
+        },
+        "말파이트": {
+          "wins": 29,
+          "games": 57
         },
         "트위스티드 페이트": {
           "wins": 740,
@@ -5272,11 +6602,16 @@
       "position": "M",
       "opponent": "카이사",
       "champions": [
+        "르블랑",
         "빅토르",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/kaisa/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "르블랑": {
+          "wins": 30,
+          "games": 50
+        },
         "빅토르": {
           "wins": 41,
           "games": 67
@@ -5292,7 +6627,8 @@
       "opponent": "세라핀",
       "champions": [
         "르블랑",
-        "아리"
+        "아리",
+        "아지르"
       ],
       "source": "https://poro.gg/champions/seraphine/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -5303,6 +6639,10 @@
         "아리": {
           "wins": 19,
           "games": 28
+        },
+        "아지르": {
+          "wins": 9,
+          "games": 12
         }
       }
     },
@@ -5310,11 +6650,16 @@
       "position": "M",
       "opponent": "야스오",
       "champions": [
+        "레넥톤",
         "세트",
         "잭스"
       ],
       "source": "https://poro.gg/champions/yasuo/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "레넥톤": {
+          "wins": 489,
+          "games": 842
+        },
         "세트": {
           "wins": 128,
           "games": 203
@@ -5330,7 +6675,8 @@
       "opponent": "벨코즈",
       "champions": [
         "아칼리",
-        "제드"
+        "제드",
+        "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/velkoz/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -5341,6 +6687,10 @@
         "제드": {
           "wins": 64,
           "games": 113
+        },
+        "트위스티드 페이트": {
+          "wins": 111,
+          "games": 198
         }
       }
     },
@@ -5349,6 +6699,7 @@
       "opponent": "탈리야",
       "champions": [
         "르블랑",
+        "아리",
         "제드"
       ],
       "source": "https://poro.gg/champions/taliyah/sr/mid?hl=ko-KR&region=KR",
@@ -5356,6 +6707,10 @@
         "르블랑": {
           "wins": 278,
           "games": 518
+        },
+        "아리": {
+          "wins": 763,
+          "games": 1459
         },
         "제드": {
           "wins": 327,
@@ -5368,7 +6723,8 @@
       "opponent": "아크샨",
       "champions": [
         "럭스",
-        "말파이트"
+        "말파이트",
+        "제이스"
       ],
       "source": "https://poro.gg/champions/akshan/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -5379,6 +6735,10 @@
         "말파이트": {
           "wins": 37,
           "games": 64
+        },
+        "제이스": {
+          "wins": 36,
+          "games": 67
         }
       }
     },
@@ -5387,6 +6747,7 @@
       "opponent": "진",
       "champions": [
         "다이애나",
+        "리산드라",
         "키아나"
       ],
       "source": "https://poro.gg/champions/jhin/sr/mid?hl=ko-KR&region=KR",
@@ -5394,6 +6755,10 @@
         "다이애나": {
           "wins": 14,
           "games": 19
+        },
+        "리산드라": {
+          "wins": 14,
+          "games": 20
         },
         "키아나": {
           "wins": 8,
@@ -5405,11 +6770,16 @@
       "position": "M",
       "opponent": "브라이어",
       "champions": [
+        "르블랑",
         "아리",
         "요네"
       ],
       "source": "https://poro.gg/champions/briar/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "르블랑": {
+          "wins": 44,
+          "games": 82
+        },
         "아리": {
           "wins": 71,
           "games": 128
@@ -5424,11 +6794,16 @@
       "position": "M",
       "opponent": "비에고",
       "champions": [
+        "아리",
         "요네",
         "카타리나"
       ],
       "source": "https://poro.gg/champions/viego/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "아리": {
+          "wins": 57,
+          "games": 106
+        },
         "요네": {
           "wins": 56,
           "games": 104
@@ -5444,7 +6819,8 @@
       "opponent": "루시안",
       "champions": [
         "아지르",
-        "이렐리아"
+        "이렐리아",
+        "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/lucian/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -5455,6 +6831,10 @@
         "이렐리아": {
           "wins": 38,
           "games": 60
+        },
+        "트위스티드 페이트": {
+          "wins": 90,
+          "games": 148
         }
       }
     },
@@ -5462,11 +6842,16 @@
       "position": "M",
       "opponent": "제드",
       "champions": [
+        "나서스",
         "말파이트",
         "하이머딩거"
       ],
       "source": "https://poro.gg/champions/zed/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "나서스": {
+          "wins": 111,
+          "games": 193
+        },
         "말파이트": {
           "wins": 694,
           "games": 1214
@@ -5481,11 +6866,16 @@
       "position": "M",
       "opponent": "클레드",
       "champions": [
+        "말파이트",
         "요네",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/kled/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "말파이트": {
+          "wins": 5,
+          "games": 7
+        },
         "요네": {
           "wins": 35,
           "games": 65
@@ -5500,11 +6890,16 @@
       "position": "M",
       "opponent": "에코",
       "champions": [
+        "럭스",
         "르블랑",
         "요네"
       ],
       "source": "https://poro.gg/champions/ekko/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "럭스": {
+          "wins": 106,
+          "games": 210
+        },
         "르블랑": {
           "wins": 290,
           "games": 562
@@ -5520,6 +6915,7 @@
       "opponent": "키아나",
       "champions": [
         "말파이트",
+        "이렐리아",
         "제이스"
       ],
       "source": "https://poro.gg/champions/qiyana/sr/mid?hl=ko-KR&region=KR",
@@ -5527,6 +6923,10 @@
         "말파이트": {
           "wins": 41,
           "games": 70
+        },
+        "이렐리아": {
+          "wins": 90,
+          "games": 168
         },
         "제이스": {
           "wins": 29,
@@ -5538,11 +6938,16 @@
       "position": "M",
       "opponent": "바이",
       "champions": [
+        "아칼리",
         "요네",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/vi/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "아칼리": {
+          "wins": 12,
+          "games": 19
+        },
         "요네": {
           "wins": 9,
           "games": 13
@@ -5558,6 +6963,7 @@
       "opponent": "아트록스",
       "champions": [
         "빅토르",
+        "아리",
         "야스오"
       ],
       "source": "https://poro.gg/champions/aatrox/sr/mid?hl=ko-KR&region=KR",
@@ -5565,6 +6971,10 @@
         "빅토르": {
           "wins": 54,
           "games": 97
+        },
+        "아리": {
+          "wins": 41,
+          "games": 75
         },
         "야스오": {
           "wins": 39,
@@ -5576,11 +6986,16 @@
       "position": "M",
       "opponent": "아지르",
       "champions": [
+        "갈리오",
         "르블랑",
         "아칼리"
       ],
       "source": "https://poro.gg/champions/azir/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "갈리오": {
+          "wins": 411,
+          "games": 767
+        },
         "르블랑": {
           "wins": 408,
           "games": 738
@@ -5596,6 +7011,7 @@
       "opponent": "쓰레쉬",
       "champions": [
         "세트",
+        "탈론",
         "피즈"
       ],
       "source": "https://poro.gg/champions/thresh/sr/mid?hl=ko-KR&region=KR",
@@ -5603,6 +7019,10 @@
         "세트": {
           "wins": 2,
           "games": 2
+        },
+        "탈론": {
+          "wins": 2,
+          "games": 3
         },
         "피즈": {
           "wins": 2,
@@ -5615,7 +7035,8 @@
       "opponent": "자야",
       "champions": [
         "다이애나",
-        "오리아나"
+        "오리아나",
+        "이즈리얼"
       ],
       "source": "https://poro.gg/champions/xayah/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -5626,6 +7047,10 @@
         "오리아나": {
           "wins": 3,
           "games": 3
+        },
+        "이즈리얼": {
+          "wins": 2,
+          "games": 2
         }
       }
     },
@@ -5633,11 +7058,16 @@
       "position": "M",
       "opponent": "사일러스",
       "champions": [
+        "애니",
         "클레드",
         "하이머딩거"
       ],
       "source": "https://poro.gg/champions/sylas/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "애니": {
+          "wins": 350,
+          "games": 575
+        },
         "클레드": {
           "wins": 46,
           "games": 67
@@ -5653,6 +7083,7 @@
       "opponent": "니코",
       "champions": [
         "르블랑",
+        "이즈리얼",
         "제드"
       ],
       "source": "https://poro.gg/champions/neeko/sr/mid?hl=ko-KR&region=KR",
@@ -5660,6 +7091,10 @@
         "르블랑": {
           "wins": 52,
           "games": 93
+        },
+        "이즈리얼": {
+          "wins": 31,
+          "games": 59
         },
         "제드": {
           "wins": 57,
@@ -5672,7 +7107,8 @@
       "opponent": "렐",
       "champions": [
         "로크",
-        "사일러스"
+        "사일러스",
+        "아리"
       ],
       "source": "https://poro.gg/champions/rell/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -5683,6 +7119,10 @@
         "사일러스": {
           "wins": 2,
           "games": 2
+        },
+        "아리": {
+          "wins": 2,
+          "games": 2
         }
       }
     },
@@ -5691,7 +7131,8 @@
       "opponent": "벡스",
       "champions": [
         "럭스",
-        "제드"
+        "제드",
+        "제이스"
       ],
       "source": "https://poro.gg/champions/vex/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -5702,6 +7143,10 @@
         "제드": {
           "wins": 454,
           "games": 869
+        },
+        "제이스": {
+          "wins": 59,
+          "games": 114
         }
       }
     },
@@ -5710,6 +7155,7 @@
       "opponent": "요네",
       "champions": [
         "벡스",
+        "브랜드",
         "하이머딩거"
       ],
       "source": "https://poro.gg/champions/yone/sr/mid?hl=ko-KR&region=KR",
@@ -5717,6 +7163,10 @@
         "벡스": {
           "wins": 742,
           "games": 1284
+        },
+        "브랜드": {
+          "wins": 80,
+          "games": 137
         },
         "하이머딩거": {
           "wins": 58,
@@ -5728,11 +7178,16 @@
       "position": "M",
       "opponent": "암베사",
       "champions": [
+        "아리",
         "아칼리",
         "제드"
       ],
       "source": "https://poro.gg/champions/ambessa/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "아리": {
+          "wins": 41,
+          "games": 80
+        },
         "아칼리": {
           "wins": 61,
           "games": 97
@@ -5748,6 +7203,7 @@
       "opponent": "멜",
       "champions": [
         "빅토르",
+        "아칼리",
         "제드"
       ],
       "source": "https://poro.gg/champions/mel/sr/mid?hl=ko-KR&region=KR",
@@ -5755,6 +7211,10 @@
         "빅토르": {
           "wins": 248,
           "games": 456
+        },
+        "아칼리": {
+          "wins": 173,
+          "games": 327
         },
         "제드": {
           "wins": 144,
@@ -5767,6 +7227,7 @@
       "opponent": "유나라",
       "champions": [
         "요네",
+        "이렐리아",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/yunara/sr/mid?hl=ko-KR&region=KR",
@@ -5774,6 +7235,10 @@
         "요네": {
           "wins": 7,
           "games": 10
+        },
+        "이렐리아": {
+          "wins": 3,
+          "games": 3
         },
         "트위스티드 페이트": {
           "wins": 6,
@@ -5786,6 +7251,7 @@
       "opponent": "로크",
       "champions": [
         "나피리",
+        "레넥톤",
         "세트"
       ],
       "source": "https://poro.gg/champions/locke/sr/mid?hl=ko-KR&region=KR",
@@ -5793,6 +7259,10 @@
         "나피리": {
           "wins": 89,
           "games": 156
+        },
+        "레넥톤": {
+          "wins": 38,
+          "games": 68
         },
         "세트": {
           "wins": 31,
@@ -5804,11 +7274,16 @@
       "position": "M",
       "opponent": "세트",
       "champions": [
+        "다이애나",
         "제드",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/sett/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "다이애나": {
+          "wins": 29,
+          "games": 56
+        },
         "제드": {
           "wins": 45,
           "games": 79
@@ -5824,7 +7299,8 @@
       "opponent": "릴리아",
       "champions": [
         "아리",
-        "요네"
+        "요네",
+        "카타리나"
       ],
       "source": "https://poro.gg/champions/lillia/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -5835,6 +7311,10 @@
         "요네": {
           "wins": 2,
           "games": 2
+        },
+        "카타리나": {
+          "wins": 2,
+          "games": 2
         }
       }
     },
@@ -5842,11 +7322,16 @@
       "position": "M",
       "opponent": "오로라",
       "champions": [
+        "르블랑",
         "아칼리",
         "제드"
       ],
       "source": "https://poro.gg/champions/aurora/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "르블랑": {
+          "wins": 315,
+          "games": 621
+        },
         "아칼리": {
           "wins": 399,
           "games": 772
@@ -5862,7 +7347,8 @@
       "opponent": "크산테",
       "champions": [
         "아칼리",
-        "요네"
+        "요네",
+        "제드"
       ],
       "source": "https://poro.gg/champions/ksante/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -5873,6 +7359,10 @@
         "요네": {
           "wins": 45,
           "games": 79
+        },
+        "제드": {
+          "wins": 44,
+          "games": 83
         }
       }
     },
@@ -5881,7 +7371,8 @@
       "opponent": "스몰더",
       "champions": [
         "르블랑",
-        "제드"
+        "제드",
+        "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/smolder/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -5892,6 +7383,10 @@
         "제드": {
           "wins": 32,
           "games": 52
+        },
+        "트위스티드 페이트": {
+          "wins": 66,
+          "games": 111
         }
       }
     },
@@ -5900,7 +7395,8 @@
       "opponent": "흐웨이",
       "champions": [
         "나피리",
-        "럭스"
+        "럭스",
+        "제이스"
       ],
       "source": "https://poro.gg/champions/hwei/sr/mid?hl=ko-KR&region=KR",
       "stats": {
@@ -5911,6 +7407,10 @@
         "럭스": {
           "wins": 138,
           "games": 263
+        },
+        "제이스": {
+          "wins": 56,
+          "games": 107
         }
       }
     },
@@ -5918,11 +7418,16 @@
       "position": "M",
       "opponent": "나피리",
       "champions": [
+        "다이애나",
         "신드라",
         "에코"
       ],
       "source": "https://poro.gg/champions/naafiri/sr/mid?hl=ko-KR&region=KR",
       "stats": {
+        "다이애나": {
+          "wins": 60,
+          "games": 107
+        },
         "신드라": {
           "wins": 108,
           "games": 192
@@ -5938,6 +7443,7 @@
       "opponent": "갈리오",
       "champions": [
         "스몰더",
+        "이즈리얼",
         "자야"
       ],
       "source": "https://poro.gg/champions/galio/sr/adc?hl=ko-KR&region=KR",
@@ -5945,6 +7451,10 @@
         "스몰더": {
           "wins": 4,
           "games": 4
+        },
+        "이즈리얼": {
+          "wins": 8,
+          "games": 11
         },
         "자야": {
           "wins": 4,
@@ -5956,11 +7466,16 @@
       "position": "B",
       "opponent": "트위스티드 페이트",
       "champions": [
+        "자야",
         "진",
         "카이사"
       ],
       "source": "https://poro.gg/champions/twistedfate/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "자야": {
+          "wins": 30,
+          "games": 58
+        },
         "진": {
           "wins": 60,
           "games": 89
@@ -5975,11 +7490,16 @@
       "position": "B",
       "opponent": "르블랑",
       "champions": [
+        "미스 포츈",
         "이즈리얼",
         "케이틀린"
       ],
       "source": "https://poro.gg/champions/leblanc/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "미스 포츈": {
+          "wins": 6,
+          "games": 8
+        },
         "이즈리얼": {
           "wins": 13,
           "games": 19
@@ -6013,11 +7533,16 @@
       "position": "B",
       "opponent": "시비르",
       "champions": [
+        "미스 포츈",
         "빅토르",
         "유나라"
       ],
       "source": "https://poro.gg/champions/sivir/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "미스 포츈": {
+          "wins": 658,
+          "games": 1274
+        },
         "빅토르": {
           "wins": 99,
           "games": 168
@@ -6033,6 +7558,7 @@
       "opponent": "티모",
       "champions": [
         "미스 포츈",
+        "비에고",
         "자야"
       ],
       "source": "https://poro.gg/champions/teemo/sr/adc?hl=ko-KR&region=KR",
@@ -6040,6 +7566,10 @@
         "미스 포츈": {
           "wins": 139,
           "games": 266
+        },
+        "비에고": {
+          "wins": 3,
+          "games": 3
         },
         "자야": {
           "wins": 190,
@@ -6051,11 +7581,16 @@
       "position": "B",
       "opponent": "트리스타나",
       "champions": [
+        "미스 포츈",
         "빅토르",
         "카이사"
       ],
       "source": "https://poro.gg/champions/tristana/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "미스 포츈": {
+          "wins": 563,
+          "games": 1113
+        },
         "빅토르": {
           "wins": 57,
           "games": 111
@@ -6071,7 +7606,8 @@
       "opponent": "미스 포츈",
       "champions": [
         "벨코즈",
-        "브랜드"
+        "브랜드",
+        "빅토르"
       ],
       "source": "https://poro.gg/champions/missfortune/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6082,6 +7618,10 @@
         "브랜드": {
           "wins": 34,
           "games": 52
+        },
+        "빅토르": {
+          "wins": 127,
+          "games": 225
         }
       }
     },
@@ -6090,7 +7630,8 @@
       "opponent": "애쉬",
       "champions": [
         "멜",
-        "스몰더"
+        "스몰더",
+        "야스오"
       ],
       "source": "https://poro.gg/champions/ashe/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6101,6 +7642,10 @@
         "스몰더": {
           "wins": 342,
           "games": 618
+        },
+        "야스오": {
+          "wins": 188,
+          "games": 341
         }
       }
     },
@@ -6109,7 +7654,8 @@
       "opponent": "잭스",
       "champions": [
         "빅토르",
-        "진"
+        "진",
+        "티모"
       ],
       "source": "https://poro.gg/champions/jax/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6120,6 +7666,10 @@
         "진": {
           "wins": 8,
           "games": 12
+        },
+        "티모": {
+          "wins": 2,
+          "games": 2
         }
       }
     },
@@ -6128,7 +7678,8 @@
       "opponent": "트위치",
       "champions": [
         "미스 포츈",
-        "빅토르"
+        "빅토르",
+        "카이사"
       ],
       "source": "https://poro.gg/champions/twitch/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6139,6 +7690,10 @@
         "빅토르": {
           "wins": 27,
           "games": 51
+        },
+        "카이사": {
+          "wins": 961,
+          "games": 1905
         }
       }
     },
@@ -6160,11 +7715,16 @@
       "position": "B",
       "opponent": "이렐리아",
       "champions": [
+        "아펠리오스",
         "이즈리얼",
         "카이사"
       ],
       "source": "https://poro.gg/champions/irelia/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "아펠리오스": {
+          "wins": 24,
+          "games": 30
+        },
         "이즈리얼": {
           "wins": 49,
           "games": 95
@@ -6180,7 +7740,8 @@
       "opponent": "코르키",
       "champions": [
         "유나라",
-        "자야"
+        "자야",
+        "케이틀린"
       ],
       "source": "https://poro.gg/champions/corki/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6191,6 +7752,10 @@
         "자야": {
           "wins": 1505,
           "games": 2889
+        },
+        "케이틀린": {
+          "wins": 1002,
+          "games": 1989
         }
       }
     },
@@ -6199,6 +7764,7 @@
       "opponent": "카르마",
       "champions": [
         "유나라",
+        "이즈리얼",
         "칼리스타"
       ],
       "source": "https://poro.gg/champions/karma/sr/adc?hl=ko-KR&region=KR",
@@ -6206,6 +7772,10 @@
         "유나라": {
           "wins": 3,
           "games": 3
+        },
+        "이즈리얼": {
+          "wins": 7,
+          "games": 11
         },
         "칼리스타": {
           "wins": 3,
@@ -6217,11 +7787,16 @@
       "position": "B",
       "opponent": "베이가",
       "champions": [
+        "럭스",
         "루시안",
         "미스 포츈"
       ],
       "source": "https://poro.gg/champions/veigar/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "럭스": {
+          "wins": 5,
+          "games": 6
+        },
         "루시안": {
           "wins": 57,
           "games": 109
@@ -6237,6 +7812,7 @@
       "opponent": "스웨인",
       "champions": [
         "갈리오",
+        "세라핀",
         "유나라"
       ],
       "source": "https://poro.gg/champions/swain/sr/adc?hl=ko-KR&region=KR",
@@ -6244,6 +7820,10 @@
         "갈리오": {
           "wins": 4,
           "games": 5
+        },
+        "세라핀": {
+          "wins": 7,
+          "games": 12
         },
         "유나라": {
           "wins": 159,
@@ -6256,6 +7836,7 @@
       "opponent": "케이틀린",
       "champions": [
         "베이가",
+        "제드",
         "제라스"
       ],
       "source": "https://poro.gg/champions/caitlyn/sr/adc?hl=ko-KR&region=KR",
@@ -6263,6 +7844,10 @@
         "베이가": {
           "wins": 90,
           "games": 155
+        },
+        "제드": {
+          "wins": 39,
+          "games": 69
         },
         "제라스": {
           "wins": 254,
@@ -6275,6 +7860,7 @@
       "opponent": "블리츠크랭크",
       "champions": [
         "베인",
+        "진",
         "카이사"
       ],
       "source": "https://poro.gg/champions/blitzcrank/sr/adc?hl=ko-KR&region=KR",
@@ -6282,6 +7868,10 @@
         "베인": {
           "wins": 2,
           "games": 2
+        },
+        "진": {
+          "wins": 3,
+          "games": 5
         },
         "카이사": {
           "wins": 2,
@@ -6294,6 +7884,7 @@
       "opponent": "말파이트",
       "champions": [
         "자야",
+        "카이사",
         "케이틀린"
       ],
       "source": "https://poro.gg/champions/malphite/sr/adc?hl=ko-KR&region=KR",
@@ -6301,6 +7892,10 @@
         "자야": {
           "wins": 3,
           "games": 3
+        },
+        "카이사": {
+          "wins": 3,
+          "games": 5
         },
         "케이틀린": {
           "wins": 3,
@@ -6312,11 +7907,16 @@
       "position": "B",
       "opponent": "카타리나",
       "champions": [
+        "요네",
         "자야",
         "카이사"
       ],
       "source": "https://poro.gg/champions/katarina/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "요네": {
+          "wins": 6,
+          "games": 8
+        },
         "자야": {
           "wins": 99,
           "games": 177
@@ -6345,11 +7945,16 @@
       "position": "B",
       "opponent": "자르반 4세",
       "champions": [
+        "미스 포츈",
         "유나라",
         "코르키"
       ],
       "source": "https://poro.gg/champions/jarvaniv/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "미스 포츈": {
+          "wins": 8,
+          "games": 13
+        },
         "유나라": {
           "wins": 6,
           "games": 8
@@ -6365,6 +7970,7 @@
       "opponent": "오공",
       "champions": [
         "미스 포츈",
+        "이즈리얼",
         "칼리스타"
       ],
       "source": "https://poro.gg/champions/monkeyking/sr/adc?hl=ko-KR&region=KR",
@@ -6372,6 +7978,10 @@
         "미스 포츈": {
           "wins": 3,
           "games": 3
+        },
+        "이즈리얼": {
+          "wins": 5,
+          "games": 8
         },
         "칼리스타": {
           "wins": 3,
@@ -6384,7 +7994,8 @@
       "opponent": "브랜드",
       "champions": [
         "루시안",
-        "자야"
+        "자야",
+        "진"
       ],
       "source": "https://poro.gg/champions/brand/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6395,6 +8006,10 @@
         "자야": {
           "wins": 41,
           "games": 69
+        },
+        "진": {
+          "wins": 100,
+          "games": 186
         }
       }
     },
@@ -6402,11 +8017,16 @@
       "position": "B",
       "opponent": "리 신",
       "champions": [
+        "이즈리얼",
         "진",
         "카이사"
       ],
       "source": "https://poro.gg/champions/leesin/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "이즈리얼": {
+          "wins": 10,
+          "games": 15
+        },
         "진": {
           "wins": 14,
           "games": 17
@@ -6421,11 +8041,16 @@
       "position": "B",
       "opponent": "베인",
       "champions": [
+        "미스 포츈",
         "빅토르",
         "자야"
       ],
       "source": "https://poro.gg/champions/vayne/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "미스 포츈": {
+          "wins": 279,
+          "games": 505
+        },
         "빅토르": {
           "wins": 30,
           "games": 51
@@ -6440,11 +8065,16 @@
       "position": "B",
       "opponent": "카시오페아",
       "champions": [
+        "미스 포츈",
         "유나라",
         "케이틀린"
       ],
       "source": "https://poro.gg/champions/cassiopeia/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "미스 포츈": {
+          "wins": 77,
+          "games": 143
+        },
         "유나라": {
           "wins": 106,
           "games": 192
@@ -6459,11 +8089,16 @@
       "position": "B",
       "opponent": "하이머딩거",
       "champions": [
+        "루시안",
         "애쉬",
         "진"
       ],
       "source": "https://poro.gg/champions/heimerdinger/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "루시안": {
+          "wins": 15,
+          "games": 27
+        },
         "애쉬": {
           "wins": 17,
           "games": 30
@@ -6479,7 +8114,8 @@
       "opponent": "이즈리얼",
       "champions": [
         "럭스",
-        "베이가"
+        "베이가",
+        "하이머딩거"
       ],
       "source": "https://poro.gg/champions/ezreal/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6490,6 +8126,10 @@
         "베이가": {
           "wins": 206,
           "games": 344
+        },
+        "하이머딩거": {
+          "wins": 58,
+          "games": 98
         }
       }
     },
@@ -6498,7 +8138,8 @@
       "opponent": "아칼리",
       "champions": [
         "이즈리얼",
-        "진"
+        "진",
+        "카이사"
       ],
       "source": "https://poro.gg/champions/akali/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6509,6 +8150,10 @@
         "진": {
           "wins": 15,
           "games": 21
+        },
+        "카이사": {
+          "wins": 21,
+          "games": 31
         }
       }
     },
@@ -6516,11 +8161,16 @@
       "position": "B",
       "opponent": "레오나",
       "champions": [
+        "자야",
         "진",
         "케이틀린"
       ],
       "source": "https://poro.gg/champions/leona/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "자야": {
+          "wins": 10,
+          "games": 13
+        },
         "진": {
           "wins": 14,
           "games": 17
@@ -6536,7 +8186,8 @@
       "opponent": "코그모",
       "champions": [
         "미스 포츈",
-        "애쉬"
+        "애쉬",
+        "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/kogmaw/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6547,6 +8198,10 @@
         "애쉬": {
           "wins": 186,
           "games": 371
+        },
+        "트위스티드 페이트": {
+          "wins": 4,
+          "games": 6
         }
       }
     },
@@ -6554,11 +8209,16 @@
       "position": "B",
       "opponent": "럭스",
       "champions": [
+        "베인",
         "야스오",
         "케이틀린"
       ],
       "source": "https://poro.gg/champions/lux/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "베인": {
+          "wins": 5,
+          "games": 7
+        },
         "야스오": {
           "wins": 13,
           "games": 17
@@ -6574,7 +8234,8 @@
       "opponent": "제라스",
       "champions": [
         "루시안",
-        "자야"
+        "자야",
+        "카이사"
       ],
       "source": "https://poro.gg/champions/xerath/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6585,6 +8246,10 @@
         "자야": {
           "wins": 173,
           "games": 332
+        },
+        "카이사": {
+          "wins": 405,
+          "games": 796
         }
       }
     },
@@ -6593,7 +8258,8 @@
       "opponent": "아리",
       "champions": [
         "미스 포츈",
-        "제리"
+        "제리",
+        "진"
       ],
       "source": "https://poro.gg/champions/ahri/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6604,6 +8270,10 @@
         "제리": {
           "wins": 4,
           "games": 5
+        },
+        "진": {
+          "wins": 16,
+          "games": 27
         }
       }
     },
@@ -6612,7 +8282,8 @@
       "opponent": "바루스",
       "champions": [
         "미스 포츈",
-        "자야"
+        "자야",
+        "진"
       ],
       "source": "https://poro.gg/champions/varus/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6623,6 +8294,10 @@
         "자야": {
           "wins": 668,
           "games": 1251
+        },
+        "진": {
+          "wins": 1676,
+          "games": 3181
         }
       }
     },
@@ -6631,7 +8306,8 @@
       "opponent": "노틸러스",
       "champions": [
         "루시안",
-        "진"
+        "진",
+        "케이틀린"
       ],
       "source": "https://poro.gg/champions/nautilus/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6642,6 +8318,10 @@
         "진": {
           "wins": 3,
           "games": 3
+        },
+        "케이틀린": {
+          "wins": 3,
+          "games": 3
         }
       }
     },
@@ -6650,7 +8330,8 @@
       "opponent": "빅토르",
       "champions": [
         "스몰더",
-        "야스오"
+        "야스오",
+        "칼리스타"
       ],
       "source": "https://poro.gg/champions/viktor/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6661,6 +8342,10 @@
         "야스오": {
           "wins": 52,
           "games": 90
+        },
+        "칼리스타": {
+          "wins": 79,
+          "games": 147
         }
       }
     },
@@ -6669,6 +8354,7 @@
       "opponent": "직스",
       "champions": [
         "빅토르",
+        "진",
         "카이사"
       ],
       "source": "https://poro.gg/champions/ziggs/sr/adc?hl=ko-KR&region=KR",
@@ -6676,6 +8362,10 @@
         "빅토르": {
           "wins": 104,
           "games": 195
+        },
+        "진": {
+          "wins": 1321,
+          "games": 2526
         },
         "카이사": {
           "wins": 1066,
@@ -6688,11 +8378,16 @@
       "opponent": "룰루",
       "champions": [
         "아펠리오스",
+        "자야",
         "카이사"
       ],
       "source": "https://poro.gg/champions/lulu/sr/adc?hl=ko-KR&region=KR",
       "stats": {
         "아펠리오스": {
+          "wins": 2,
+          "games": 2
+        },
+        "자야": {
           "wins": 2,
           "games": 2
         },
@@ -6707,6 +8402,7 @@
       "opponent": "드레이븐",
       "champions": [
         "빅토르",
+        "유나라",
         "자야"
       ],
       "source": "https://poro.gg/champions/draven/sr/adc?hl=ko-KR&region=KR",
@@ -6714,6 +8410,10 @@
         "빅토르": {
           "wins": 47,
           "games": 78
+        },
+        "유나라": {
+          "wins": 298,
+          "games": 576
         },
         "자야": {
           "wins": 355,
@@ -6726,11 +8426,16 @@
       "opponent": "다리우스",
       "champions": [
         "드레이븐",
+        "바루스",
         "자야"
       ],
       "source": "https://poro.gg/champions/darius/sr/adc?hl=ko-KR&region=KR",
       "stats": {
         "드레이븐": {
+          "wins": 2,
+          "games": 2
+        },
+        "바루스": {
           "wins": 2,
           "games": 2
         },
@@ -6745,7 +8450,8 @@
       "opponent": "제이스",
       "champions": [
         "카이사",
-        "코르키"
+        "코르키",
+        "트위치"
       ],
       "source": "https://poro.gg/champions/jayce/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6756,6 +8462,10 @@
         "코르키": {
           "wins": 11,
           "games": 13
+        },
+        "트위치": {
+          "wins": 5,
+          "games": 5
         }
       }
     },
@@ -6764,6 +8474,7 @@
       "opponent": "아우렐리온 솔",
       "champions": [
         "자야",
+        "제이스",
         "카이사"
       ],
       "source": "https://poro.gg/champions/aurelionsol/sr/adc?hl=ko-KR&region=KR",
@@ -6771,6 +8482,10 @@
         "자야": {
           "wins": 51,
           "games": 100
+        },
+        "제이스": {
+          "wins": 2,
+          "games": 3
         },
         "카이사": {
           "wins": 116,
@@ -6782,11 +8497,16 @@
       "position": "B",
       "opponent": "카이사",
       "champions": [
+        "브랜드",
         "스웨인",
         "하이머딩거"
       ],
       "source": "https://poro.gg/champions/kaisa/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "브랜드": {
+          "wins": 82,
+          "games": 142
+        },
         "스웨인": {
           "wins": 603,
           "games": 1019
@@ -6802,6 +8522,7 @@
       "opponent": "세라핀",
       "champions": [
         "진",
+        "징크스",
         "케이틀린"
       ],
       "source": "https://poro.gg/champions/seraphine/sr/adc?hl=ko-KR&region=KR",
@@ -6809,6 +8530,10 @@
         "진": {
           "wins": 106,
           "games": 197
+        },
+        "징크스": {
+          "wins": 29,
+          "games": 54
         },
         "케이틀린": {
           "wins": 47,
@@ -6821,7 +8546,8 @@
       "opponent": "야스오",
       "champions": [
         "요네",
-        "유나라"
+        "유나라",
+        "자야"
       ],
       "source": "https://poro.gg/champions/yasuo/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6832,6 +8558,10 @@
         "유나라": {
           "wins": 244,
           "games": 445
+        },
+        "자야": {
+          "wins": 396,
+          "games": 728
         }
       }
     },
@@ -6840,7 +8570,8 @@
       "opponent": "벨코즈",
       "champions": [
         "루시안",
-        "비에고"
+        "비에고",
+        "빅토르"
       ],
       "source": "https://poro.gg/champions/velkoz/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6851,6 +8582,10 @@
         "비에고": {
           "wins": 2,
           "games": 3
+        },
+        "빅토르": {
+          "wins": 11,
+          "games": 21
         }
       }
     },
@@ -6858,11 +8593,16 @@
       "position": "B",
       "opponent": "탈리야",
       "champions": [
+        "빅토르",
         "이즈리얼",
         "카이사"
       ],
       "source": "https://poro.gg/champions/taliyah/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "빅토르": {
+          "wins": 35,
+          "games": 65
+        },
         "이즈리얼": {
           "wins": 375,
           "games": 707
@@ -6897,7 +8637,8 @@
       "opponent": "진",
       "champions": [
         "세나",
-        "아우렐리온 솔"
+        "아우렐리온 솔",
+        "요네"
       ],
       "source": "https://poro.gg/champions/jhin/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6908,6 +8649,10 @@
         "아우렐리온 솔": {
           "wins": 168,
           "games": 288
+        },
+        "요네": {
+          "wins": 158,
+          "games": 279
         }
       }
     },
@@ -6915,11 +8660,16 @@
       "position": "B",
       "opponent": "제리",
       "champions": [
+        "비에고",
         "자르반 4세",
         "제드"
       ],
       "source": "https://poro.gg/champions/zeri/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "비에고": {
+          "wins": 9,
+          "games": 16
+        },
         "자르반 4세": {
           "wins": 2,
           "games": 2
@@ -6935,6 +8685,7 @@
       "opponent": "징크스",
       "champions": [
         "미스 포츈",
+        "애쉬",
         "요네"
       ],
       "source": "https://poro.gg/champions/jinx/sr/adc?hl=ko-KR&region=KR",
@@ -6942,6 +8693,10 @@
         "미스 포츈": {
           "wins": 1193,
           "games": 2230
+        },
+        "애쉬": {
+          "wins": 980,
+          "games": 1861
         },
         "요네": {
           "wins": 29,
@@ -6954,7 +8709,8 @@
       "opponent": "비에고",
       "champions": [
         "이즈리얼",
-        "카이사"
+        "카이사",
+        "칼리스타"
       ],
       "source": "https://poro.gg/champions/viego/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6965,6 +8721,10 @@
         "카이사": {
           "wins": 44,
           "games": 78
+        },
+        "칼리스타": {
+          "wins": 8,
+          "games": 10
         }
       }
     },
@@ -6973,7 +8733,8 @@
       "opponent": "세나",
       "champions": [
         "미스 포츈",
-        "유나라"
+        "유나라",
+        "자야"
       ],
       "source": "https://poro.gg/champions/senna/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -6984,6 +8745,10 @@
         "유나라": {
           "wins": 34,
           "games": 64
+        },
+        "자야": {
+          "wins": 45,
+          "games": 88
         }
       }
     },
@@ -6991,11 +8756,16 @@
       "position": "B",
       "opponent": "루시안",
       "champions": [
+        "아우렐리온 솔",
         "카타리나",
         "코그모"
       ],
       "source": "https://poro.gg/champions/lucian/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "아우렐리온 솔": {
+          "wins": 45,
+          "games": 83
+        },
         "카타리나": {
           "wins": 81,
           "games": 142
@@ -7011,7 +8781,8 @@
       "opponent": "제드",
       "champions": [
         "스몰더",
-        "자야"
+        "자야",
+        "카타리나"
       ],
       "source": "https://poro.gg/champions/zed/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -7022,6 +8793,10 @@
         "자야": {
           "wins": 43,
           "games": 73
+        },
+        "카타리나": {
+          "wins": 3,
+          "games": 3
         }
       }
     },
@@ -7030,7 +8805,8 @@
       "opponent": "바이",
       "champions": [
         "베이가",
-        "제리"
+        "제리",
+        "카이사"
       ],
       "source": "https://poro.gg/champions/vi/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -7041,6 +8817,10 @@
         "제리": {
           "wins": 2,
           "games": 2
+        },
+        "카이사": {
+          "wins": 2,
+          "games": 3
         }
       }
     },
@@ -7048,11 +8828,16 @@
       "position": "B",
       "opponent": "아트록스",
       "champions": [
+        "빅토르",
         "자야",
         "카이사"
       ],
       "source": "https://poro.gg/champions/aatrox/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "빅토르": {
+          "wins": 4,
+          "games": 4
+        },
         "자야": {
           "wins": 6,
           "games": 7
@@ -7067,11 +8852,16 @@
       "position": "B",
       "opponent": "사미라",
       "champions": [
+        "미스 포츈",
         "빅토르",
         "자야"
       ],
       "source": "https://poro.gg/champions/samira/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "미스 포츈": {
+          "wins": 454,
+          "games": 878
+        },
         "빅토르": {
           "wins": 52,
           "games": 95
@@ -7106,6 +8896,7 @@
       "opponent": "칼리스타",
       "champions": [
         "미스 포츈",
+        "유나라",
         "자야"
       ],
       "source": "https://poro.gg/champions/kalista/sr/adc?hl=ko-KR&region=KR",
@@ -7113,6 +8904,10 @@
         "미스 포츈": {
           "wins": 704,
           "games": 1313
+        },
+        "유나라": {
+          "wins": 760,
+          "games": 1486
         },
         "자야": {
           "wins": 995,
@@ -7124,11 +8919,16 @@
       "position": "B",
       "opponent": "자야",
       "champions": [
+        "베이가",
         "세라핀",
         "스웨인"
       ],
       "source": "https://poro.gg/champions/xayah/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "베이가": {
+          "wins": 91,
+          "games": 168
+        },
         "세라핀": {
           "wins": 46,
           "games": 82
@@ -7144,7 +8944,8 @@
       "opponent": "사일러스",
       "champions": [
         "이즈리얼",
-        "진"
+        "진",
+        "카이사"
       ],
       "source": "https://poro.gg/champions/sylas/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -7155,6 +8956,10 @@
         "진": {
           "wins": 51,
           "games": 78
+        },
+        "카이사": {
+          "wins": 40,
+          "games": 72
         }
       }
     },
@@ -7163,7 +8968,8 @@
       "opponent": "아펠리오스",
       "champions": [
         "빅토르",
-        "요네"
+        "요네",
+        "자야"
       ],
       "source": "https://poro.gg/champions/aphelios/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -7174,6 +8980,10 @@
         "요네": {
           "wins": 35,
           "games": 58
+        },
+        "자야": {
+          "wins": 1515,
+          "games": 2983
         }
       }
     },
@@ -7196,7 +9006,8 @@
       "opponent": "요네",
       "champions": [
         "유나라",
-        "카이사"
+        "카이사",
+        "코르키"
       ],
       "source": "https://poro.gg/champions/yone/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -7207,6 +9018,10 @@
         "카이사": {
           "wins": 137,
           "games": 262
+        },
+        "코르키": {
+          "wins": 33,
+          "games": 65
         }
       }
     },
@@ -7215,7 +9030,8 @@
       "opponent": "멜",
       "champions": [
         "자야",
-        "진"
+        "진",
+        "카이사"
       ],
       "source": "https://poro.gg/champions/mel/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -7226,6 +9042,10 @@
         "진": {
           "wins": 225,
           "games": 415
+        },
+        "카이사": {
+          "wins": 161,
+          "games": 308
         }
       }
     },
@@ -7234,7 +9054,8 @@
       "opponent": "유나라",
       "champions": [
         "베이가",
-        "아우렐리온 솔"
+        "아우렐리온 솔",
+        "트위치"
       ],
       "source": "https://poro.gg/champions/yunara/sr/adc?hl=ko-KR&region=KR",
       "stats": {
@@ -7245,6 +9066,10 @@
         "아우렐리온 솔": {
           "wins": 62,
           "games": 101
+        },
+        "트위치": {
+          "wins": 439,
+          "games": 778
         }
       }
     },
@@ -7253,6 +9078,7 @@
       "opponent": "세트",
       "champions": [
         "이즈리얼",
+        "자야",
         "카이사"
       ],
       "source": "https://poro.gg/champions/sett/sr/adc?hl=ko-KR&region=KR",
@@ -7260,6 +9086,10 @@
         "이즈리얼": {
           "wins": 16,
           "games": 24
+        },
+        "자야": {
+          "wins": 10,
+          "games": 15
         },
         "카이사": {
           "wins": 16,
@@ -7271,11 +9101,16 @@
       "position": "B",
       "opponent": "닐라",
       "champions": [
+        "루시안",
         "애쉬",
         "자야"
       ],
       "source": "https://poro.gg/champions/nilah/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "루시안": {
+          "wins": 77,
+          "games": 153
+        },
         "애쉬": {
           "wins": 48,
           "games": 83
@@ -7291,6 +9126,7 @@
       "opponent": "크산테",
       "champions": [
         "진",
+        "코르키",
         "흐웨이"
       ],
       "source": "https://poro.gg/champions/ksante/sr/adc?hl=ko-KR&region=KR",
@@ -7298,6 +9134,10 @@
         "진": {
           "wins": 8,
           "games": 10
+        },
+        "코르키": {
+          "wins": 2,
+          "games": 2
         },
         "흐웨이": {
           "wins": 2,
@@ -7309,11 +9149,16 @@
       "position": "B",
       "opponent": "스몰더",
       "champions": [
+        "바이",
         "유나라",
         "자야"
       ],
       "source": "https://poro.gg/champions/smolder/sr/adc?hl=ko-KR&region=KR",
       "stats": {
+        "바이": {
+          "wins": 2,
+          "games": 2
+        },
         "유나라": {
           "wins": 491,
           "games": 972
@@ -7329,6 +9174,7 @@
       "opponent": "흐웨이",
       "champions": [
         "루시안",
+        "비에고",
         "케이틀린"
       ],
       "source": "https://poro.gg/champions/hwei/sr/adc?hl=ko-KR&region=KR",
@@ -7336,6 +9182,10 @@
         "루시안": {
           "wins": 72,
           "games": 143
+        },
+        "비에고": {
+          "wins": 2,
+          "games": 2
         },
         "케이틀린": {
           "wins": 93,
@@ -7348,6 +9198,7 @@
       "opponent": "나피리",
       "champions": [
         "베인",
+        "자야",
         "제리"
       ],
       "source": "https://poro.gg/champions/naafiri/sr/adc?hl=ko-KR&region=KR",
@@ -7355,6 +9206,10 @@
         "베인": {
           "wins": 3,
           "games": 3
+        },
+        "자야": {
+          "wins": 5,
+          "games": 7
         },
         "제리": {
           "wins": 4,
@@ -7367,7 +9222,8 @@
       "opponent": "애니",
       "champions": [
         "룰루",
-        "블리츠크랭크"
+        "블리츠크랭크",
+        "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/annie/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -7378,6 +9234,10 @@
         "블리츠크랭크": {
           "wins": 51,
           "games": 84
+        },
+        "트위스티드 페이트": {
+          "wins": 5,
+          "games": 5
         }
       }
     },
@@ -7386,7 +9246,8 @@
       "opponent": "갈리오",
       "champions": [
         "렐",
-        "질리언"
+        "질리언",
+        "티모"
       ],
       "source": "https://poro.gg/champions/galio/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -7397,6 +9258,10 @@
         "질리언": {
           "wins": 69,
           "games": 111
+        },
+        "티모": {
+          "wins": 32,
+          "games": 58
         }
       }
     },
@@ -7405,7 +9270,8 @@
       "opponent": "트위스티드 페이트",
       "champions": [
         "라칸",
-        "레오나"
+        "레오나",
+        "바드"
       ],
       "source": "https://poro.gg/champions/twistedfate/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -7416,6 +9282,10 @@
         "레오나": {
           "wins": 94,
           "games": 165
+        },
+        "바드": {
+          "wins": 71,
+          "games": 128
         }
       }
     },
@@ -7423,11 +9293,16 @@
       "position": "S",
       "opponent": "르블랑",
       "champions": [
+        "밀리오",
         "뽀삐",
         "질리언"
       ],
       "source": "https://poro.gg/champions/leblanc/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "밀리오": {
+          "wins": 75,
+          "games": 133
+        },
         "뽀삐": {
           "wins": 72,
           "games": 119
@@ -7442,11 +9317,16 @@
       "position": "S",
       "opponent": "피들스틱",
       "champions": [
+        "렐",
         "세라핀",
         "쓰레쉬"
       ],
       "source": "https://poro.gg/champions/fiddlesticks/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "렐": {
+          "wins": 35,
+          "games": 65
+        },
         "세라핀": {
           "wins": 74,
           "games": 128
@@ -7462,6 +9342,7 @@
       "opponent": "알리스타",
       "champions": [
         "애니",
+        "애니비아",
         "질리언"
       ],
       "source": "https://poro.gg/champions/alistar/sr/sup?hl=ko-KR&region=KR",
@@ -7469,6 +9350,10 @@
         "애니": {
           "wins": 51,
           "games": 83
+        },
+        "애니비아": {
+          "wins": 98,
+          "games": 176
         },
         "질리언": {
           "wins": 246,
@@ -7481,7 +9366,8 @@
       "opponent": "사이온",
       "champions": [
         "노틸러스",
-        "럭스"
+        "럭스",
+        "레오나"
       ],
       "source": "https://poro.gg/champions/sion/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -7492,6 +9378,10 @@
         "럭스": {
           "wins": 42,
           "games": 72
+        },
+        "레오나": {
+          "wins": 58,
+          "games": 106
         }
       }
     },
@@ -7499,11 +9389,16 @@
       "position": "S",
       "opponent": "소라카",
       "champions": [
+        "갈리오",
         "렐",
         "자르반 4세"
       ],
       "source": "https://poro.gg/champions/soraka/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "갈리오": {
+          "wins": 85,
+          "games": 161
+        },
         "렐": {
           "wins": 174,
           "games": 311
@@ -7519,7 +9414,8 @@
       "opponent": "티모",
       "champions": [
         "레오나",
-        "렐"
+        "렐",
+        "세라핀"
       ],
       "source": "https://poro.gg/champions/teemo/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -7530,6 +9426,10 @@
         "렐": {
           "wins": 48,
           "games": 80
+        },
+        "세라핀": {
+          "wins": 112,
+          "games": 200
         }
       }
     },
@@ -7538,7 +9438,8 @@
       "opponent": "워윅",
       "champions": [
         "노틸러스",
-        "카르마"
+        "카르마",
+        "파이크"
       ],
       "source": "https://poro.gg/champions/warwick/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -7549,6 +9450,10 @@
         "카르마": {
           "wins": 7,
           "games": 9
+        },
+        "파이크": {
+          "wins": 6,
+          "games": 9
         }
       }
     },
@@ -7557,7 +9462,8 @@
       "opponent": "누누와 윌럼프",
       "champions": [
         "노틸러스",
-        "룰루"
+        "룰루",
+        "쓰레쉬"
       ],
       "source": "https://poro.gg/champions/nunu/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -7568,6 +9474,10 @@
         "룰루": {
           "wins": 60,
           "games": 107
+        },
+        "쓰레쉬": {
+          "wins": 43,
+          "games": 78
         }
       }
     },
@@ -7576,6 +9486,7 @@
       "opponent": "미스 포츈",
       "champions": [
         "레오나",
+        "브라움",
         "블리츠크랭크"
       ],
       "source": "https://poro.gg/champions/missfortune/sr/sup?hl=ko-KR&region=KR",
@@ -7583,6 +9494,10 @@
         "레오나": {
           "wins": 98,
           "games": 156
+        },
+        "브라움": {
+          "wins": 42,
+          "games": 66
         },
         "블리츠크랭크": {
           "wins": 125,
@@ -7594,11 +9509,16 @@
       "position": "S",
       "opponent": "애쉬",
       "champions": [
+        "노틸러스",
         "렐",
         "브라움"
       ],
       "source": "https://poro.gg/champions/ashe/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "노틸러스": {
+          "wins": 170,
+          "games": 285
+        },
         "렐": {
           "wins": 50,
           "games": 77
@@ -7614,6 +9534,7 @@
       "opponent": "잭스",
       "champions": [
         "블리츠크랭크",
+        "알리스타",
         "카르마"
       ],
       "source": "https://poro.gg/champions/jax/sr/sup?hl=ko-KR&region=KR",
@@ -7621,6 +9542,10 @@
         "블리츠크랭크": {
           "wins": 57,
           "games": 97
+        },
+        "알리스타": {
+          "wins": 45,
+          "games": 78
         },
         "카르마": {
           "wins": 31,
@@ -7632,11 +9557,16 @@
       "position": "S",
       "opponent": "모르가나",
       "champions": [
+        "럭스",
         "르블랑",
         "자르반 4세"
       ],
       "source": "https://poro.gg/champions/morgana/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "럭스": {
+          "wins": 757,
+          "games": 1420
+        },
         "르블랑": {
           "wins": 76,
           "games": 138
@@ -7651,11 +9581,16 @@
       "position": "S",
       "opponent": "질리언",
       "champions": [
+        "노틸러스",
         "렐",
         "사일러스"
       ],
       "source": "https://poro.gg/champions/zilean/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "노틸러스": {
+          "wins": 525,
+          "games": 1029
+        },
         "렐": {
           "wins": 134,
           "games": 260
@@ -7671,7 +9606,8 @@
       "opponent": "신지드",
       "champions": [
         "노틸러스",
-        "레오나"
+        "레오나",
+        "블리츠크랭크"
       ],
       "source": "https://poro.gg/champions/singed/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -7682,6 +9618,10 @@
         "레오나": {
           "wins": 46,
           "games": 64
+        },
+        "블리츠크랭크": {
+          "wins": 29,
+          "games": 51
         }
       }
     },
@@ -7689,11 +9629,16 @@
       "position": "S",
       "opponent": "트위치",
       "champions": [
+        "룰루",
         "블리츠크랭크",
         "알리스타"
       ],
       "source": "https://poro.gg/champions/twitch/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "룰루": {
+          "wins": 80,
+          "games": 140
+        },
         "블리츠크랭크": {
           "wins": 76,
           "games": 110
@@ -7709,7 +9654,8 @@
       "opponent": "아무무",
       "champions": [
         "갈리오",
-        "렐"
+        "렐",
+        "쓰레쉬"
       ],
       "source": "https://poro.gg/champions/amumu/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -7720,6 +9666,10 @@
         "렐": {
           "wins": 51,
           "games": 92
+        },
+        "쓰레쉬": {
+          "wins": 153,
+          "games": 289
         }
       }
     },
@@ -7728,6 +9678,7 @@
       "opponent": "람머스",
       "champions": [
         "룰루",
+        "블리츠크랭크",
         "알리스타"
       ],
       "source": "https://poro.gg/champions/rammus/sr/sup?hl=ko-KR&region=KR",
@@ -7735,6 +9686,10 @@
         "룰루": {
           "wins": 36,
           "games": 64
+        },
+        "블리츠크랭크": {
+          "wins": 31,
+          "games": 60
         },
         "알리스타": {
           "wins": 30,
@@ -7746,11 +9701,16 @@
       "position": "S",
       "opponent": "애니비아",
       "champions": [
+        "노틸러스",
         "럭스",
         "블리츠크랭크"
       ],
       "source": "https://poro.gg/champions/anivia/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "노틸러스": {
+          "wins": 162,
+          "games": 307
+        },
         "럭스": {
           "wins": 104,
           "games": 178
@@ -7766,7 +9726,8 @@
       "opponent": "샤코",
       "champions": [
         "갈리오",
-        "렐"
+        "렐",
+        "사일러스"
       ],
       "source": "https://poro.gg/champions/shaco/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -7777,6 +9738,10 @@
         "렐": {
           "wins": 105,
           "games": 182
+        },
+        "사일러스": {
+          "wins": 68,
+          "games": 118
         }
       }
     },
@@ -7785,6 +9750,7 @@
       "opponent": "소나",
       "champions": [
         "렐",
+        "블리츠크랭크",
         "알리스타"
       ],
       "source": "https://poro.gg/champions/sona/sr/sup?hl=ko-KR&region=KR",
@@ -7792,6 +9758,10 @@
         "렐": {
           "wins": 116,
           "games": 182
+        },
+        "블리츠크랭크": {
+          "wins": 257,
+          "games": 485
         },
         "알리스타": {
           "wins": 173,
@@ -7803,11 +9773,16 @@
       "position": "S",
       "opponent": "이렐리아",
       "champions": [
+        "노틸러스",
         "카르마",
         "파이크"
       ],
       "source": "https://poro.gg/champions/irelia/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "노틸러스": {
+          "wins": 4,
+          "games": 5
+        },
         "카르마": {
           "wins": 5,
           "games": 6
@@ -7823,7 +9798,8 @@
       "opponent": "잔나",
       "champions": [
         "블리츠크랭크",
-        "쓰레쉬"
+        "쓰레쉬",
+        "아리"
       ],
       "source": "https://poro.gg/champions/janna/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -7834,6 +9810,10 @@
         "쓰레쉬": {
           "wins": 230,
           "games": 443
+        },
+        "아리": {
+          "wins": 3,
+          "games": 4
         }
       }
     },
@@ -7841,11 +9821,16 @@
       "position": "S",
       "opponent": "카르마",
       "champions": [
+        "렝가",
         "애니비아",
         "케넨"
       ],
       "source": "https://poro.gg/champions/karma/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "렝가": {
+          "wins": 38,
+          "games": 65
+        },
         "애니비아": {
           "wins": 115,
           "games": 199
@@ -7861,6 +9846,7 @@
       "opponent": "타릭",
       "champions": [
         "사일러스",
+        "제드",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/taric/sr/sup?hl=ko-KR&region=KR",
@@ -7868,6 +9854,10 @@
         "사일러스": {
           "wins": 32,
           "games": 63
+        },
+        "제드": {
+          "wins": 4,
+          "games": 4
         },
         "트위스티드 페이트": {
           "wins": 10,
@@ -7880,6 +9870,7 @@
       "opponent": "베이가",
       "champions": [
         "럭스",
+        "블리츠크랭크",
         "알리스타"
       ],
       "source": "https://poro.gg/champions/veigar/sr/sup?hl=ko-KR&region=KR",
@@ -7887,6 +9878,10 @@
         "럭스": {
           "wins": 98,
           "games": 170
+        },
+        "블리츠크랭크": {
+          "wins": 94,
+          "games": 169
         },
         "알리스타": {
           "wins": 78,
@@ -7899,7 +9894,8 @@
       "opponent": "트런들",
       "champions": [
         "노틸러스",
-        "레오나"
+        "레오나",
+        "쓰레쉬"
       ],
       "source": "https://poro.gg/champions/trundle/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -7910,6 +9906,10 @@
         "레오나": {
           "wins": 33,
           "games": 57
+        },
+        "쓰레쉬": {
+          "wins": 30,
+          "games": 54
         }
       }
     },
@@ -7918,6 +9918,7 @@
       "opponent": "스웨인",
       "champions": [
         "갈리오",
+        "애쉬",
         "카르마"
       ],
       "source": "https://poro.gg/champions/swain/sr/sup?hl=ko-KR&region=KR",
@@ -7925,6 +9926,10 @@
         "갈리오": {
           "wins": 117,
           "games": 218
+        },
+        "애쉬": {
+          "wins": 39,
+          "games": 74
         },
         "카르마": {
           "wins": 445,
@@ -7936,11 +9941,16 @@
       "position": "S",
       "opponent": "케이틀린",
       "champions": [
+        "노틸러스",
         "룰루",
         "카르마"
       ],
       "source": "https://poro.gg/champions/caitlyn/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "노틸러스": {
+          "wins": 27,
+          "games": 38
+        },
         "룰루": {
           "wins": 30,
           "games": 42
@@ -7955,11 +9965,16 @@
       "position": "S",
       "opponent": "블리츠크랭크",
       "champions": [
+        "브라움",
         "사이온",
         "엘리스"
       ],
       "source": "https://poro.gg/champions/blitzcrank/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "브라움": {
+          "wins": 1102,
+          "games": 2014
+        },
         "사이온": {
           "wins": 53,
           "games": 95
@@ -7974,11 +9989,16 @@
       "position": "S",
       "opponent": "말파이트",
       "champions": [
+        "럭스",
         "알리스타",
         "카르마"
       ],
       "source": "https://poro.gg/champions/malphite/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "럭스": {
+          "wins": 79,
+          "games": 133
+        },
         "알리스타": {
           "wins": 54,
           "games": 81
@@ -7994,7 +10014,8 @@
       "opponent": "마오카이",
       "champions": [
         "렐",
-        "쓰레쉬"
+        "쓰레쉬",
+        "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/maokai/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8005,6 +10026,10 @@
         "쓰레쉬": {
           "wins": 501,
           "games": 938
+        },
+        "트위스티드 페이트": {
+          "wins": 27,
+          "games": 50
         }
       }
     },
@@ -8013,6 +10038,7 @@
       "opponent": "레넥톤",
       "champions": [
         "룰루",
+        "블리츠크랭크",
         "파이크"
       ],
       "source": "https://poro.gg/champions/renekton/sr/sup?hl=ko-KR&region=KR",
@@ -8020,6 +10046,10 @@
         "룰루": {
           "wins": 4,
           "games": 4
+        },
+        "블리츠크랭크": {
+          "wins": 3,
+          "games": 3
         },
         "파이크": {
           "wins": 4,
@@ -8031,11 +10061,16 @@
       "position": "S",
       "opponent": "자르반 4세",
       "champions": [
+        "렐",
         "브라움",
         "제라스"
       ],
       "source": "https://poro.gg/champions/jarvaniv/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "렐": {
+          "wins": 38,
+          "games": 61
+        },
         "브라움": {
           "wins": 36,
           "games": 56
@@ -8051,7 +10086,8 @@
       "opponent": "엘리스",
       "champions": [
         "레오나",
-        "세라핀"
+        "세라핀",
+        "알리스타"
       ],
       "source": "https://poro.gg/champions/elise/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8062,6 +10098,10 @@
         "세라핀": {
           "wins": 88,
           "games": 169
+        },
+        "알리스타": {
+          "wins": 141,
+          "games": 275
         }
       }
     },
@@ -8070,6 +10110,7 @@
       "opponent": "오공",
       "champions": [
         "노틸러스",
+        "브랜드",
         "쓰레쉬"
       ],
       "source": "https://poro.gg/champions/monkeyking/sr/sup?hl=ko-KR&region=KR",
@@ -8077,6 +10118,10 @@
         "노틸러스": {
           "wins": 47,
           "games": 74
+        },
+        "브랜드": {
+          "wins": 10,
+          "games": 10
         },
         "쓰레쉬": {
           "wins": 34,
@@ -8089,7 +10134,8 @@
       "opponent": "브랜드",
       "champions": [
         "갈리오",
-        "블리츠크랭크"
+        "블리츠크랭크",
+        "쓰레쉬"
       ],
       "source": "https://poro.gg/champions/brand/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8100,6 +10146,10 @@
         "블리츠크랭크": {
           "wins": 267,
           "games": 491
+        },
+        "쓰레쉬": {
+          "wins": 288,
+          "games": 545
         }
       }
     },
@@ -8108,7 +10158,8 @@
       "opponent": "리 신",
       "champions": [
         "레오나",
-        "모르가나"
+        "모르가나",
+        "유미"
       ],
       "source": "https://poro.gg/champions/leesin/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8119,6 +10170,10 @@
         "모르가나": {
           "wins": 37,
           "games": 52
+        },
+        "유미": {
+          "wins": 49,
+          "games": 75
         }
       }
     },
@@ -8126,11 +10181,16 @@
       "position": "S",
       "opponent": "스카너",
       "champions": [
+        "노틸러스",
         "룰루",
         "알리스타"
       ],
       "source": "https://poro.gg/champions/skarner/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "노틸러스": {
+          "wins": 94,
+          "games": 169
+        },
         "룰루": {
           "wins": 105,
           "games": 188
@@ -8145,11 +10205,16 @@
       "position": "S",
       "opponent": "하이머딩거",
       "champions": [
+        "럭스",
         "세라핀",
         "알리스타"
       ],
       "source": "https://poro.gg/champions/heimerdinger/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "럭스": {
+          "wins": 57,
+          "games": 98
+        },
         "세라핀": {
           "wins": 57,
           "games": 96
@@ -8165,6 +10230,7 @@
       "opponent": "뽀삐",
       "champions": [
         "렐",
+        "룰루",
         "세라핀"
       ],
       "source": "https://poro.gg/champions/poppy/sr/sup?hl=ko-KR&region=KR",
@@ -8172,6 +10238,10 @@
         "렐": {
           "wins": 420,
           "games": 794
+        },
+        "룰루": {
+          "wins": 428,
+          "games": 823
         },
         "세라핀": {
           "wins": 232,
@@ -8184,7 +10254,8 @@
       "opponent": "그라가스",
       "champions": [
         "럭스",
-        "룰루"
+        "룰루",
+        "카르마"
       ],
       "source": "https://poro.gg/champions/gragas/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8195,6 +10266,10 @@
         "룰루": {
           "wins": 77,
           "games": 129
+        },
+        "카르마": {
+          "wins": 39,
+          "games": 68
         }
       }
     },
@@ -8203,7 +10278,8 @@
       "opponent": "판테온",
       "champions": [
         "갈리오",
-        "렐"
+        "렐",
+        "알리스타"
       ],
       "source": "https://poro.gg/champions/pantheon/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8214,6 +10290,10 @@
         "렐": {
           "wins": 315,
           "games": 546
+        },
+        "알리스타": {
+          "wins": 773,
+          "games": 1415
         }
       }
     },
@@ -8221,11 +10301,16 @@
       "position": "S",
       "opponent": "이즈리얼",
       "champions": [
+        "나미",
         "뽀삐",
         "사일러스"
       ],
       "source": "https://poro.gg/champions/ezreal/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "나미": {
+          "wins": 96,
+          "games": 145
+        },
         "뽀삐": {
           "wins": 53,
           "games": 72
@@ -8240,11 +10325,16 @@
       "position": "S",
       "opponent": "아칼리",
       "champions": [
+        "노틸러스",
         "블리츠크랭크",
         "세라핀"
       ],
       "source": "https://poro.gg/champions/akali/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "노틸러스": {
+          "wins": 12,
+          "games": 16
+        },
         "블리츠크랭크": {
           "wins": 10,
           "games": 11
@@ -8260,7 +10350,8 @@
       "opponent": "케넨",
       "champions": [
         "갈리오",
-        "레오나"
+        "레오나",
+        "리 신"
       ],
       "source": "https://poro.gg/champions/kennen/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8271,6 +10362,10 @@
         "레오나": {
           "wins": 38,
           "games": 60
+        },
+        "리 신": {
+          "wins": 4,
+          "games": 5
         }
       }
     },
@@ -8278,11 +10373,16 @@
       "position": "S",
       "opponent": "레오나",
       "champions": [
+        "레나타 글라스크",
         "브라움",
         "애니"
       ],
       "source": "https://poro.gg/champions/leona/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "레나타 글라스크": {
+          "wins": 302,
+          "games": 570
+        },
         "브라움": {
           "wins": 1380,
           "games": 2600
@@ -8297,11 +10397,16 @@
       "position": "S",
       "opponent": "쉔",
       "champions": [
+        "럭스",
         "렐",
         "알리스타"
       ],
       "source": "https://poro.gg/champions/shen/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "럭스": {
+          "wins": 97,
+          "games": 172
+        },
         "렐": {
           "wins": 65,
           "games": 108
@@ -8316,11 +10421,16 @@
       "position": "S",
       "opponent": "럭스",
       "champions": [
+        "애니",
         "엘리스",
         "타릭"
       ],
       "source": "https://poro.gg/champions/lux/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "애니": {
+          "wins": 39,
+          "games": 70
+        },
         "엘리스": {
           "wins": 128,
           "games": 216
@@ -8336,6 +10446,7 @@
       "opponent": "제라스",
       "champions": [
         "렐",
+        "블리츠크랭크",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/xerath/sr/sup?hl=ko-KR&region=KR",
@@ -8343,6 +10454,10 @@
         "렐": {
           "wins": 232,
           "games": 414
+        },
+        "블리츠크랭크": {
+          "wins": 1276,
+          "games": 2307
         },
         "트위스티드 페이트": {
           "wins": 66,
@@ -8355,6 +10470,7 @@
       "opponent": "아리",
       "champions": [
         "노틸러스",
+        "럭스",
         "카르마"
       ],
       "source": "https://poro.gg/champions/ahri/sr/sup?hl=ko-KR&region=KR",
@@ -8362,6 +10478,10 @@
         "노틸러스": {
           "wins": 34,
           "games": 64
+        },
+        "럭스": {
+          "wins": 27,
+          "games": 51
         },
         "카르마": {
           "wins": 29,
@@ -8374,7 +10494,8 @@
       "opponent": "렝가",
       "champions": [
         "노틸러스",
-        "쓰레쉬"
+        "쓰레쉬",
+        "알리스타"
       ],
       "source": "https://poro.gg/champions/rengar/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8385,6 +10506,10 @@
         "쓰레쉬": {
           "wins": 59,
           "games": 102
+        },
+        "알리스타": {
+          "wins": 49,
+          "games": 88
         }
       }
     },
@@ -8393,6 +10518,7 @@
       "opponent": "노틸러스",
       "champions": [
         "렐",
+        "애니",
         "케넨"
       ],
       "source": "https://poro.gg/champions/nautilus/sr/sup?hl=ko-KR&region=KR",
@@ -8400,6 +10526,10 @@
         "렐": {
           "wins": 1869,
           "games": 3271
+        },
+        "애니": {
+          "wins": 64,
+          "games": 112
         },
         "케넨": {
           "wins": 43,
@@ -8412,6 +10542,7 @@
       "opponent": "빅토르",
       "champions": [
         "니코",
+        "밀리오",
         "제라스"
       ],
       "source": "https://poro.gg/champions/viktor/sr/sup?hl=ko-KR&region=KR",
@@ -8419,6 +10550,10 @@
         "니코": {
           "wins": 7,
           "games": 8
+        },
+        "밀리오": {
+          "wins": 8,
+          "games": 10
         },
         "제라스": {
           "wins": 12,
@@ -8431,6 +10566,7 @@
       "opponent": "룰루",
       "champions": [
         "벨코즈",
+        "아무무",
         "잔나"
       ],
       "source": "https://poro.gg/champions/lulu/sr/sup?hl=ko-KR&region=KR",
@@ -8438,6 +10574,10 @@
         "벨코즈": {
           "wins": 639,
           "games": 1142
+        },
+        "아무무": {
+          "wins": 223,
+          "games": 405
         },
         "잔나": {
           "wins": 269,
@@ -8450,6 +10590,7 @@
       "opponent": "다리우스",
       "champions": [
         "노틸러스",
+        "블리츠크랭크",
         "뽀삐"
       ],
       "source": "https://poro.gg/champions/darius/sr/sup?hl=ko-KR&region=KR",
@@ -8457,6 +10598,10 @@
         "노틸러스": {
           "wins": 37,
           "games": 61
+        },
+        "블리츠크랭크": {
+          "wins": 18,
+          "games": 26
         },
         "뽀삐": {
           "wins": 9,
@@ -8469,7 +10614,8 @@
       "opponent": "제이스",
       "champions": [
         "럭스",
-        "바드"
+        "바드",
+        "쓰레쉬"
       ],
       "source": "https://poro.gg/champions/jayce/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8480,6 +10626,10 @@
         "바드": {
           "wins": 17,
           "games": 23
+        },
+        "쓰레쉬": {
+          "wins": 24,
+          "games": 35
         }
       }
     },
@@ -8488,7 +10638,8 @@
       "opponent": "조이",
       "champions": [
         "블리츠크랭크",
-        "세라핀"
+        "세라핀",
+        "알리스타"
       ],
       "source": "https://poro.gg/champions/zoe/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8499,6 +10650,10 @@
         "세라핀": {
           "wins": 125,
           "games": 221
+        },
+        "알리스타": {
+          "wins": 130,
+          "games": 236
         }
       }
     },
@@ -8507,7 +10662,8 @@
       "opponent": "자이라",
       "champions": [
         "렐",
-        "블리츠크랭크"
+        "블리츠크랭크",
+        "알리스타"
       ],
       "source": "https://poro.gg/champions/zyra/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8518,6 +10674,10 @@
         "블리츠크랭크": {
           "wins": 308,
           "games": 573
+        },
+        "알리스타": {
+          "wins": 272,
+          "games": 524
         }
       }
     },
@@ -8526,7 +10686,8 @@
       "opponent": "카이사",
       "champions": [
         "라칸",
-        "레오나"
+        "레오나",
+        "카르마"
       ],
       "source": "https://poro.gg/champions/kaisa/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8537,6 +10698,10 @@
         "레오나": {
           "wins": 13,
           "games": 17
+        },
+        "카르마": {
+          "wins": 9,
+          "games": 13
         }
       }
     },
@@ -8544,11 +10709,16 @@
       "position": "S",
       "opponent": "세라핀",
       "champions": [
+        "마오카이",
         "애니",
         "타릭"
       ],
       "source": "https://poro.gg/champions/seraphine/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "마오카이": {
+          "wins": 246,
+          "games": 446
+        },
         "애니": {
           "wins": 46,
           "games": 80
@@ -8564,7 +10734,8 @@
       "opponent": "자크",
       "champions": [
         "레오나",
-        "룰루"
+        "룰루",
+        "세라핀"
       ],
       "source": "https://poro.gg/champions/zac/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8575,6 +10746,10 @@
         "룰루": {
           "wins": 93,
           "games": 167
+        },
+        "세라핀": {
+          "wins": 48,
+          "games": 87
         }
       }
     },
@@ -8582,11 +10757,16 @@
       "position": "S",
       "opponent": "벨코즈",
       "champions": [
+        "노틸러스",
         "레오나",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/velkoz/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "노틸러스": {
+          "wins": 655,
+          "games": 1265
+        },
         "레오나": {
           "wins": 338,
           "games": 650
@@ -8602,6 +10782,7 @@
       "opponent": "카밀",
       "champions": [
         "갈리오",
+        "룰루",
         "알리스타"
       ],
       "source": "https://poro.gg/champions/camille/sr/sup?hl=ko-KR&region=KR",
@@ -8609,6 +10790,10 @@
         "갈리오": {
           "wins": 113,
           "games": 184
+        },
+        "룰루": {
+          "wins": 466,
+          "games": 848
         },
         "알리스타": {
           "wins": 428,
@@ -8621,7 +10806,8 @@
       "opponent": "브라움",
       "champions": [
         "렐",
-        "알리스타"
+        "알리스타",
+        "오공"
       ],
       "source": "https://poro.gg/champions/braum/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8632,6 +10818,10 @@
         "알리스타": {
           "wins": 885,
           "games": 1735
+        },
+        "오공": {
+          "wins": 13,
+          "games": 19
         }
       }
     },
@@ -8640,7 +10830,8 @@
       "opponent": "진",
       "champions": [
         "노틸러스",
-        "룰루"
+        "룰루",
+        "쓰레쉬"
       ],
       "source": "https://poro.gg/champions/jhin/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8651,6 +10842,10 @@
         "룰루": {
           "wins": 37,
           "games": 53
+        },
+        "쓰레쉬": {
+          "wins": 27,
+          "games": 53
         }
       }
     },
@@ -8659,6 +10854,7 @@
       "opponent": "탐 켄치",
       "champions": [
         "렐",
+        "블리츠크랭크",
         "알리스타"
       ],
       "source": "https://poro.gg/champions/tahmkench/sr/sup?hl=ko-KR&region=KR",
@@ -8666,6 +10862,10 @@
         "렐": {
           "wins": 246,
           "games": 454
+        },
+        "블리츠크랭크": {
+          "wins": 342,
+          "games": 661
         },
         "알리스타": {
           "wins": 342,
@@ -8678,7 +10878,8 @@
       "opponent": "비에고",
       "champions": [
         "룰루",
-        "블리츠크랭크"
+        "블리츠크랭크",
+        "세라핀"
       ],
       "source": "https://poro.gg/champions/viego/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8689,6 +10890,10 @@
         "블리츠크랭크": {
           "wins": 14,
           "games": 19
+        },
+        "세라핀": {
+          "wins": 9,
+          "games": 11
         }
       }
     },
@@ -8697,6 +10902,7 @@
       "opponent": "세나",
       "champions": [
         "르블랑",
+        "블리츠크랭크",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/senna/sr/sup?hl=ko-KR&region=KR",
@@ -8704,6 +10910,10 @@
         "르블랑": {
           "wins": 92,
           "games": 165
+        },
+        "블리츠크랭크": {
+          "wins": 706,
+          "games": 1330
         },
         "트위스티드 페이트": {
           "wins": 39,
@@ -8716,7 +10926,8 @@
       "opponent": "루시안",
       "champions": [
         "노틸러스",
-        "룰루"
+        "룰루",
+        "제라스"
       ],
       "source": "https://poro.gg/champions/lucian/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8727,6 +10938,10 @@
         "룰루": {
           "wins": 6,
           "games": 7
+        },
+        "제라스": {
+          "wins": 7,
+          "games": 10
         }
       }
     },
@@ -8734,11 +10949,16 @@
       "position": "S",
       "opponent": "제드",
       "champions": [
+        "쓰레쉬",
         "알리스타",
         "카르마"
       ],
       "source": "https://poro.gg/champions/zed/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "쓰레쉬": {
+          "wins": 97,
+          "games": 147
+        },
         "알리스타": {
           "wins": 54,
           "games": 79
@@ -8754,7 +10974,8 @@
       "opponent": "바이",
       "champions": [
         "노틸러스",
-        "룰루"
+        "룰루",
+        "스웨인"
       ],
       "source": "https://poro.gg/champions/vi/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8765,6 +10986,10 @@
         "룰루": {
           "wins": 41,
           "games": 65
+        },
+        "스웨인": {
+          "wins": 11,
+          "games": 12
         }
       }
     },
@@ -8773,7 +10998,8 @@
       "opponent": "아트록스",
       "champions": [
         "노틸러스",
-        "세라핀"
+        "세라핀",
+        "유미"
       ],
       "source": "https://poro.gg/champions/aatrox/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8784,6 +11010,10 @@
         "세라핀": {
           "wins": 13,
           "games": 15
+        },
+        "유미": {
+          "wins": 22,
+          "games": 29
         }
       }
     },
@@ -8792,6 +11022,7 @@
       "opponent": "나미",
       "champions": [
         "렐",
+        "블리츠크랭크",
         "애쉬"
       ],
       "source": "https://poro.gg/champions/nami/sr/sup?hl=ko-KR&region=KR",
@@ -8799,6 +11030,10 @@
         "렐": {
           "wins": 232,
           "games": 419
+        },
+        "블리츠크랭크": {
+          "wins": 600,
+          "games": 1134
         },
         "애쉬": {
           "wins": 45,
@@ -8811,7 +11046,8 @@
       "opponent": "유미",
       "champions": [
         "노틸러스",
-        "레오나"
+        "레오나",
+        "렐"
       ],
       "source": "https://poro.gg/champions/yuumi/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8822,6 +11058,10 @@
         "레오나": {
           "wins": 1392,
           "games": 2489
+        },
+        "렐": {
+          "wins": 508,
+          "games": 926
         }
       }
     },
@@ -8830,7 +11070,8 @@
       "opponent": "쓰레쉬",
       "champions": [
         "벨코즈",
-        "자이라"
+        "자이라",
+        "케넨"
       ],
       "source": "https://poro.gg/champions/thresh/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8841,6 +11082,10 @@
         "자이라": {
           "wins": 605,
           "games": 1148
+        },
+        "케넨": {
+          "wins": 44,
+          "games": 83
         }
       }
     },
@@ -8849,7 +11094,8 @@
       "opponent": "아이번",
       "champions": [
         "노틸러스",
-        "레오나"
+        "레오나",
+        "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/ivern/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8860,6 +11106,10 @@
         "레오나": {
           "wins": 15,
           "games": 24
+        },
+        "트위스티드 페이트": {
+          "wins": 3,
+          "games": 3
         }
       }
     },
@@ -8868,7 +11118,8 @@
       "opponent": "바드",
       "champions": [
         "레오나",
-        "쓰레쉬"
+        "쓰레쉬",
+        "자르반 4세"
       ],
       "source": "https://poro.gg/champions/bard/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8879,6 +11130,10 @@
         "쓰레쉬": {
           "wins": 1402,
           "games": 2685
+        },
+        "자르반 4세": {
+          "wins": 62,
+          "games": 118
         }
       }
     },
@@ -8886,11 +11141,16 @@
       "position": "S",
       "opponent": "라칸",
       "champions": [
+        "렐",
         "룰루",
         "세라핀"
       ],
       "source": "https://poro.gg/champions/rakan/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "렐": {
+          "wins": 511,
+          "games": 1012
+        },
         "룰루": {
           "wins": 1369,
           "games": 2644
@@ -8906,7 +11166,8 @@
       "opponent": "자야",
       "champions": [
         "세나",
-        "쓰레쉬"
+        "쓰레쉬",
+        "알리스타"
       ],
       "source": "https://poro.gg/champions/xayah/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8917,6 +11178,10 @@
         "쓰레쉬": {
           "wins": 2,
           "games": 2
+        },
+        "알리스타": {
+          "wins": 2,
+          "games": 2
         }
       }
     },
@@ -8925,6 +11190,7 @@
       "opponent": "사일러스",
       "champions": [
         "뽀삐",
+        "소라카",
         "판테온"
       ],
       "source": "https://poro.gg/champions/sylas/sr/sup?hl=ko-KR&region=KR",
@@ -8932,6 +11198,10 @@
         "뽀삐": {
           "wins": 176,
           "games": 299
+        },
+        "소라카": {
+          "wins": 108,
+          "games": 185
         },
         "판테온": {
           "wins": 273,
@@ -8944,7 +11214,8 @@
       "opponent": "니코",
       "champions": [
         "럭스",
-        "렐"
+        "렐",
+        "알리스타"
       ],
       "source": "https://poro.gg/champions/neeko/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8955,6 +11226,10 @@
         "렐": {
           "wins": 225,
           "games": 425
+        },
+        "알리스타": {
+          "wins": 523,
+          "games": 997
         }
       }
     },
@@ -8963,7 +11238,8 @@
       "opponent": "렐",
       "champions": [
         "스웨인",
-        "타릭"
+        "타릭",
+        "흐웨이"
       ],
       "source": "https://poro.gg/champions/rell/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -8974,6 +11250,10 @@
         "타릭": {
           "wins": 73,
           "games": 137
+        },
+        "흐웨이": {
+          "wins": 47,
+          "games": 89
         }
       }
     },
@@ -8981,11 +11261,16 @@
       "position": "S",
       "opponent": "파이크",
       "champions": [
+        "렐",
         "잭스",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/pyke/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "렐": {
+          "wins": 559,
+          "games": 1015
+        },
         "잭스": {
           "wins": 36,
           "games": 60
@@ -9001,7 +11286,8 @@
       "opponent": "요네",
       "champions": [
         "브라움",
-        "스웨인"
+        "스웨인",
+        "쓰레쉬"
       ],
       "source": "https://poro.gg/champions/yone/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -9012,6 +11298,10 @@
         "스웨인": {
           "wins": 6,
           "games": 6
+        },
+        "쓰레쉬": {
+          "wins": 20,
+          "games": 29
         }
       }
     },
@@ -9019,11 +11309,16 @@
       "position": "S",
       "opponent": "멜",
       "champions": [
+        "노틸러스",
         "룰루",
         "블리츠크랭크"
       ],
       "source": "https://poro.gg/champions/mel/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "노틸러스": {
+          "wins": 179,
+          "games": 315
+        },
         "룰루": {
           "wins": 137,
           "games": 222
@@ -9039,6 +11334,7 @@
       "opponent": "유나라",
       "champions": [
         "노틸러스",
+        "알리스타",
         "자이라"
       ],
       "source": "https://poro.gg/champions/yunara/sr/sup?hl=ko-KR&region=KR",
@@ -9046,6 +11342,10 @@
         "노틸러스": {
           "wins": 3,
           "games": 3
+        },
+        "알리스타": {
+          "wins": 2,
+          "games": 2
         },
         "자이라": {
           "wins": 2,
@@ -9058,6 +11358,7 @@
       "opponent": "세트",
       "champions": [
         "룰루",
+        "카르마",
         "파이크"
       ],
       "source": "https://poro.gg/champions/sett/sr/sup?hl=ko-KR&region=KR",
@@ -9065,6 +11366,10 @@
         "룰루": {
           "wins": 85,
           "games": 122
+        },
+        "카르마": {
+          "wins": 59,
+          "games": 91
         },
         "파이크": {
           "wins": 60,
@@ -9077,11 +11382,16 @@
       "opponent": "릴리아",
       "champions": [
         "노틸러스",
+        "레오나",
         "룰루"
       ],
       "source": "https://poro.gg/champions/lillia/sr/sup?hl=ko-KR&region=KR",
       "stats": {
         "노틸러스": {
+          "wins": 2,
+          "games": 2
+        },
+        "레오나": {
           "wins": 2,
           "games": 2
         },
@@ -9096,7 +11406,8 @@
       "opponent": "레나타 글라스크",
       "champions": [
         "갈리오",
-        "럭스"
+        "럭스",
+        "블리츠크랭크"
       ],
       "source": "https://poro.gg/champions/renata/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -9107,6 +11418,10 @@
         "럭스": {
           "wins": 201,
           "games": 358
+        },
+        "블리츠크랭크": {
+          "wins": 288,
+          "games": 539
         }
       }
     },
@@ -9115,7 +11430,8 @@
       "opponent": "크산테",
       "champions": [
         "레오나",
-        "쓰레쉬"
+        "쓰레쉬",
+        "알리스타"
       ],
       "source": "https://poro.gg/champions/ksante/sr/sup?hl=ko-KR&region=KR",
       "stats": {
@@ -9126,6 +11442,10 @@
         "쓰레쉬": {
           "wins": 60,
           "games": 93
+        },
+        "알리스타": {
+          "wins": 40,
+          "games": 62
         }
       }
     },
@@ -9134,6 +11454,7 @@
       "opponent": "밀리오",
       "champions": [
         "갈리오",
+        "블리츠크랭크",
         "트위스티드 페이트"
       ],
       "source": "https://poro.gg/champions/milio/sr/sup?hl=ko-KR&region=KR",
@@ -9141,6 +11462,10 @@
         "갈리오": {
           "wins": 117,
           "games": 211
+        },
+        "블리츠크랭크": {
+          "wins": 608,
+          "games": 1123
         },
         "트위스티드 페이트": {
           "wins": 44,
@@ -9153,6 +11478,7 @@
       "opponent": "흐웨이",
       "champions": [
         "럭스",
+        "블리츠크랭크",
         "알리스타"
       ],
       "source": "https://poro.gg/champions/hwei/sr/sup?hl=ko-KR&region=KR",
@@ -9160,6 +11486,10 @@
         "럭스": {
           "wins": 100,
           "games": 191
+        },
+        "블리츠크랭크": {
+          "wins": 114,
+          "games": 226
         },
         "알리스타": {
           "wins": 97,
@@ -9171,11 +11501,16 @@
       "position": "S",
       "opponent": "나피리",
       "champions": [
+        "레오나",
         "세나",
         "소라카"
       ],
       "source": "https://poro.gg/champions/naafiri/sr/sup?hl=ko-KR&region=KR",
       "stats": {
+        "레오나": {
+          "wins": 12,
+          "games": 17
+        },
         "세나": {
           "wins": 9,
           "games": 10
