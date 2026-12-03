@@ -1,0 +1,149 @@
+{
+  "patch": "26.23",
+  "realmPatch": "16.23",
+  "reviewedAt": "2026-12-03",
+  "region": "KR",
+  "context": "한국 랭크",
+  "sourceName": "PORO.GG",
+  "opponentSelection": "최근 내전 30경기의 포지션별 다빈도 픽 중 같은 패치와 포지션에서 상성을 확인한 챔피언",
+  "positions": {
+    "T": {
+      "champions": [
+        "다리우스",
+        "레넥톤",
+        "말파이트",
+        "이렐리아"
+      ],
+      "source": "https://poro.gg/?hl=ko-KR&region=KR"
+    },
+    "J": {
+      "champions": [
+        "나피리",
+        "리 신",
+        "릴리아",
+        "오공"
+      ],
+      "source": "https://poro.gg/?hl=ko-KR&region=KR"
+    },
+    "M": {
+      "champions": [
+        "르블랑",
+        "아리",
+        "제드",
+        "트위스티드 페이트"
+      ],
+      "source": "https://poro.gg/?hl=ko-KR&region=KR"
+    },
+    "B": {
+      "champions": [
+        "이즈리얼",
+        "자야",
+        "진",
+        "카이사"
+      ],
+      "source": "https://poro.gg/?hl=ko-KR&region=KR"
+    },
+    "S": {
+      "champions": [
+        "노틸러스",
+        "레오나",
+        "렐",
+        "쓰레쉬"
+      ],
+      "source": "https://poro.gg/?hl=ko-KR&region=KR"
+    }
+  },
+  "matchups": [
+    {
+      "position": "T",
+      "opponent": "세트",
+      "champions": [
+        "나르",
+        "베인"
+      ],
+      "source": "https://poro.gg/champions/sett/sr/top?hl=ko-KR&region=KR"
+    },
+    {
+      "position": "T",
+      "opponent": "잭스",
+      "champions": [
+        "가렌",
+        "일라오이"
+      ],
+      "source": "https://poro.gg/champions/jax/sr/top?hl=ko-KR&region=KR"
+    },
+    {
+      "position": "J",
+      "opponent": "나피리",
+      "champions": [
+        "누누와 윌럼프",
+        "자이라"
+      ],
+      "source": "https://poro.gg/champions/naafiri/sr/jng?hl=ko-KR&region=KR"
+    },
+    {
+      "position": "J",
+      "opponent": "워윅",
+      "champions": [
+        "다이애나",
+        "초가스"
+      ],
+      "source": "https://poro.gg/champions/warwick/sr/jng?hl=ko-KR&region=KR"
+    },
+    {
+      "position": "M",
+      "opponent": "럭스",
+      "champions": [
+        "블라디미르",
+        "야스오"
+      ],
+      "source": "https://poro.gg/champions/lux/sr/mid?hl=ko-KR&region=KR"
+    },
+    {
+      "position": "M",
+      "opponent": "아칼리",
+      "champions": [
+        "리산드라",
+        "벡스"
+      ],
+      "source": "https://poro.gg/champions/akali/sr/mid?hl=ko-KR&region=KR"
+    },
+    {
+      "position": "B",
+      "opponent": "미스 포츈",
+      "champions": [
+        "벨코즈",
+        "빅토르"
+      ],
+      "source": "https://poro.gg/champions/missfortune/sr/adc?hl=ko-KR&region=KR"
+    },
+    {
+      "position": "B",
+      "opponent": "애쉬",
+      "champions": [
+        "스몰더",
+        "야스오"
+      ],
+      "source": "https://poro.gg/champions/ashe/sr/adc?hl=ko-KR&region=KR"
+    },
+    {
+      "position": "S",
+      "opponent": "럭스",
+      "champions": [
+        "벨코즈",
+        "자이라"
+      ],
+      "source": "https://poro.gg/champions/lux/sr/sup?hl=ko-KR&region=KR"
+    },
+    {
+      "position": "S",
+      "opponent": "세라핀",
+      "champions": [
+        "마오카이",
+        "자이라"
+      ],
+      "source": "https://poro.gg/champions/seraphine/sr/sup?hl=ko-KR&region=KR"
+    }
+  ],
+  "counterMetric": "플래티넘+ 맞라인 승률 · 50경기 이상"
+}
