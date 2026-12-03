@@ -27,18 +27,10 @@ jobs:
         run: |
           python -m pip install beautifulsoup4==4.14.3
           python -B refresh_today_pick.py
-      - name: Commit changes and request a Pages build
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Commit changed candidates
         run: |
           if git diff --quiet -- today-pick-meta.json; then
             exit 0
-          fi
-
-          source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq 'select(.build_type == "legacy") | [.source.branch, .source.path] | join(":")')
-          if [[ "$source" != "$GITHUB_REF_NAME:/" ]]; then
-            echo 'Expected GitHub Pages to publish from the default branch root.' >&2
-            exit 1
           fi
 
           git config user.name 'github-actions[bot]'
@@ -46,4 +38,37 @@ jobs:
           git add -- today-pick-meta.json
           git commit -m 'Refresh Today Pick candidates'
           git push origin "HEAD:$GITHUB_REF_NAME"
+      - name: Sync published JSON with the default branch
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_URL: https://jhjhchoi.github.io/leaderboard/
+        run: |
+          committed=$(mktemp)
+          published=$(mktemp)
+          trap 'rm -f -- "$committed" "$published"' EXIT
+
+          # Compare the published data with the last successful push, even if this run's collection failed.
+          git fetch --no-tags origin "$GITHUB_REF_NAME"
+          git show 'FETCH_HEAD:today-pick-meta.json' > "$committed"
+          json_url="${PAGES_URL%/}/today-pick-meta.json?verify=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          status=$(curl --silent --show-error --location --proto '=https' --retry 2 --max-time 20 \
+            --output "$published" --write-out '%{http_code}' "$json_url")
+          case "$status" in
+            200)
+              if cmp -s "$committed" "$published"; then
+                echo 'Pages already serves the committed JSON.'
+                exit 0
+              fi
+              ;;
+            404)
+              echo 'The published JSON is missing.'
+              ;;
+            *)
+              echo "Could not verify the published JSON (HTTP $status)." >&2
+              exit 1
+              ;;
+          esac
+
+          echo 'The published JSON needs a Pages build.'
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
