@@ -167,22 +167,27 @@ th.sh.desc::after{content:' ▼';opacity:1}
 .match-list-rows{overflow-y:auto;min-height:0;overscroll-behavior:contain}
 .match-list-entry{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:10px;background:rgba(255,255,255,.03);border:1px solid #334155;border-radius:8px;color:#f1f5f9;font:inherit;cursor:pointer;margin-bottom:6px}
 .match-list-entry:hover,.match-list-entry:focus-visible{border-color:#818cf8}
-#today-pick-form,.today-pick-result,.today-counter-panel{max-width:640px;margin-inline:auto}
-#today-opponent-field{flex:2 1 260px;min-width:0}
+.today-spotlight{max-width:900px;margin-inline:auto;padding:clamp(13px,3vw,22px);border:1px solid #544474;border-radius:16px;background:radial-gradient(ellipse at 95% 0%,#332450 0%,#1b2238 45%,#171e30 100%)}
+.today-spotlight>h2{margin:0 0 14px;color:#f1edff;font-size:clamp(1.2rem,4vw,1.55rem);line-height:1.25}
+.today-spotlight-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:14px;align-items:start}
+#today-pick-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:14px;border:1px solid #39475f;border-radius:12px;background:#151d2f}
+#today-opponent-field{grid-column:1/-1;min-width:0}
 #today-opponent-field[hidden]{display:none}
 .today-opponent-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px;margin-top:4px;font-size:.8rem}
 #today-opponent-search{background:#0f172a}
 #today-opponent-search::placeholder{color:#94a3b8}
 #today-opponent[disabled]{color:#94a3b8}
-.today-pick-actions{display:flex;gap:6px}
+.today-pick-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px}
 .today-pick-actions .today-reset{height:38px;padding:6px 12px;border:1px solid #475569;background:#242f43;color:#e2e8f0}
 .today-lane-record{margin:0 0 14px;padding:10px 12px;border:1px solid #35465e;border-radius:8px;background:#151e2e}
 .today-lane-record h3{margin:0 0 4px;color:#e0e7ff;font-size:.86rem}
 .today-lane-recent{list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 0;padding:0;font-size:.8rem}
 .today-lane-recent .match-date-link{font-size:inherit}
 .today-shuffle{margin:0;background:#6366f1;color:#fff;height:38px;padding:6px 18px}
-.today-pick-result:empty{display:none}
-.today-pick-result{margin-top:18px;background:#1e293b;border:1px solid #475569;border-radius:16px;padding:clamp(16px,4vw,24px);text-align:center}
+.today-pick-result{min-width:0;min-height:246px;background:linear-gradient(160deg,#29223d,#1e293b 66%);border:1px solid #665287;border-radius:12px;padding:clamp(16px,4vw,22px);text-align:center}
+.today-pick-empty{min-height:200px;display:grid;place-content:center;justify-items:center;gap:12px}
+.today-pick-empty-portrait{display:grid;place-items:center;width:96px;height:96px;border:1px dashed #8d79b3;border-radius:10px;background:#33284a;color:#c4b5fd;font-size:2.5rem;font-weight:800}
+.today-pick-empty .today-evidence{max-width:24ch}
 .today-pick-title{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 17px;color:#c4b5fd;font-size:clamp(1.05rem,3.5vw,1.32rem);font-weight:850;letter-spacing:.04em}
 .today-pick-title::before,.today-pick-title::after{content:"";width:clamp(24px,9vw,60px);height:1px;background:linear-gradient(90deg,transparent,#a78bfa)}
 .today-pick-title::after{transform:scaleX(-1)}
@@ -202,8 +207,8 @@ th.sh.desc::after{content:' ▼';opacity:1}
 .today-evidence{margin:0;color:#cbd5e1;font-size:.84rem;line-height:1.55;overflow-wrap:anywhere}
 .today-evidence a{color:#93c5fd;text-underline-offset:3px}
 .today-evidence a:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
-.today-counter-panel{margin-top:14px;padding:14px 16px;border:1px solid #475569;border-radius:12px;background:#182234}
-.today-counter-panel h2{margin:0 0 11px;text-align:center;font-size:.95rem;color:#cbd5e1}
+.today-counter-panel{grid-column:1/-1;margin-top:0;padding:14px 16px;border:1px solid #475569;border-radius:12px;background:#182234}
+.today-counter-panel>h3{margin:0 0 11px;text-align:center;font-size:.95rem;color:#cbd5e1}
 .today-counter-heading{margin:0 0 6px;font-size:.9rem;color:#e0e7ff}
 .today-counter-list{list-style:none;margin:9px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .today-counter-list li{display:grid;align-content:start;justify-items:center;gap:6px;min-width:0;padding:9px 3px;border:1px solid #38465d;border-radius:8px;background:#151e2e;color:#e2e8f0;text-align:center}
@@ -213,9 +218,9 @@ a.today-counter-champion:focus-visible{outline:2px solid #93c5fd;outline-offset:
 .today-counter-list .today-evidence{font-size:.75rem}
 .today-counter-group+.today-counter-group{margin-top:10px;padding-top:9px;border-top:1px solid #334155}
 .today-pick-warning h3{color:#fcd897}
-.today-quick{max-width:900px;margin:26px auto 0}
+.today-quick{max-width:900px;margin:26px auto 0;container-type:inline-size}
 .today-quick h2{margin:0 0 4px;color:#f1f5f9;font-size:1.15rem}
-.today-quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:10px;margin-top:10px}
+.today-quick-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
 .today-quick-lane{min-width:0;padding:10px 12px;border:1px solid #39475f;border-radius:10px;background:#182234}
 .today-quick-lane h3{margin:0 0 7px;color:#e0e7ff;font-size:.96rem}
 .today-quick-row{display:grid;grid-template-columns:minmax(59px,1fr) minmax(0,3fr);gap:6px;align-items:center}
@@ -230,6 +235,31 @@ a.today-counter-champion:focus-visible{outline:2px solid #93c5fd;outline-offset:
 a.today-quick-champ:hover strong,a.today-quick-champ:focus-visible strong{text-decoration:underline;text-underline-offset:2px}
 a.today-quick-champ:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;border-radius:4px}
 .today-quick-champ small{color:#b2c4de;font-size:.7rem}
+.today-quick-counters .today-quick-champ small{color:#fcd897}
+.today-quick-common{display:flex;align-items:center;gap:10px;margin-top:7px;padding:7px 9px;border:1px solid #554775;border-radius:8px;background:#28213b}
+.today-quick-common .today-quick-champ{flex:0 0 auto;grid-auto-flow:column;align-items:center;gap:6px}
+.today-quick-common-copy{min-width:0}
+.today-quick-common-copy strong{display:block;color:#dfd1ff;font-size:.76rem}
+.today-quick-common-copy p{margin:2px 0 0;color:#d2c7e5;font-size:.72rem;overflow-wrap:anywhere}
+@container (min-width:720px){
+  .today-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:0}
+  .today-quick-lane:last-child{grid-column:1/-1}
+  .today-quick-lane:not(:last-child){margin-bottom:10px}
+  @supports (grid-template-rows:subgrid){
+    .today-quick-lane:not(:last-child){display:grid;grid-row:span 6;grid-template-rows:subgrid}
+    .today-quick-lane:not(:last-child) h3{grid-row:1}
+    .today-quick-lane:not(:last-child) .today-quick-head{grid-row:2}
+    .today-quick-lane:not(:last-child) .today-quick-list{display:grid;grid-row:3 / 6;grid-template-rows:subgrid}
+    .today-quick-lane:not(:last-child) .today-quick-common{grid-row:6}
+  }
+  .today-quick-lane:last-child .today-quick-head{display:flex;gap:6px}
+  .today-quick-lane:last-child .today-quick-head span+span{padding:0}
+  .today-quick-lane:last-child .today-quick-head span+span::before{content:"·";margin-right:6px}
+  .today-quick-lane:last-child .today-quick-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:5px}
+  .today-quick-lane:last-child .today-quick-list>.today-quick-row{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;gap:7px;align-items:start;margin:0;padding:8px;border:1px solid #354258;border-radius:8px}
+  .today-quick-lane:last-child .today-quick-counters{border-left:0;border-top:1px solid #354258;padding:7px 0 0}
+}
+@media(max-width:680px){.today-spotlight-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.match-list-panel{padding:14px}.match-list-entry{gap:5px;padding:8px}.match-list-filters{gap:5px}}
 </style>
 </head>
@@ -291,29 +321,40 @@ a.today-quick-champ:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;b
   <div id="awards" class="pn"><div id="awards-inner"></div></div>
   <div id="roster" class="pn"><div id="roster-inner"><div class="spinner">⏳ 선수 데이터 로딩 중...</div></div></div>
   <div id="today-pick" class="pn">
-    <form id="today-pick-form" class="match-log-filters">
-      <label>선수<select name="player"><option value="">선수 선택 안 함</option></select></label>
-      <label>포지션<select name="position"><option value="">포지션 선택 안 함</option></select></label>
-      <div id="today-opponent-field" hidden>
-        <label for="today-opponent">맞라인 상대 챔피언</label>
-        <div class="today-opponent-controls">
-          <input type="search" id="today-opponent-search" aria-label="상대 챔피언 이름 검색" aria-controls="today-opponent" placeholder="이름·초성 검색" autocomplete="off" spellcheck="false">
-          <select id="today-opponent" name="opponent" disabled><option value="">상대 선택 안 함</option></select>
+    <section class="today-spotlight" aria-labelledby="today-spotlight-title">
+      <h2 id="today-spotlight-title">오늘은 이거다!</h2>
+      <div class="today-spotlight-layout">
+        <form id="today-pick-form" class="match-log-filters">
+          <label>선수<select name="player"><option value="">선수 선택 안 함</option></select></label>
+          <label>포지션<select name="position"><option value="">포지션 선택 안 함</option></select></label>
+          <div id="today-opponent-field" hidden>
+            <label for="today-opponent">맞라인 상대 챔피언</label>
+            <div class="today-opponent-controls">
+              <input type="search" id="today-opponent-search" aria-label="상대 챔피언 이름 검색" aria-controls="today-opponent" placeholder="이름·초성 검색" autocomplete="off" spellcheck="false">
+              <select id="today-opponent" name="opponent" disabled><option value="">상대 선택 안 함</option></select>
+            </div>
+          </div>
+          <label>셔플 모드<select name="mode">
+            <option value="">자동</option>
+            <option value="familiar">익숙한 픽</option>
+            <option value="meta">메타 픽</option>
+            <option value="challenge">도전 픽</option>
+          </select></label>
+          <div class="today-pick-actions">
+            <button type="submit" class="roster-btn today-shuffle">🎲 셔플</button>
+            <button type="reset" class="roster-btn today-reset">리셋</button>
+          </div>
+        </form>
+        <div id="today-pick-result" class="today-pick-result" role="status">
+          <div class="today-pick-empty">
+            <span class="today-pick-empty-portrait" aria-hidden="true">?</span>
+            <strong class="today-pick-name">오늘의 챔피언</strong>
+            <p class="today-evidence">셔플을 눌러 추천받아 보세요.</p>
+          </div>
         </div>
+        <section id="today-counter-panel" class="today-counter-panel" aria-live="polite" hidden></section>
       </div>
-      <label>셔플 모드<select name="mode">
-        <option value="">자동</option>
-        <option value="familiar">익숙한 픽</option>
-        <option value="meta">메타 픽</option>
-        <option value="challenge">도전 픽</option>
-      </select></label>
-      <div class="today-pick-actions">
-        <button type="submit" class="roster-btn today-shuffle">🎲 셔플</button>
-        <button type="reset" class="roster-btn today-reset">리셋</button>
-      </div>
-    </form>
-    <section id="today-counter-panel" class="today-counter-panel" aria-live="polite" hidden></section>
-    <div id="today-pick-result" class="today-pick-result" role="status"></div>
+    </section>
     <section class="today-quick" aria-labelledby="today-quick-title">
       <h2 id="today-quick-title">미니 퀵 셀렉트</h2>
       <div id="today-quick-content"><p class="today-evidence">내전 기록을 불러오는 중입니다.</p></div>
@@ -3101,11 +3142,11 @@ function todayLaneRecord(index,player,pos,opponent){
 }
 
 function todayQuickPicks(index,meta){
-  var matchLimit=30;
+  var matchLimit=30, reliableMatches=meta?.reliableMatches??50;
   var names=new Map((meta?.champions||[]).map(function(name){return [todayChampKey(name),name];}));
   var counts=Object.fromEntries(Object.keys(matchPositionLabels).map(function(role){return [role,new Map()];}));
   var matchups=new Map((meta?.matchups||[]).map(function(row){
-    return [row.position+':'+todayChampKey(row.opponent),row.champions];
+    return [row.position+':'+todayChampKey(row.opponent),row];
   }));
   index.all.forEach(function(item){
     var role=counts[item.pos];
@@ -3122,12 +3163,37 @@ function todayQuickPicks(index,meta){
       return b[1].games.size-a[1].games.size||a[1].last-b[1].last||a[1].champ.localeCompare(b[1].champ,'ko');
     }).slice(0,3).map(function(pair){
       var pick=pair[1];
-      return {champ:pick.champ,games:pick.games.size,counters:(matchups.get(role+':'+pair[0])||[]).slice(0,3)};
+      var matchup=matchups.get(role+':'+pair[0]);
+      var counters=(matchup?.champions||[]).slice(0,3).map(function(champ){
+        var stat=matchup.stats?.[champ];
+        var games=stat?.games||0;
+        return {champ:champ,games:games,wins:stat?.wins,
+          sample:games>0&&games<reliableMatches?'표본 '+games+'경기':''};
+      });
+      return {champ:pick.champ,games:pick.games.size,counters:counters};
     });
-    return {role:role,picks:picks};
+    return {role:role,picks:picks,common:todayQuickCommonCounter(picks,reliableMatches)};
   });
 }
-function todayQuickChampion(name,role,size,games){
+function todayQuickCommonCounter(picks,reliableMatches){
+  var found=new Map();
+  picks.forEach(function(pick){
+    pick.counters.forEach(function(counter){
+      if(counter.games<reliableMatches||!(counter.wins>counter.games/2))return;
+      var key=todayChampKey(counter.champ);
+      if(!found.has(key))found.set(key,{champ:counter.champ,opponents:new Set(),floorWinRate:1,games:0});
+      var entry=found.get(key);
+      if(entry.opponents.has(pick.champ))return;
+      entry.opponents.add(pick.champ);
+      entry.floorWinRate=Math.min(entry.floorWinRate,counter.wins/counter.games);
+      entry.games+=counter.games;
+    });
+  });
+  return [...found.values()].filter(function(entry){return entry.opponents.size>=2;}).sort(function(a,b){
+    return b.opponents.size-a.opponents.size||b.floorWinRate-a.floorWinRate||b.games-a.games||a.champ.localeCompare(b.champ,'ko');
+  })[0];
+}
+function todayQuickChampion(name,role,size,detail=''){
   var url=todayPickGuideUrl(name,role);
   var champ=document.createElement(url?'a':'span');
   champ.className='today-quick-champ';
@@ -3135,15 +3201,15 @@ function todayQuickChampion(name,role,size,games){
     champ.href=url;
     champ.target='_blank';
     champ.rel='noopener noreferrer';
-    champ.setAttribute('aria-label',name+' '+matchPositionLabels[role]+' OP.GG 공략 새 탭에서 열기'+(games?' · '+games+'경기':''));
+    champ.setAttribute('aria-label',name+' '+matchPositionLabels[role]+' OP.GG 공략 새 탭에서 열기'+(detail?' · '+detail:''));
   }
   var label=document.createElement('strong');
   label.textContent=name;
   champ.append(todayPortrait(name,size),label);
-  if(games){
-    var frequency=document.createElement('small');
-    frequency.textContent=games+'경기';
-    champ.append(frequency);
+  if(detail){
+    var note=document.createElement('small');
+    note.textContent=detail;
+    champ.append(note);
   }
   return champ;
 }
@@ -3178,14 +3244,14 @@ function renderTodayQuick(content,index,meta){
     lane.picks.forEach(function(pick){
       var row=document.createElement('li');
       row.className='today-quick-row';
-      row.append(todayQuickChampion(pick.champ,lane.role,38,pick.games));
+      row.append(todayQuickChampion(pick.champ,lane.role,38,pick.games+'경기'));
       if(pick.counters.length){
         var counters=document.createElement('ul');
         counters.className='today-quick-counters';
         counters.setAttribute('aria-label',pick.champ+' 카운터');
-        pick.counters.forEach(function(name){
+        pick.counters.forEach(function(counter){
           var item=document.createElement('li');
-          item.append(todayQuickChampion(name,lane.role,30));
+          item.append(todayQuickChampion(counter.champ,lane.role,30,counter.sample));
           counters.append(item);
         });
         row.append(counters);
@@ -3195,15 +3261,30 @@ function renderTodayQuick(content,index,meta){
       list.append(row);
     });
     section.append(head,list);
+    if(lane.common){
+      var common=document.createElement('div');
+      common.className='today-quick-common';
+      var copy=document.createElement('div');
+      copy.className='today-quick-common-copy';
+      var commonTitle=document.createElement('strong');
+      commonTitle.textContent='공통 카운터 · '+lane.picks.length+'명 중 '+lane.common.opponents.size+'명 대응';
+      var covered=document.createElement('p');
+      covered.textContent=[...lane.common.opponents].join(' · ');
+      copy.append(commonTitle,covered);
+      common.append(todayQuickChampion(lane.common.champ,lane.role,34),copy);
+      section.append(common);
+    }
     grid.append(section);
   });
   var note='최근 내전 '+Math.min(index.matchCount,30)+'경기'
     +(meta?' · '+meta.patch+' 패치 카운터':'');
+  if(lanes.some(function(lane){return lane.common;}))note+=' · 공통 카운터는 상성별 '+(meta?.reliableMatches??50)+'경기 이상';
   content.replaceChildren(todayEvidence(note),grid);
 }
 
 function initTodayPick(){
   var form=document.getElementById('today-pick-form'),result=document.getElementById('today-pick-result');
+  var emptyPick=result.firstElementChild;
   var player=form.elements.player,pos=form.elements.position,opponent=form.elements.opponent,mode=form.elements.mode;
   var recentPicks=[],previousMessage='';
   var opponentField=document.getElementById('today-opponent-field'),meta=null;
@@ -3247,13 +3328,13 @@ function initTodayPick(){
     if(value&&!selected)clearPick();
     updateCounterPanel();
   }
-  function clearPick(){result.replaceChildren();}
+  function clearPick(){result.replaceChildren(emptyPick.cloneNode(true));}
   function updateCounterPanel(){
     var rows=todayMatchups(meta,opponent.value,pos.value);
     counterPanel.replaceChildren();
     counterPanel.hidden=!opponent.value;
     if(!opponent.value)return;
-    var title=document.createElement('h2');
+    var title=document.createElement('h3');
     title.textContent='맞라인 상대';
     var hero=document.createElement('div');
     hero.className='today-opponent-hero';
@@ -3331,18 +3412,20 @@ function initTodayPick(){
     event.preventDefault();
     var index=getMatchAppearances();
     var pick=recommendTodayWithMeta(index,meta,player.value,pos.value,opponent.value,mode.value,recentPicks);
-    result.replaceChildren();
     if(!pick){
+      clearPick();
+      var feedback=result.querySelector('.today-pick-empty .today-evidence');
       if(mode.value==='meta'){
-        result.textContent='현재 조건의 최신 패치 추천 데이터가 없습니다.';
+        feedback.textContent='현재 조건의 최신 패치 추천 데이터가 없습니다.';
       }else{
-        result.textContent=pos.value&&index.all.length?'이 포지션의 내전 기록이 아직 없습니다.':'추천할 내전 기록이 아직 없습니다.';
+        feedback.textContent=pos.value&&index.all.length?'이 포지션의 내전 기록이 아직 없습니다.':'추천할 내전 기록이 아직 없습니다.';
       }
       return;
     }
+    result.replaceChildren();
     var pickKey=todayChampKey(pick.champ);
     recentPicks=[pickKey,...recentPicks.filter(function(key){return key!==pickKey;})].slice(0,3);
-    var title=document.createElement('h2');
+    var title=document.createElement('h3');
     title.className='today-pick-title';
     title.textContent='오늘은 너다!';
 
