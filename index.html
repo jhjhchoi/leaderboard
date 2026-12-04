@@ -33,18 +33,27 @@ body{background:#0f172a;color:#f1f5f9;font-family:'Pretendard','Segoe UI',system
 .ceremony-section h3::after{content:"";flex:1;height:1px;background:#364258}
 .ceremony-grid{display:flex;flex-wrap:wrap;gap:10px;--ceremony-card-width:calc((100% - 20px)/3)}
 .ceremony-grid>.ceremony-card{flex:1 1 var(--ceremony-card-width)}
+.ceremony-grid>.ceremony-card.is-wide{flex-basis:100%}
 .ceremony-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:15px;border:1px solid #354259;border-radius:12px;background:#192335}
 .ceremony-card h4{font-size:.9rem;color:#dbe6f7;line-height:1.4}
+.ceremony-trophy{position:relative;display:inline-block;width:24px;height:24px;margin-inline-end:7px;vertical-align:middle;border-radius:6px;color:#e5bd76;background:#d8b16b1c}
+.ceremony-trophy::before{content:"";position:absolute;top:7px;left:5px;width:14px;height:6px;border:1px solid currentColor;border-radius:1px 1px 5px 5px}
+.ceremony-trophy::after{content:"";position:absolute;top:5px;left:8px;width:8px;height:14px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 36%,84% 51%,62% 60%,62% 84%,100% 84%,100% 100%,0 100%,0 84%,38% 84%,38% 60%,16% 51%,0 36%)}
+.ceremony-grid.is-position .ceremony-trophy{color:#b4caff;background:#799bf21c}
+.ceremony-card.is-featured .ceremony-trophy{color:var(--ceremony-gold);background:#d8b16b2b}
 .ceremony-shared{font-size:.67rem;font-weight:600;color:var(--ceremony-gold);margin-inline-start:7px;white-space:nowrap}
 .ceremony-recipients{display:grid;gap:8px}
 .ceremony-recipient{min-width:0}
 .ceremony-recipient+.ceremony-recipient{border-top:1px solid #38445a;padding-top:8px}
-.ceremony-person{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:.95rem;font-weight:800;overflow-wrap:anywhere}
+.ceremony-person{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;color:#93c5fd;font-size:1.14rem;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.ceremony-person .ceremony-role{font-size:.9rem;line-height:1}
 .ceremony-person .action-text{color:inherit}
+.ceremony-card.is-featured .ceremony-person,.ceremony-card.is-grand .ceremony-person{color:var(--ceremony-gold)}
 .ceremony-couple{font-size:.76rem;color:var(--ceremony-muted)}
 .ceremony-champions{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;margin-top:5px}
 .ceremony-champion{display:inline-flex;align-items:center;min-width:0;gap:4px;font-size:.73rem;color:#d8e2f5}
 .ceremony-champion small{font-size:.67rem;color:var(--ceremony-muted);white-space:nowrap}
+.ceremony-card.is-wide .ceremony-champion{padding:3px 7px;border-radius:6px;background:#222e44}
 .ceremony-evidence,.ceremony-rule{font-size:.74rem;line-height:1.55;color:var(--ceremony-muted);overflow-wrap:anywhere}
 .ceremony-evidence{margin-top:3px}
 .ceremony-evidence .match-date-link{font-size:inherit}
@@ -59,6 +68,10 @@ body{background:#0f172a;color:#f1f5f9;font-family:'Pretendard','Segoe UI',system
 .ceremony-card.is-grand .ceremony-rule{grid-column:1/-1;border-color:#6d5941}
 .ceremony-emblem{grid-column:2;grid-row:1/3;display:grid;place-items:center;width:clamp(58px,13vw,112px);aspect-ratio:1;border:1px solid #ad8956;border-radius:50%;background:#382e2b;box-shadow:inset 0 0 0 5px #d2a96324;font-size:clamp(1.45rem,5vw,2.65rem)}
 @media(min-width:1000px){.ceremony-grid.is-position{--ceremony-card-width:calc((100% - 40px)/5)}}
+@media(min-width:700px){
+  .ceremony-card.is-wide .ceremony-recipients{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px}
+  .ceremony-card.is-wide .ceremony-recipient+.ceremony-recipient{border-top:0;padding-top:0;border-inline-start:1px solid #38445a;padding-inline-start:14px}
+}
 @media(max-width:880px){.ceremony-grid{--ceremony-card-width:calc((100% - 10px)/2)}}
 @media(max-width:560px){.ceremony-grid{--ceremony-card-width:100%}.ceremony-header{gap:12px;padding-top:14px}.ceremony-card.is-grand{column-gap:12px}}
 .cg>.data-notice,.cg>.spinner{grid-column:1/-1}
@@ -4811,7 +4824,7 @@ function renderAceDuel(subLbl,yearStr){
 
 function buildSeasonCeremony(year, log, appearances) {
   const players = new Map(ALL.map(name => [name, {name, games:0, wins:0, assists:0, statGames:0,
-    champions:new Map(), positions:new Map(), awards:{mom:0, special:0, spirit:0}}]));
+    champions:new Map(), positions:new Map(), awards:{mom:0, special:0, spirit:0}, awardPicks:new Map()}]));
   const games = log.map((match, index) => ({match, index})).filter(({match}) => match.year===year);
   const recorded = games.filter(({match}) => match.result==='1팀 승'||match.result==='2팀 승');
   const seasonIndices = new Set(recorded.map(({index}) => index));
@@ -4819,8 +4832,13 @@ function buildSeasonCeremony(year, log, appearances) {
 
   for (const {match,index} of recorded) {
     for (const award of Object.keys(matchAwardLabels)) {
-      const recipient = players.get(parseAward(match[award])?.player);
-      if (recipient) recipient.awards[award]++;
+      const result=parseAward(match[award]);
+      const player=players.get(result?.player);
+      if (!player) continue;
+      player.awards[award]++;
+      if (!result.champ) continue;
+      if (!player.awardPicks.has(award)) player.awardPicks.set(award,new Map());
+      tally(player.awardPicks.get(award),result.champ,false);
     }
     const stats = new Map();
     for (const entry of (match.playerKda||'').split('|')) {
@@ -4847,13 +4865,23 @@ function buildSeasonCeremony(year, log, appearances) {
     if (row.won) player.wins++;
     if (row.champ) tally(player.champions,row.champ,row.won);
     if (row.pos) tally(player.positions,row.pos,row.won);
+    const position=player.positions.get(row.pos);
+    if (position&&row.champ) {
+      if (!position.champions) position.champions=new Map();
+      tally(position.champions,row.champ,row.won);
+    }
     const stats=matchStats.get(row.idx)?.get(row.player);
     if (!stats) continue;
     player.assists+=stats[2];
     player.statGames++;
-    if (row.pos) {
-      const position=player.positions.get(row.pos);
-      position.assists=(position.assists||0)+stats[2];
+    if (position) position.assists=(position.assists||0)+stats[2];
+    if (row.champ) {
+      const champion=player.champions.get(row.champ);
+      champion.assists=(champion.assists||0)+stats[2];
+      if (position) {
+        const positionChampion=position.champions.get(row.champ);
+        positionChampion.assists=(positionChampion.assists||0)+stats[2];
+      }
     }
     performances.push({name:row.player,champ:row.champ,date:row.date,index:row.idx,stats});
   }
@@ -4866,6 +4894,14 @@ function buildSeasonCeremony(year, log, appearances) {
   const rankRate=(a,b)=>b.wins*a.games-a.wins*b.games;
   const winLine=(wins,games)=>wins+'승 '+(games-wins)+'패 · '+rate(wins,games);
   const recipient=(names,reason,champions=[],matchIndex=null)=>({names:Array.isArray(names)?names:[names],champions,reason,matchIndex});
+  function signaturePick(picks,metric,label,unit) {
+    const ranked=[...(picks||[])].filter(([,data])=>data[metric]>0);
+    ranked.sort(([nameA,a],[nameB,b])=>b[metric]-a[metric]||nameA.localeCompare(nameB,'ko'));
+    if (!ranked.length) return [];
+    const [name,data]=ranked[0];
+    const tied=ranked[1]?.[1][metric]===data[metric];
+    return [{name,record:label+' '+data[metric]+unit+(tied?' · 공동 최다':'')}];
+  }
   function best(items,compare) {
     const ranked=[...items].sort(compare);
     return ranked.filter(item => compare(item,ranked[0])===0);
@@ -4873,24 +4909,28 @@ function buildSeasonCeremony(year, log, appearances) {
   function scoreBest(items,score) {
     return best(items,(a,b)=>score(b)-score(a));
   }
-  function add(group,title,criterion,honorees,shared=honorees.length>1) {
-    titleGroups[group].push({title,criterion,honorees,shared});
+  function add(group,title,criterion,honorees,{shared=honorees.length>1,wide=false}={}) {
+    titleGroups[group].push({title,criterion,honorees,shared,wide});
   }
   function awardCount(title,award) {
     const label=matchAwardLabels[award];
     const ranked=scoreBest(eligible.filter(p=>p.awards[award]>0),p=>p.awards[award]);
-    add('main',title,'시즌 '+label+' 수상 횟수 1위',ranked.map(p=>recipient(p.name,label+' '+p.awards[award]+'회')));
+    add('main',title,'시즌 '+label+' 수상 횟수 1위',ranked.map(p=>recipient(p.name,label+' '+p.awards[award]+'회',
+      signaturePick(p.awardPicks.get(award),'games',label+' 최다','회'))));
   }
   awardCount('올해의 선수','mom');
   awardCount('보이지 않는 손','special');
   awardCount('소년 가장','spirit');
   add('main','승리 요정','30경기 이상 출전 선수 중 최고 승률',
-    best(eligible.filter(p=>p.games>=30),rankRate).map(p=>recipient(p.name,winLine(p.wins,p.games)+' · '+p.games+'경기')));
+    best(eligible.filter(p=>p.games>=30),rankRate).map(p=>recipient(p.name,winLine(p.wins,p.games)+' · '+p.games+'경기',
+      signaturePick(p.champions,'wins','최다 승리','승'))));
   add('records','점심 출석왕','시즌 최다 출전',
-    scoreBest(eligible,p=>p.games).map(p=>recipient(p.name,p.games+'경기 출전')));
+    scoreBest(eligible,p=>p.games).map(p=>recipient(p.name,p.games+'경기 출전',
+      signaturePick(p.champions,'games','최다 출전','경기'))));
   const assistCandidates=eligible.filter(p=>p.statGames>=30).map(p=>({...p,wins:p.assists,games:p.statGames}));
   add('records','배달 장인','KDA가 기록된 30경기 이상 기준, 경기당 어시스트 1위',
-    best(assistCandidates,rankRate).map(p=>recipient(p.name,(p.assists/p.statGames).toFixed(2)+'개/경기 · '+p.statGames+'경기')));
+    best(assistCandidates,rankRate).map(p=>recipient(p.name,(p.assists/p.statGames).toFixed(2)+'개/경기 · '+p.statGames+'경기',
+      signaturePick(p.champions,'assists','최다 어시스트','개'))));
   const perfect=performances.filter(p=>p.stats[1]===0&&p.stats[0]+p.stats[2]>=5);
   add('records','불사대마왕','0데스 경기 중 킬+어시스트 최다 (최소 5)',
     scoreBest(perfect,p=>p.stats[0]+p.stats[2]).map(p=>recipient(p.name,dateLabel(p.date)+' · '+p.stats.slice(0,3).join('/')+' K/D/A',[p.champ],p.index)));
@@ -4899,13 +4939,11 @@ function buildSeasonCeremony(year, log, appearances) {
     scoreBest(picks,p=>p.games).map(p=>recipient(p.name,p.games+'픽 · '+winLine(p.wins,p.games),[p.champ])));
   add('records','챔피언 컬렉터','시즌에 사용한 챔피언 종류 1위',
     scoreBest(eligible,p=>p.champions.size).map(p=>recipient(p.name,p.games+'경기에서 '+p.champions.size+'종 사용')));
-  const pocket=eligible.map(p=>({name:p.name,picks:[...p.champions]
-    .filter(([,data])=>data.games>=7&&100*data.wins>=65*data.games)
-    .map(([champ,data])=>({champ,...data}))}));
-  add('records','든든한 국밥픽','7픽 이상·승률 65% 이상인 보유 챔피언 수 1위',
-    scoreBest(pocket.filter(p=>p.picks.length),p=>p.picks.length).map(p=>recipient(p.name,
-      '기준을 충족한 챔피언 '+p.picks.length+'종',
-      p.picks.map(c=>({name:c.champ,record:c.wins+'승 / '+c.games+'경기'})))));
+  const longGames=recorded.map(x=>({...x,seconds:Math.round(parseDurMin(x.match.duration)*60),mom:parseAward(x.match.mom)}))
+    .filter(x=>x.seconds>=600&&x.seconds<=5400);
+  add('records','점심 연장전 MVP','경기 길이가 기록된 시즌 최장 경기의 MOM',
+    scoreBest(longGames,x=>x.seconds).filter(x=>players.has(x.mom?.player)).map(x=>recipient(x.mom.player,
+      dateLabel(x.match.date)+' · '+Math.floor(x.seconds/60)+'분 '+x.seconds%60+'초',[x.mom.champ],x.index)));
 
   const pairStats=buildPairStats(recorded.map(x=>x.match),year);
   const duo=Object.entries(pairStats.duo).map(([pair,s])=>({names:pair.split('|'),games:s.g,wins:s.w}));
@@ -4916,39 +4954,46 @@ function buildSeasonCeremony(year, log, appearances) {
     scoreBest(duo,p=>p.games).map(p=>recipient(p.names,'같은 팀 '+p.games+'경기 · '+p.wins+'승')));
   add('records','영혼의 라이벌','상대 팀의 같은 포지션에서 가장 많이 맞붙은 조합',
     scoreBest(lane,p=>p.games).map(p=>recipient(p.names,p.games+'경기 · '+p.names[0]+' '+p.wins+'승 · '+p.names[1]+' '+(p.games-p.wins)+'승')));
-  const longGames=recorded.map(x=>({...x,seconds:Math.round(parseDurMin(x.match.duration)*60),mom:parseAward(x.match.mom)}))
-    .filter(x=>x.seconds>=600&&x.seconds<=5400);
-  add('records','점심 연장전 MVP','경기 길이가 기록된 시즌 최장 경기의 MOM',
-    scoreBest(longGames,x=>x.seconds).filter(x=>players.has(x.mom?.player)).map(x=>recipient(x.mom.player,
-      dateLabel(x.match.date)+' · '+Math.floor(x.seconds/60)+'분 '+x.seconds%60+'초',[x.mom.champ],x.index)));
+  const pocket=eligible.map(p=>({name:p.name,picks:[...p.champions]
+    .filter(([,data])=>data.games>=7&&100*data.wins>=65*data.games)
+    .map(([champ,data])=>({champ,...data}))}));
+  add('records','든든한 국밥픽','7픽 이상·승률 65% 이상인 보유 챔피언 수 1위',
+    scoreBest(pocket.filter(p=>p.picks.length),p=>p.picks.length).map(p=>recipient(p.name,
+      '기준을 충족한 챔피언 '+p.picks.length+'종',
+      p.picks.map(c=>({name:c.champ,record:c.wins+'승 / '+c.games+'경기'})))),{wide:true});
 
   for (const [pos,label] of Object.entries(matchPositionLabels)) {
     const candidates=eligible.filter(p=>p.positions.has(pos)).map(p=>({name:p.name,...p.positions.get(pos)}));
     add('positions',label+'의 정석','해당 포지션 12경기 이상 기준, 최고 승률',
-      best(candidates.filter(p=>p.games>=12),rankRate).map(p=>recipient(p.name,winLine(p.wins,p.games)+' · '+p.games+'경기')));
+      best(candidates.filter(p=>p.games>=12),rankRate).map(p=>recipient(p.name,winLine(p.wins,p.games)+' · '+p.games+'경기',
+        signaturePick(p.champions,'wins','이 포지션 최다 승리','승'))));
     add('positionAppearances',label+' 터줏대감','해당 포지션 최다 출전',
-      scoreBest(candidates,p=>p.games).map(p=>recipient(p.name,p.games+'경기 출전')));
+      scoreBest(candidates,p=>p.games).map(p=>recipient(p.name,p.games+'경기 출전',
+        signaturePick(p.champions,'games','이 포지션 최다 출전','경기'))));
   }
 
   if (year===SEASON_YEARS[0]) {
     const flex=eligible.filter(p=>p.positions.size===5);
     const leastPlayed=p=>Math.min(...[...p.positions.values()].map(pos=>pos.games));
-    add('special','올라운더','다섯 포지션을 모두 뛴 선수 중 최소 출전 포지션의 경기 수 1위',
+    add('special','올라운더','다섯 포지션에 모두 출전한 선수 중, 가장 적게 뛴 포지션에서도 가장 많이 뛴 선수',
       scoreBest(flex,leastPlayed).map(p=>recipient(p.name,Object.entries(matchPositionLabels)
         .map(([pos,label])=>label+' '+p.positions.get(pos).games+'경기').join(' · '))));
     const damage=performances.filter(p=>p.stats.length>=8);
-    function damageRecord(column,label) {
-      return scoreBest(damage.filter(p=>p.stats[column]>0),p=>p.stats[column]).map(p=>recipient(p.name,
-        label+' '+number(p.stats[column])+' · '+dateLabel(p.date),[p.champ],p.index));
+    function damageRecord(column,label,emblem) {
+      return scoreBest(damage.filter(p=>p.stats[column]>0),p=>p.stats[column]).map(p=>({
+        ...recipient(p.name,label+' '+number(p.stats[column])+' · '+dateLabel(p.date),[p.champ],p.index),
+        emblem
+      }));
     }
     add('special','창과 방패','시즌 단일 경기 가한 피해량과 받은 피해량 최고 기록',
-      [...damageRecord(3,'가한 피해량'),...damageRecord(4,'받은 피해량')],false);
+      [...damageRecord(3,'가한 피해량','🔱'),...damageRecord(4,'받은 피해량','🛡️')],{shared:false});
   }
   if (year==='2025') {
     const carries=eligible.filter(p=>p.positions.get('B')?.assists>0);
     add('special','원딜이야? 서폿이야?','원딜 출전 경기에서 누적 어시스트 1위',
       scoreBest(carries,p=>p.positions.get('B').assists).map(p=>recipient(p.name,
-        '원딜 '+p.positions.get('B').games+'경기 · 어시스트 '+number(p.positions.get('B').assists)+'개')));
+        '원딜 '+p.positions.get('B').games+'경기 · 어시스트 '+number(p.positions.get('B').assists)+'개',
+        signaturePick(p.positions.get('B').champions,'assists','원딜 최다 어시스트','개'))));
     const last=[...recorded].sort((a,b)=>b.match.date.localeCompare(a.match.date)||(b.match.row||0)-(a.match.row||0))[0];
     const mom=parseAward(last?.match.mom);
     add('special','파이널 MVP','시즌 마지막 경기의 MOM',
@@ -4975,18 +5020,20 @@ function renderSeasonAwards() {
         .join('<span class="ceremony-couple" aria-hidden="true">×</span>');
       const portraits=honoree.champions.filter(Boolean).map(champion=>{
         const name=typeof champion==='string'?champion:champion.name;
-        return '<span class="ceremony-champion">'+champIcon(name,24)+escape(name)
+        return '<span class="ceremony-champion">'+champIcon(name,level==='is-grand'?34:24)+escape(name)
           +(champion.record?'<small>'+escape(champion.record)+'</small>':'')+'</span>';
       }).join('');
       const matchLink=honoree.matchIndex===null?'':' · <button class="match-date-link" type="button" data-ceremony-match="'
         +honoree.matchIndex+'">경기 보기</button>';
-      return '<div class="ceremony-recipient"><div class="ceremony-person">'+playerLinks+'</div>'
+      const emblem=honoree.emblem?'<span class="ceremony-role" aria-hidden="true">'+honoree.emblem+'</span>':'';
+      return '<div class="ceremony-recipient"><div class="ceremony-person">'+emblem+playerLinks+'</div>'
         +(portraits?'<div class="ceremony-champions">'+portraits+'</div>':'')
         +'<p class="ceremony-evidence">'+escape(honoree.reason)+matchLink+'</p></div>';
     }).join('');
     const heading=level==='is-grand'?'h3':'h4';
     const shared=award.shared?'<span class="ceremony-shared">공동 수상</span>':'';
-    return '<article class="ceremony-card'+(level?' '+level:'')+'"><'+heading+'>'+escape(award.title)+shared+'</'+heading+'>'
+    const trophy=level==='is-grand'?'':'<span class="ceremony-trophy" aria-hidden="true"></span>';
+    return '<article class="ceremony-card'+(level?' '+level:'')+(award.wide?' is-wide':'')+'"><'+heading+'>'+trophy+escape(award.title)+shared+'</'+heading+'>'
       +(level==='is-grand'?'<span class="ceremony-emblem" aria-hidden="true">🏆</span>':'')
       +'<div class="ceremony-recipients">'+(winners||'<p class="ceremony-evidence">선정 기준을 충족한 기록이 없습니다.</p>')+'</div>'
       +'<p class="ceremony-rule"><b>선정 기준</b> '+escape(award.criterion)+'</p></article>';
