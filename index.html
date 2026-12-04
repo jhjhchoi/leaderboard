@@ -45,9 +45,10 @@ body{background:#0f172a;color:#f1f5f9;font-family:'Pretendard','Segoe UI',system
 .ceremony-recipients{display:grid;gap:8px}
 .ceremony-recipient{min-width:0}
 .ceremony-recipient+.ceremony-recipient{border-top:1px solid #38445a;padding-top:8px}
-.ceremony-person{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;padding-block:2px 4px;color:#fff;font-size:1.14rem;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.ceremony-person{--name-accent:#849fce;--name-fill:#849fce24;display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;padding:5px 9px;border-inline-start:2px solid var(--name-accent);background:linear-gradient(90deg,var(--name-fill),transparent);color:#fff;font-size:1.22rem;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.ceremony-card.is-featured .ceremony-person,.ceremony-card.is-grand .ceremony-person{--name-accent:#d1ad70;--name-fill:#d1ad7026}
 .ceremony-person .ceremony-role{font-size:.9rem;line-height:1}
-.ceremony-person .action-text{color:inherit}
+.ceremony-person .action-text{min-width:0;max-width:100%;color:inherit}
 .ceremony-couple{font-size:.76rem;color:var(--ceremony-muted)}
 .ceremony-champions{display:flex;align-items:start;flex-wrap:wrap;gap:5px 10px;margin-top:5px}
 .ceremony-champion{display:grid;min-width:0;max-width:100%;gap:2px;font-size:.73rem;color:#c3cfe2}
