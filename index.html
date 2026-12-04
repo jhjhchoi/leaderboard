@@ -150,7 +150,8 @@ td.rk{color:#94a3b8;font-weight:700}td.nm{text-align:left;font-weight:600}td.cs{
 .match-log-row[hidden]{display:none!important}
 .log-secondary{color:#a1b2ca;font-size:.75rem}
 .match-log-result{display:inline-block;padding:2px 8px;border-radius:4px;background:#334155;color:#cbd5e1;font-size:.72rem;font-weight:800;white-space:nowrap}
-.match-log-result.is-win{background:rgba(74,222,128,.12);color:#86efac}
+.match-log-result.is-team-one{background:#203c52;color:#7dd3fc}
+.match-log-result.is-team-two{background:#3b2d54;color:#d8b4fe}
 .call{border-color:rgba(192,132,252,.35);background:linear-gradient(135deg,rgba(192,132,252,.07),#1e293b)}
 .cy26{border-color:rgba(129,140,248,.35);background:linear-gradient(135deg,rgba(129,140,248,.07),#1e293b)}
 .cy25{border-color:rgba(52,211,153,.35);background:linear-gradient(135deg,rgba(52,211,153,.07),#1e293b)}
@@ -4365,7 +4366,7 @@ function renderMatchLogTimeline(matches,seasonTotals){
     var rows=games.map(function(g){
       var m=g.m, idx=g.idx;
       var t1=parseTeam(m.team1), t2=parseTeam(m.team2);
-      var hasWinner=m.result==='1팀 승'||m.result==='2팀 승';
+      var resultClass=m.result==='1팀 승'?' is-team-one':m.result==='2팀 승'?' is-team-two':'';
       var mom=parseAward(m.mom), spc=parseAward(m.special), spi=parseAward(m.spirit);
 
       var icons1=t1.slice(0,5).map(function(p){return champIcon(p.champ,22);}).join('');
@@ -4388,7 +4389,7 @@ function renderMatchLogTimeline(matches,seasonTotals){
         +'</div>'
         // 결과
         +'<div style="min-width:44px;flex-shrink:0;text-align:center">'
-          +'<span class="match-log-result'+(hasWinner?' is-win':'')+'">'+m.result+'</span>'
+          +'<span class="match-log-result'+resultClass+'">'+m.result+'</span>'
         +'</div>'
         // 팀 아이콘
         +'<div class="match-log-lineups" style="display:flex;align-items:center;gap:6px;flex:1;min-width:200px">'
