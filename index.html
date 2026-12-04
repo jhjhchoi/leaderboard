@@ -35,7 +35,7 @@ body{background:#0f172a;color:#f1f5f9;font-family:'Pretendard','Segoe UI',system
 .ceremony-grid>.ceremony-card{flex:1 1 var(--ceremony-card-width)}
 .ceremony-grid>.ceremony-card.is-wide{flex-basis:100%}
 .ceremony-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:15px;border:1px solid #354259;border-radius:12px;background:#192335}
-.ceremony-card h4{font-size:.9rem;color:#dbe6f7;line-height:1.4}
+.ceremony-card h4{font-size:.9rem;color:#c3cfe2;line-height:1.4}
 .ceremony-trophy{position:relative;display:inline-block;width:24px;height:24px;margin-inline-end:7px;vertical-align:middle;border-radius:6px;color:#e5bd76;background:#d8b16b1c}
 .ceremony-trophy::before{content:"";position:absolute;top:7px;left:5px;width:14px;height:6px;border:1px solid currentColor;border-radius:1px 1px 5px 5px}
 .ceremony-trophy::after{content:"";position:absolute;top:5px;left:8px;width:8px;height:14px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 36%,84% 51%,62% 60%,62% 84%,100% 84%,100% 100%,0 100%,0 84%,38% 84%,38% 60%,16% 51%,0 36%)}
@@ -45,14 +45,16 @@ body{background:#0f172a;color:#f1f5f9;font-family:'Pretendard','Segoe UI',system
 .ceremony-recipients{display:grid;gap:8px}
 .ceremony-recipient{min-width:0}
 .ceremony-recipient+.ceremony-recipient{border-top:1px solid #38445a;padding-top:8px}
-.ceremony-person{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;color:#93c5fd;font-size:1.14rem;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.ceremony-person{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;padding-block:2px 4px;color:#fff;font-size:1.14rem;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
 .ceremony-person .ceremony-role{font-size:.9rem;line-height:1}
 .ceremony-person .action-text{color:inherit}
-.ceremony-card.is-featured .ceremony-person,.ceremony-card.is-grand .ceremony-person{color:var(--ceremony-gold)}
 .ceremony-couple{font-size:.76rem;color:var(--ceremony-muted)}
-.ceremony-champions{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;margin-top:5px}
-.ceremony-champion{display:inline-flex;align-items:center;min-width:0;gap:4px;font-size:.73rem;color:#d8e2f5}
-.ceremony-champion small{font-size:.67rem;color:var(--ceremony-muted);white-space:nowrap}
+.ceremony-champions{display:flex;align-items:start;flex-wrap:wrap;gap:5px 10px;margin-top:5px}
+.ceremony-champion{display:grid;min-width:0;max-width:100%;gap:2px;font-size:.73rem;color:#c3cfe2}
+.ceremony-champion-heading{display:flex;align-items:center;min-width:0;gap:5px}
+.ceremony-champion-heading img{flex:none}
+.ceremony-champion-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ceremony-champion small{color:var(--ceremony-muted);font-size:.67rem;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
 .ceremony-card.is-wide .ceremony-champion{padding:3px 7px;border-radius:6px;background:#222e44}
 .ceremony-evidence,.ceremony-rule{font-size:.74rem;line-height:1.55;color:var(--ceremony-muted);overflow-wrap:anywhere}
 .ceremony-evidence{margin-top:3px}
@@ -4966,10 +4968,10 @@ function buildSeasonCeremony(year, log, appearances) {
     const candidates=eligible.filter(p=>p.positions.has(pos)).map(p=>({name:p.name,...p.positions.get(pos)}));
     add('positions',label+'의 정석','해당 포지션 12경기 이상 기준, 최고 승률',
       best(candidates.filter(p=>p.games>=12),rankRate).map(p=>recipient(p.name,winLine(p.wins,p.games)+' · '+p.games+'경기',
-        signaturePick(p.champions,'wins','이 포지션 최다 승리','승'))));
+        signaturePick(p.champions,'wins','최다 승리','승'))));
     add('positionAppearances',label+' 터줏대감','해당 포지션 최다 출전',
       scoreBest(candidates,p=>p.games).map(p=>recipient(p.name,p.games+'경기 출전',
-        signaturePick(p.champions,'games','이 포지션 최다 출전','경기'))));
+        signaturePick(p.champions,'games','최다 출전','경기'))));
   }
 
   if (year===SEASON_YEARS[0]) {
@@ -5020,7 +5022,8 @@ function renderSeasonAwards() {
         .join('<span class="ceremony-couple" aria-hidden="true">×</span>');
       const portraits=honoree.champions.filter(Boolean).map(champion=>{
         const name=typeof champion==='string'?champion:champion.name;
-        return '<span class="ceremony-champion">'+champIcon(name,level==='is-grand'?34:24)+escape(name)
+        return '<span class="ceremony-champion"><span class="ceremony-champion-heading">'+champIcon(name,level==='is-grand'?34:24)
+          +'<span class="ceremony-champion-name" title="'+escape(name)+'">'+escape(name)+'</span></span>'
           +(champion.record?'<small>'+escape(champion.record)+'</small>':'')+'</span>';
       }).join('');
       const matchLink=honoree.matchIndex===null?'':' · <button class="match-date-link" type="button" data-ceremony-match="'
