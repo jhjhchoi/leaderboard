@@ -380,8 +380,10 @@ th.sh.desc::after{content:' ▼';opacity:1}
 .champ-meta-link:hover,.champ-meta-link:focus-visible{text-decoration:underline;text-underline-offset:3px}
 .champ-meta-link:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
 .champ-meta-player-link{gap:3px;flex-wrap:wrap}
-.today-quick-recent{display:grid;align-content:start;justify-items:center;gap:2px;min-width:0;text-align:center}
-.today-quick-recent .today-quick-champ{width:100%}
+.today-quick-recent{display:grid;justify-items:center;gap:3px;min-width:0;color:#eef2ff;text-align:center}
+.today-quick-recent .today-quick-champ{width:100%;color:inherit;font-size:.83rem}
+.today-quick-recent img{max-width:100%;height:auto}
+.today-quick-recent-links{display:grid;gap:2px;justify-items:center;min-width:0}
 .today-quick-recent .today-history-link{font-size:.7rem;line-height:1.3}
 .today-counter-panel{grid-column:1/-1;margin-top:0;padding:14px 0 0;border-top:1px solid #475569}
 .today-counter-panel>h3{margin:0 0 11px;text-align:center;font-size:.95rem;color:#cbd5e1}
@@ -397,18 +399,23 @@ a.today-counter-champion:focus-visible{outline:2px solid #93c5fd;outline-offset:
 .today-pick-warning h3{color:#fcd897}
 .today-quick{margin-top:16px}
 .today-quick>h2{margin-bottom:6px}
-.today-quick-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
-.today-quick-lane{min-width:0;padding:12px 0 8px;border-top:1px solid #56647f}
-.today-quick-lane h3{display:flex;align-items:center;gap:7px;margin:0 0 7px;color:#e0e7ff;font-size:.96rem}
-.today-quick-lane h3::before{content:"";width:3px;height:1em;border-radius:2px;background:#a78bfa}
-.today-quick-row{display:grid;grid-template-columns:minmax(59px,1fr) minmax(0,3fr);gap:6px;align-items:center}
-.today-quick-head{color:#cbd5e1;font-size:.74rem}
-.today-quick-head>a{padding-left:6px;color:#93c5fd;text-underline-offset:2px}
-.today-quick-head>a:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
+.today-quick-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:14px}
+.today-quick-lane{--recent-width:clamp(65px,29%,230px);min-width:0;border-top:1px solid #637896}
+.today-quick-lane-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-inline-start:3px solid #96b9f0;background:linear-gradient(90deg,#334766,#202e44)}
+.today-quick-lane h3{margin:0;color:#f1f5fe;font-size:1.03rem;line-height:1.25}
+.today-quick-lane-header a{color:#bfdbfe;font-size:.72rem;text-underline-offset:2px}
+.today-quick-lane>.today-evidence{padding:8px 10px}
+.today-quick-row{display:grid;grid-template-columns:minmax(0,var(--recent-width)) minmax(0,1fr);align-items:stretch}
+.today-quick-head{background:#182235;color:#b8c6dc;font-size:.73rem;font-weight:700}
+.today-quick-head span{padding:5px 5px;text-align:center}
+.today-quick-head span:first-child{background:#273853;color:#dfebff}
 .today-quick-list,.today-quick-counters{list-style:none;margin:0;padding:0}
-.today-quick-list>.today-quick-row{padding:7px 0;border-top:1px solid #354258}
-.today-quick-list>.today-quick-row:first-child{margin-top:5px}
-.today-quick-counters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-left:1px solid #354258;padding-left:5px}
+.today-quick-list>.today-quick-row{border-top:1px solid #384862}
+.today-quick-row .today-quick-recent{align-content:center;padding:6px 3px;background:#23324a}
+.today-quick-opponents{display:grid;min-width:0;align-content:center;padding:6px 3px;border-inline-start:1px solid #384862;background:#1a2538}
+.today-quick-opponents>.today-evidence{text-align:center}
+.today-quick-counters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.today-quick-counters>li+li{border-inline-start:1px solid #324159}
 .today-quick-champ{display:grid;justify-items:center;gap:2px;min-width:0;color:#e2e8f0;font-size:.75rem;line-height:1.3;text-align:center;overflow-wrap:anywhere;text-decoration:none}
 .today-quick-counters>li{min-width:0}
 .today-quick-name{max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -418,23 +425,20 @@ a.today-quick-champ:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;b
 .today-quick-champ small{color:#b2c4de;font-size:.7rem}
 .today-counter-list .today-matchup-stats,.today-quick-champ .today-matchup-stats{display:grid;justify-items:center;color:#b2c4de;font-size:clamp(.58rem,3.8cqw,.7rem);line-height:1.35;white-space:nowrap}
 .today-matchup-sample-low{color:#fca5a5;font-weight:700}
-.today-quick-common{display:grid;gap:6px;margin-top:9px;padding:9px 8px;border-top:1px solid #554775;background:linear-gradient(90deg,#30264180,transparent 82%)}
-.today-quick-common>strong{color:#dfd1ff;font-size:.76rem}
-.today-quick-common-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px;list-style:none;margin:2px 0 0;padding:0}
+.today-quick-common{display:grid;gap:6px;margin-top:7px;padding:8px;border-top:1px solid #766198;border-inline-start:3px solid #a98cdb;background:linear-gradient(90deg,#322744,#24253b)}
+.today-quick-common h4{margin:0;color:#e7dbff;font-size:.83rem}
+.today-quick-common-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;list-style:none;margin:2px 0 0;padding:0}
 .today-quick-common-list li{min-width:0}
+.today-quick-common-list .today-quick-common-empty{display:grid;place-content:start center;min-height:74px;padding-top:8px;color:#a9bad1;font-size:.68rem;text-align:center}
+.today-quick-common-empty span[aria-hidden]{font-size:1rem}
 .today-quick-common p{margin:0;color:#d2c7e5;font-size:.75rem;line-height:1.4;overflow-wrap:anywhere}
 @container (min-width:720px){
   #today-pick-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.85fr) minmax(0,.85fr) auto}
   #today-opponent-field{grid-column:auto}
-  .today-quick-head{display:flex;gap:6px}
-  .today-quick-head>a{padding:0}
-  .today-quick-head>a::before{content:"·";margin-right:6px;color:#cbd5e1}
-  .today-quick-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:5px}
-  .today-quick-list>.today-quick-row{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(70px,auto) minmax(74px,1fr);gap:7px;align-items:start;margin:0;padding:8px;border-top:1px solid #354258}
-  .today-quick-list>.today-quick-row:first-child{margin-top:0}
-  .today-quick-list>.today-quick-row+.today-quick-row{border-inline-start:1px solid #354258}
-  .today-quick-counters{border-left:0;border-top:1px solid #354258;padding:7px 0 0}
+  .today-quick-row .today-quick-recent{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;padding:7px 9px}
+  .today-quick-opponents{padding:8px}
 }
+@container (max-width:380px){.today-quick-opponents .today-matchup-stats{white-space:normal;text-align:center}}
 @media(max-width:480px){.match-list-panel{padding:14px}.match-list-entry{gap:5px;padding:8px}.match-list-filters{gap:5px}}
 </style>
 </head>
@@ -3777,11 +3781,9 @@ function todayQuickCommonCounters(picks,reliableMatches,minWinRate){
       entry.games+=stat.games;
     });
   });
-  var ranked=[...found.values()].filter(function(entry){return entry.opponents.size>=2;}).sort(function(a,b){
+  return [...found.values()].filter(function(entry){return entry.opponents.size>=2;}).sort(function(a,b){
     return b.opponents.size-a.opponents.size||b.floorWinRate-a.floorWinRate||b.games-a.games||a.champ.localeCompare(b.champ,'ko');
-  });
-  var full=ranked.filter(function(entry){return entry.opponents.size===picks.length;});
-  return (full.length?full:ranked).slice(0,5);
+  }).slice(0,5);
 }
 function todayQuickChampion(name,role,size,{detail='',counter}={}){
   var url=todayPickGuideUrl(name,role);
@@ -3865,32 +3867,40 @@ function initTodayQuickTooltip(content){
 function todayQuickCommonRow(lane){
   var common=document.createElement('div');
   common.className='today-quick-common';
-  var label=document.createElement('strong');
+  var label=document.createElement('h4');
   label.textContent='두루 상대하기 좋은 챔피언';
   var detail=document.createElement('p');
   var list=document.createElement('ul');
   list.className='today-quick-common-list';
-  function addChampion(champ,record=''){
+  var shown=new Set();
+  function addChampion(champ,record){
     var item=document.createElement('li');
     item.append(todayQuickChampion(champ,lane.role,34,{detail:record}));
     list.append(item);
+    shown.add(todayChampKey(champ));
   }
   if(lane.common.length){
-    var allCovered=lane.common[0].opponents.size===lane.picks.length;
-    detail.textContent=(allCovered?'최근 등장 '+lane.picks.length+'명 모두 확인':'일부 상대만 확인')
-      +' · 상성별 '+lane.reliableMatches+'경기 이상 · 승률 '+lane.minWinRate+'% 이상';
+    detail.textContent='상성 후보 기준 · 상대별 '+lane.reliableMatches+'경기 이상 · 승률 '+lane.minWinRate+'% 이상';
     lane.common.forEach(function(entry){
       var record=entry.opponents.size+'/'+lane.picks.length+'명 · 최저 '+(entry.floorWinRate*100).toFixed(1)+'%';
       addChampion(entry.champ,record);
     });
   }else if(lane.fallback.length){
     detail.textContent='이 포지션의 패치 추천 · 공통 상성 확인 전';
-    lane.fallback.slice(0,5).forEach(function(name){addChampion(name);});
   }else{
     detail.textContent='비교할 상성 통계가 아직 없어요.';
   }
-  common.append(label,detail);
-  if(list.childElementCount)common.append(list);
+  for(var champ of lane.fallback){
+    if(shown.size===5)break;
+    if(!shown.has(todayChampKey(champ)))addChampion(champ,'패치 추천');
+  }
+  while(list.childElementCount<5){
+    var empty=document.createElement('li');
+    empty.className='today-quick-common-empty';
+    empty.innerHTML='<span aria-hidden="true">–</span><span>후보 없음</span>';
+    list.append(empty);
+  }
+  common.append(label,detail,list);
   return common;
 }
 function renderTodayQuick(content,index,meta){
@@ -3904,9 +3914,19 @@ function renderTodayQuick(content,index,meta){
   lanes.forEach(function(lane){
     var section=document.createElement('section');
     section.className='today-quick-lane';
+    var header=document.createElement('header');
+    header.className='today-quick-lane-header';
     var title=document.createElement('h3');
     title.textContent=matchPositionLabels[lane.role];
-    section.append(title);
+    title.id='today-quick-lane-'+lane.role;
+    section.setAttribute('aria-labelledby',title.id);
+    var sourceLink=document.createElement('a');
+    sourceLink.textContent='포로지지';
+    sourceLink.href=meta?.positions?.[lane.role]?.source||'https://poro.gg/?hl=ko-KR&region=KR';
+    sourceLink.target='_blank';
+    sourceLink.rel='noopener noreferrer';
+    header.append(title,sourceLink);
+    section.append(header);
     if(!lane.picks.length){
       section.append(todayEvidence('이 포지션의 최근 출전 기록이 없습니다.'),todayQuickCommonRow(lane));
       grid.append(section);
@@ -3914,12 +3934,9 @@ function renderTodayQuick(content,index,meta){
     }
     var head=document.createElement('div');
     head.className='today-quick-row today-quick-head';
-    var recent=document.createElement('span'), counter=document.createElement('a');
+    var recent=document.createElement('span'), counter=document.createElement('span');
     recent.textContent='최근 등장';
-    counter.textContent='포로지지';
-    counter.href=meta?.positions?.[lane.role]?.source||'https://poro.gg/?hl=ko-KR&region=KR';
-    counter.target='_blank';
-    counter.rel='noopener noreferrer';
+    counter.textContent='상대 카운터';
     head.append(recent,counter);
 
     var list=document.createElement('ul');
@@ -3929,8 +3946,9 @@ function renderTodayQuick(content,index,meta){
       row.className='today-quick-row';
       var recentPick=document.createElement('div');
       recentPick.className='today-quick-recent';
-      recentPick.append(todayQuickChampion(pick.champ,lane.role,38),
-        todayMatchHistoryLink('내전 '+pick.games+'경기',pick.champ,pick.items,'경기'));
+      var recentLinks=document.createElement('div');
+      recentLinks.className='today-quick-recent-links';
+      recentLinks.append(todayMatchHistoryLink('내전 '+pick.games+'경기',pick.champ,pick.items,'경기'));
       if(pick.source&&pick.counters.length){
         var source=document.createElement('a');
         source.className='today-quick-source';
@@ -3939,9 +3957,11 @@ function renderTodayQuick(content,index,meta){
         source.target='_blank';
         source.rel='noopener noreferrer';
         source.setAttribute('aria-label',pick.champ+' '+matchPositionLabels[lane.role]+' 포로지지 상성 통계 새 탭에서 열기');
-        recentPick.append(source);
+        recentLinks.append(source);
       }
-      row.append(recentPick);
+      recentPick.append(todayQuickChampion(pick.champ,lane.role,42),recentLinks);
+      var opponents=document.createElement('div');
+      opponents.className='today-quick-opponents';
       if(pick.counters.length){
         var counters=document.createElement('ul');
         counters.className='today-quick-counters';
@@ -3951,10 +3971,11 @@ function renderTodayQuick(content,index,meta){
           item.append(todayQuickChampion(counter.champ,lane.role,30,{counter:counter}));
           counters.append(item);
         });
-        row.append(counters);
+        opponents.append(counters);
       }else{
-        row.append(todayEvidence('카운터 통계 없음'));
+        opponents.append(todayEvidence('카운터 통계 없음'));
       }
+      row.append(recentPick,opponents);
       list.append(row);
     });
     section.append(head,list,todayQuickCommonRow(lane));
