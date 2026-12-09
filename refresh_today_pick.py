@@ -6,6 +6,7 @@ import os
 import tempfile
 import time
 from datetime import datetime, timedelta, timezone
+from http.client import HTTPException
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.error import HTTPError
@@ -37,20 +38,24 @@ HOUSE_OPPONENTS = {
 KST = timezone(timedelta(hours=9))
 
 
-def fetch(url):
+def fetch(url, *, allow_missing=False):
     request = Request(url, headers={'User-Agent': BOT + '/1.0'})
-    with urlopen(request, timeout=20) as response:
-        return response.read().decode('utf-8')
+    try:
+        with urlopen(request, timeout=20) as response:
+            return response.read().decode('utf-8')
+    except (OSError, HTTPException, UnicodeDecodeError) as error:
+        if isinstance(error, HTTPError):
+            if allow_missing and error.code == 404:
+                return ''
+            final_url = error.geturl()
+            if final_url and final_url != url:
+                url = f'{url} (redirected to {final_url})'
+        raise OSError(f'GET {url}: {error}') from error
 
 
 def robots_for(origin):
     parser = RobotFileParser()
-    try:
-        parser.parse(fetch(origin + '/robots.txt').splitlines())
-    except HTTPError as error:
-        if error.code != 404:
-            raise
-        parser.parse([])
+    parser.parse(fetch(origin + '/robots.txt', allow_missing=True).splitlines())
     return parser
 
 
