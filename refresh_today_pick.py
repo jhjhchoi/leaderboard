@@ -27,6 +27,7 @@ LANE_LABELS = {'T': '탑', 'J': '정글', 'M': '미드', 'B': '원딜', 'S': '�
 RANKED_QUEUES = 420440
 PLATINUM_PLUS = 3
 RELIABLE_MATCHES = 50
+BROAD_MIN_WIN_RATE = 48
 SAMPLED_PLAY_RANK = 8
 HOUSE_OPPONENTS = {
     'T': ('세트', '잭스'),
@@ -107,7 +108,7 @@ def matchup_shortlists(rows, champions_by_id):
                 or opponent_id not in champions_by_id):
             continue
         games, wins = row['plays'], row['wins']
-        if games > 0 and 0 <= wins < games / 2:
+        if games > 0 and 0 <= wins <= games:
             # Each source payload includes both directions of the matchup.
             candidates.setdefault((position, champion_id), {})[opponent_id] = (games - wins, games)
 
@@ -116,18 +117,23 @@ def matchup_shortlists(rows, champions_by_id):
         role = by_position[position]
         champion = champions_by_id[champion_id]
         # Pull small samples toward 50% when ranking candidates.
-        ranked = sorted(threats, key=lambda cid: (
+        ranked = sorted((cid for cid, (wins, games) in threats.items() if wins * 2 > games), key=lambda cid: (
             threats[cid][1] >= RELIABLE_MATCHES,
             (threats[cid][0] + 10) / (threats[cid][1] + 20), threats[cid][1], cid
         ), reverse=True)
         selected = {champions_by_id[cid]['name']: threats[cid] for cid in ranked[:3]}
+        broad = {champions_by_id[cid]['name']: (wins, games)
+                 for cid, (wins, games) in sorted(threats.items())
+                 if games >= RELIABLE_MATCHES and wins * 100 >= BROAD_MIN_WIN_RATE * games}
+        if not selected and not broad:
+            continue
         names = sorted(selected)
         matchups.append({
             'position': role,
             'opponent': champion['name'],
             'champions': names,
             'source': f"{BASE}/champions/{champion['id'].lower()}/sr/{LANES[role]}?{QUERY}",
-            'stats': {name: {'wins': selected[name][0], 'games': selected[name][1]} for name in names},
+            'stats': {name: {'wins': wins, 'games': games} for name, (wins, games) in {**broad, **selected}.items()},
         })
     return matchups
 
@@ -135,7 +141,8 @@ def matchup_shortlists(rows, champions_by_id):
 def candidate_set(data):
     return (data['realmPatch'],
             {role: set(row['champions']) for role, row in data['positions'].items()},
-            {(row['position'], row['opponent']): set(row['champions']) for row in data['matchups']},
+            {(row['position'], row['opponent']): (set(row['champions']), set(row.get('stats', {})))
+             for row in data['matchups']},
             set(data.get('champions', [])))
 
 
@@ -186,7 +193,8 @@ def refresh(current):
 
     matchups = matchup_shortlists(rows_by_matchup.values(), champions_by_id)
     matchups = [row for row in matchups if robots.can_fetch(BOT, row['source'])]
-    counts = {role: sum(row['position'] == role for row in matchups) for role in LANES}
+    counts = {role: sum(row['position'] == role and bool(row['champions']) for row in matchups)
+              for role in LANES}
     if min(counts.values()) < 2:
         raise ValueError(f'PORO.GG has too few qualifying matchups for a position: {counts}')
     print(', '.join(f'{LANE_LABELS[role]} {count}' for role, count in counts.items()), flush=True)
@@ -195,6 +203,7 @@ def refresh(current):
             'reviewedAt': datetime.now(KST).date().isoformat(), 'sourceName': 'PORO.GG',
             'opponentSelection': '한국어 챔피언 목록 전체',
             'counterMetric': '플래티넘+ 맞라인 승률', 'reliableMatches': RELIABLE_MATCHES,
+            'broadMinWinRate': BROAD_MIN_WIN_RATE,
             'champions': sorted(champ['name'] for champ in champions.values()),
             'positions': positions, 'matchups': matchups}
 
