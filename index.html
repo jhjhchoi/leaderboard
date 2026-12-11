@@ -4236,30 +4236,111 @@ function buildMatchPopupHtml(match){
   var disputedAwards=(match.result==='1팀 승'||match.result==='2팀 승')
     &&(awardOnWrongTeam(mom,losers)||awardOnWrongTeam(spc,losers)||awardOnWrongTeam(spi,winners));
 
-  // 전 선수 스탯 파싱
-  // 2024/2025: "pName:k/d/a|..."  (3개 값)
-  // 2026: "pName:k/d/a/ddealt/dtaken/dpm/dtpm/gpm|..."  (8개 값)
-  var kdaMap={};
-  var is2026=(match.year==='2026');
-  if(match.playerKda){
-    match.playerKda.split('|').forEach(function(e){
-      var idx=e.indexOf(':');if(idx<0)return;
-      var name=e.substring(0,idx).trim();
-      var parts=e.substring(idx+1).trim().split('/');
-      if(parts.length<3)return;
-      var k=+parts[0],d=+parts[1],a=+parts[2];
-      var stat={k:k,d:d,a:a,kda:d>0?Math.round((k+a)/d*100)/100:k+a};
-      if(parts.length>=8){
-        stat.ddealt=+parts[3]; stat.dtaken=+parts[4];
-        stat.dpm=+parts[5];    stat.dtpm=+parts[6];    stat.gpm=+parts[7];
-      }
-      kdaMap[name]=stat;
-    });
+  // 경기 상세에는 선택한 경기의 원본 기록만 사용한다.
+  var kdaMap=Object.create(null), issues=Object.create(null), seen=new Set();
+  var details=[], is2026=(String(match.year)==='2026');
+  var rosterNames=new Set(allPlayers.map(function(p){return p.player;}));
+  var guests=new Set(['탑내커','또벅초','쪼비']);
+  var hasUnlistedStats=false;
+  function safeText(text){
+    return String(text).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});
   }
-  // 보완: insights topKDA에서 누락 선수 채우기
-  var ins=window._insights||{};
-  (ins.topKDA||[]).filter(function(r){return r.date===match.date;})
-    .forEach(function(r){if(!kdaMap[r.player])kdaMap[r.player]={kda:r.kda,k:r.k,d:r.d,a:r.a};});
+  function report(name,kind,reason){
+    if(kind==='missing'&&guests.has(name))return;
+    if(name){
+      if(!issues[name])issues[name]={missing:false,invalid:false};
+      issues[name][kind]=true;
+    }
+    details.push({name:name,kind:kind,reason:reason});
+  }
+  function statNumber(raw,fraction){
+    if(raw==null||raw==='')return {kind:'missing'};
+    if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(raw)||(!fraction&&raw.includes('.')))return {kind:'invalid'};
+    var n=Number(raw.replace(/,/g,''));
+    return Number.isFinite(n)&&n<=Number.MAX_SAFE_INTEGER?{value:n}:{kind:'invalid'};
+  }
+  var labels=['킬','데스','어시스트','가한 피해량','받은 피해량','분당 가한 피해량','분당 받은 피해량','분당 골드'];
+  var keys=['k','d','a','ddealt','dtaken','dpm','dtpm','gpm'];
+  var entries=String(match.playerKda||'').split('|');
+  entries.forEach(function(entry,i){
+    var row=entry.trim();
+    if(!row){
+      if(i>0&&i<entries.length-1)report(null,'missing','선수 기록 '+(i+1)+'번째 항목이 비어 있어요.');
+      return;
+    }
+    var colon=row.indexOf(':');
+    var name=colon>0?row.slice(0,colon).trim():'';
+    if(!name){
+      report(null,'invalid','선수 기록 '+(i+1)+'번째 항목에 이름 또는 구분자(:)가 없어요.');
+      return;
+    }
+    if(seen.has(name)){
+      delete kdaMap[name];
+      report(name,'invalid','같은 이름의 기록이 중복돼 수치를 표시하지 않아요.');
+      return;
+    }
+    seen.add(name);
+    if(rosterNames.size&&!rosterNames.has(name)){
+      hasUnlistedStats=true;
+      report(name,'invalid','이 경기의 출전 명단에 없는 이름이에요. 닉네임을 확인해 주세요.');
+      return;
+    }
+    var parts=row.slice(colon+1).split('/').map(function(v){return v.trim();});
+    if(parts.length>8){
+      report(name,'invalid','기록에 값이 너무 많아요. 슬래시(/) 구분을 확인해 주세요.');
+      return;
+    }
+    var stat=Object.create(null);
+    var last=is2026||parts.length>3?8:3;
+    for(var j=0;j<last;j++){
+      var result=statNumber(parts[j],j>=5);
+      if(result.kind)report(name,result.kind,labels[j]+(result.kind==='missing'?' 값 없음':' 값의 형식이 잘못됐어요.'));
+      else stat[keys[j]]=result.value;
+    }
+    if(stat.k==null||stat.d==null||stat.a==null)return;
+    stat.kda=stat.d>0?Math.round((stat.k+stat.a)/stat.d*100)/100:stat.k+stat.a;
+    kdaMap[name]=stat;
+  });
+  rosterNames.forEach(function(name){
+    if(!seen.has(name))report(name,'missing','이 선수의 기록이 없어요.');
+  });
+  function teamRosterValid(raw,players){
+    var slots=String(raw||'').split('|');
+    var items=slots.filter(function(x){return x.trim();});
+    var hasEmptySlot=slots.slice(1,-1).some(function(x){return !x.trim();});
+    return !hasEmptySlot&&items.length===players.length&&players.length>0
+      &&players.every(function(p){return p.player&&p.champ&&allPlayers.filter(function(x){return x.player===p.player;}).length===1;});
+  }
+  var t1RosterOK=teamRosterValid(match.team1,t1), t2RosterOK=teamRosterValid(match.team2,t2);
+  if(!t1RosterOK||!t2RosterOK)report(null,match.team1&&match.team2?'invalid':'missing','팀 로스터가 비어 있거나 형식·중복을 확인해야 해요.');
+  // Uneven lineups are valid. Only an unlisted stat line makes a team that
+  // could still hold another player uncertain.
+  function rosterHasDenominator(players,rosterOK,label){
+    if(!rosterOK)return false;
+    if(hasUnlistedStats&&players.length<5){
+      report(null,'invalid',label+' 명단이 불완전하거나 누락 선수의 소속을 확인할 수 없어 팀 합계와 비율을 숨겨요.');
+      return false;
+    }
+    return true;
+  }
+  t1RosterOK=rosterHasDenominator(t1,t1RosterOK,'1팀');
+  t2RosterOK=rosterHasDenominator(t2,t2RosterOK,'2팀');
+  function recordStatus(name){
+    var issue=issues[name];
+    return issue?(issue.invalid?'입력 확인 필요':issue.missing?(kdaMap[name]?'일부 기록 없음':'기록 없음'):''):'';
+  }
+  function recordNotice(){
+    if(!details.length)return '';
+    var invalid=details.some(function(d){return d.kind==='invalid';});
+    var missing=details.some(function(d){return d.kind==='missing';});
+    return '<details class="data-notice match-record-notice">'
+      +'<summary style="cursor:pointer;font-weight:700">'+(invalid?'입력 확인 필요':'')
+      +(invalid&&missing?' · ':'')+(missing?'기록 없음':'')+'</summary>'
+      +'<p style="margin-top:6px">선택한 경기의 기록만 표시해요. 빠진 값이 있으면 해당 팀 합계와 비율이 숨겨질 수 있어요.</p>'
+      +'<ul style="margin:6px 0 0;padding-left:1.25em">'+details.map(function(d){
+        return '<li>'+(d.name?safeText(d.name)+' · ':'')+safeText(d.reason)+'</li>';
+      }).join('')+'</ul></details>';
+  }
 
   // KDA 색상 코딩: 무데스→보라 / 4+→초록 / 2.5+→파랑 / 1.5+→노랑 / 미만→빨강
   function kdaColor(kda){
@@ -4284,6 +4365,7 @@ function buildMatchPopupHtml(match){
 
   function playerRow(p, isWinner, teamMaxKA, posIdx, posArr, teamK, teamDmg){
     var inAN=AN[p.player];
+    var isGuest=guests.has(p.player);
     var kda=kdaMap[p.player];
     var ka=kda?(kda.k+kda.a):0;
     var barPct=teamMaxKA>0?Math.min(100,Math.round(ka/teamMaxKA*100)):0;
@@ -4291,15 +4373,18 @@ function buildMatchPopupHtml(match){
     var kdaCol=kdaColor(kda);
     var posStr=(posIdx!==undefined&&posArr)?posTag(posArr[posIdx]||''):'';
     // 프로씬 지표: 킬관여율 KP% (팀 킬 대비 K+A), 딜지분 DMG% (팀 딜량 대비)
-    var kpStr=(kda&&teamK>0)?'<span style="color:#818cf8;font-size:.66rem;margin-left:6px" title="킬관여율 — 팀 킬 중 킬/어시스트로 관여한 비율">KP '+Math.round(ka/teamK*100)+'%</span>':'';
-    var dmgShareStr=(kda&&kda.ddealt&&teamDmg>0)?'<span style="color:#fb923c;font-size:.66rem;margin-left:5px" title="딜지분 — 팀 전체 딜량 중 비율">딜 '+Math.round(kda.ddealt/teamDmg*100)+'%</span>':'';
+    var inconsistentKP=kda&&teamK!==null&&ka>teamK;
+    if(inconsistentKP)report(p.player,'invalid','킬과 어시스트의 합이 팀 킬보다 커서 킬 관여율을 숨겨요.');
+    var kpStr=(kda&&teamK>0&&!inconsistentKP)?'<span style="color:#818cf8;font-size:.66rem;margin-left:6px" title="킬관여율 — 팀 킬 중 킬/어시스트로 관여한 비율">KP '+Math.round(ka/teamK*100)+'%</span>':'';
+    var dmgShareStr=(kda&&kda.ddealt!=null&&teamDmg>0)?'<span style="color:#fb923c;font-size:.66rem;margin-left:5px" title="딜지분 — 팀 전체 딜량 중 비율">딜 '+Math.round(kda.ddealt/teamDmg*100)+'%</span>':'';
 
     return'<div style="padding:8px 0;border-bottom:1px solid rgba(51,65,85,.22)">'
       // 1줄: 챔프아이콘 + 포지션 + 등급 + 선수명 + 수상아이콘 + KDA 뱃지
       +'<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">'
         +champIcon(p.champ,24)+posStr
         +(inAN?at(inAN.t):'')
-        +'<span style="font-size:.82rem;font-weight:700;color:#f1f5f9;flex:1">'+p.player+'</span>'
+        +'<span style="font-size:.82rem;font-weight:700;color:#f1f5f9;flex:1">'+safeText(p.player)
+          +(isGuest?' <small style="color:#a9bad1;font-size:.65rem;font-weight:500">게스트 · 집계 제외</small>':'')+'</span>'
         +(awardIconMap[p.player]?'<span style="font-size:.8rem">'+awardIconMap[p.player]+'</span>':'')
         +(kda?'<span class="tip-icon" data-tip-id="popup-kda" style="font-size:.78rem;font-weight:900;color:'+kdaCol
           +';background:rgba(255,255,255,.06);padding:1px 8px;border-radius:4px;cursor:pointer;width:auto;border:none">'
@@ -4312,10 +4397,12 @@ function buildMatchPopupHtml(match){
           +'<b style="color:#4ade80">'+kda.k+'</b><span style="color:#334155">/</span>'
           +'<b style="color:#f87171">'+kda.d+'</b><span style="color:#334155">/</span>'
           +'<b style="color:#60a5fa">'+kda.a+'</b>'
-          +'<span style="color:#94a3b8;font-size:.68rem;margin-left:4px">'+p.champ+'</span>'
+          +'<span style="color:#94a3b8;font-size:.68rem;margin-left:4px">'+safeText(p.champ)+'</span>'
           +kpStr+dmgShareStr
+          +(recordStatus(p.player)?'<span style="color:#fbbf24;font-size:.68rem">'+recordStatus(p.player)+'</span>':'')
         +'</div>'
-        :'<div style="font-size:.68rem;color:#94a3b8;padding-left:30px;margin-bottom:5px">'+p.champ+' · 데이터 없음</div>'
+        :'<div style="font-size:.68rem;color:#94a3b8;padding-left:30px;margin-bottom:5px">'+safeText(p.champ)
+          +(isGuest&&!recordStatus(p.player)?'':' · '+(recordStatus(p.player)||'기록 없음'))+'</div>'
       )
       // 3줄: K+A 기여도 바 — 팀 내 킬·어시스트 기여 비율
       +'<div class="tip-icon" data-tip-id="popup-bar" style="display:flex;align-items:center;gap:6px;padding-left:30px;margin-bottom:'+(is2026&&kda&&kda.dpm?'6px':'0')+';cursor:pointer;width:auto;border:none">'
@@ -4330,7 +4417,7 @@ function buildMatchPopupHtml(match){
         +'<span style="font-size:.64rem;color:#475569;min-width:20px;text-align:right">'+(kda?ka:'')+'</span>'
       +'</div>'
       // 2026 전용: 가한 피해량 / 받은 피해량 바 (흐릿하게 — 정보 강약 조절)
-      +(is2026&&kda&&(kda.ddealt||kda.dtaken)
+      +(is2026&&kda&&(kda.ddealt!=null||kda.dtaken!=null)
         ?(function(){
           function dmgBar(label,val,max,col){
             var pct=max>0?Math.min(100,Math.round(val/max*100)):0;
@@ -4339,25 +4426,25 @@ function buildMatchPopupHtml(match){
               +'<div style="flex:1;height:3px;background:#1e293b;border-radius:2px;overflow:hidden">'
                 +'<div style="width:'+pct+'%;height:100%;background:'+col+';border-radius:2px"></div>'
               +'</div>'
-              +'<span style="font-size:.62rem;color:'+col+';min-width:48px;text-align:right">'+(val>0?val.toLocaleString():'—')+'</span>'
+              +'<span style="font-size:.62rem;color:'+col+';min-width:48px;text-align:right">'+val.toLocaleString()+'</span>'
             +'</div>';
           }
           return'<div style="display:flex;flex-direction:column;gap:2px;margin-top:3px">'
-            +(kda.ddealt?dmgBar('가한피해',kda.ddealt,maxDdealt,'#fb923c'):'')
-            +(kda.dtaken?dmgBar('받은피해',kda.dtaken,maxDtaken,'#818cf8'):'')
+            +(kda.ddealt!=null?dmgBar('가한피해',kda.ddealt,maxDdealt,'#fb923c'):'')
+            +(kda.dtaken!=null?dmgBar('받은피해',kda.dtaken,maxDtaken,'#818cf8'):'')
           +'</div>';
         })()
         :'')
     +'</div>';
   }
 
-  function teamBlock(players, isWinner, label){
+  function teamBlock(players, isWinner, label, rosterOK){
     var borderCol=isWinner?winCol:loseCol;
     // 팀 내 최대 K+A (바 정규화 기준) + 팀 합계 (KP%·딜지분 분모, 헤더 K/D/A 표기)
-    var teamMaxKA=1,teamK=0,teamD=0,teamA=0,teamDmg=0,hasKda=false;
+    var teamMaxKA=1,teamK=0,teamD=0,teamA=0,teamDmg=0,hasKda=rosterOK,hasDamage=rosterOK;
     players.forEach(function(p){
-      var kd=kdaMap[p.player];if(!kd)return;
-      hasKda=true;
+      var kd=kdaMap[p.player];if(!kd){hasKda=false;hasDamage=false;return;}
+      if(kd.ddealt==null)hasDamage=false;
       if(kd.k+kd.a>teamMaxKA)teamMaxKA=kd.k+kd.a;
       teamK+=kd.k;teamD+=kd.d;teamA+=kd.a;teamDmg+=kd.ddealt||0;
     });
@@ -4376,7 +4463,7 @@ function buildMatchPopupHtml(match){
         +label+(isWinner?' <span style="background:'+winCol+';color:#0f172a;border-radius:4px;padding:1px 6px;font-size:.65rem">승</span>':'')
         +teamKdaHtml
       +'</div>'
-      +players.map(function(p,i){return playerRow(p,isWinner,teamMaxKA,i,posArr,teamK,teamDmg);}).join('')
+      +players.map(function(p,i){return playerRow(p,isWinner,teamMaxKA,i,posArr,hasKda?teamK:null,hasDamage?teamDmg:null);}).join('')
     +'</div>';
   }
 
@@ -4386,14 +4473,12 @@ function buildMatchPopupHtml(match){
       +'<span style="font-size:1.1rem">'+icon+'</span>'
       +'<div style="flex:1">'
         +'<div style="font-size:.7rem;color:'+col+';font-weight:700">'+label+'</div>'
-        +'<div style="font-size:.85rem;font-weight:800;color:#f1f5f9">'+a.player
-          +' <span style="font-weight:400;color:#64748b;font-size:.78rem">('+a.champ+')</span></div>'
+        +'<div style="font-size:.85rem;font-weight:800;color:#f1f5f9">'+safeText(a.player)
+          +' <span style="font-weight:400;color:#64748b;font-size:.78rem">('+safeText(a.champ)+')</span></div>'
       +'</div>'
       +champIcon(a.champ,32)
     +'</div>';
   }
-
-  var hasStats=Object.keys(kdaMap).length>0||Object.keys(dmgMap).length>0;
 
   // 경기 시간 포맷 변환 (mm:ss → mm분 ss초 / h:mm:ss → hh분 mm초 or h시간 mm분 ss초)
   function fmtDuration(s){
@@ -4412,7 +4497,7 @@ function buildMatchPopupHtml(match){
   // 팀(1팀/2팀) 로스터가 메모에 없을 때: 팀 구분 없이 전 선수 스탯만 단일 블록으로 표시
   function rosterlessBlock(){
     var names=Object.keys(kdaMap);
-    if(!names.length)return'<div style="flex:1;color:#64748b;font-size:.8rem;padding:12px">선수 기록이 없습니다.</div>';
+    if(!names.length)return'<div style="flex:1;color:#64748b;font-size:.8rem;padding:12px">선수 기록 없음</div>';
     names.sort(function(a,b){var ka=kdaMap[a],kb=kdaMap[b];return (kb.kda||0)-(ka.kda||0);});
     var maxKA=1;names.forEach(function(n){var s=kdaMap[n];if(s.k+s.a>maxKA)maxKA=s.k+s.a;});
     var rows=names.map(function(nm){
@@ -4421,7 +4506,7 @@ function buildMatchPopupHtml(match){
       return'<div style="padding:7px 0;border-bottom:1px solid rgba(51,65,85,.22)">'
         +'<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">'
           +(inAN?at(inAN.t):'')
-          +'<span style="font-size:.82rem;font-weight:700;color:#f1f5f9;flex:1">'+nm+'</span>'
+          +'<span style="font-size:.82rem;font-weight:700;color:#f1f5f9;flex:1">'+safeText(nm)+'</span>'
           +(awardIconMap[nm]?'<span style="font-size:.8rem">'+awardIconMap[nm]+'</span>':'')
           +'<span style="font-size:.78rem;font-weight:900;color:'+kdaCol+';background:rgba(255,255,255,.06);padding:1px 8px;border-radius:4px">'+kda.kda+(kda.d===0?' PD':'')+'</span>'
         +'</div>'
@@ -4429,7 +4514,7 @@ function buildMatchPopupHtml(match){
           +'<b style="color:#4ade80">'+kda.k+'</b><span style="color:#334155">/</span>'
           +'<b style="color:#f87171">'+kda.d+'</b><span style="color:#334155">/</span>'
           +'<b style="color:#60a5fa">'+kda.a+'</b>'
-          +(is2026&&kda.ddealt?'<span style="color:#fb923c;font-size:.68rem;margin-left:6px">딜 '+kda.ddealt.toLocaleString()+'</span>':'')
+          +(is2026&&kda.ddealt!=null?'<span style="color:#fb923c;font-size:.68rem;margin-left:6px">딜 '+kda.ddealt.toLocaleString()+'</span>':'')
         +'</div>'
       +'</div>';
     }).join('');
@@ -4440,20 +4525,24 @@ function buildMatchPopupHtml(match){
     +'</div>';
   }
 
+  var teamContent=(t1.length||t2.length)
+    ?teamBlock(t1,win1,'1팀',t1RosterOK)+teamBlock(t2,!win1,'2팀',t2RosterOK)
+    :rosterlessBlock();
+  var uneven=t1RosterOK&&t2RosterOK&&t1.length!==t2.length;
   return'<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">'
-    +'<span style="font-size:.72rem;color:'+yearCol+';font-weight:700">'+match.year+'시즌</span>'
+    +'<span style="font-size:.72rem;color:'+yearCol+';font-weight:700">'+safeText(match.year)+'시즌</span>'
     +''
     +'</div>'
     +'<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:16px">'
-      +'<span style="font-size:1.3rem;font-weight:900;color:#f1f5f9">'+match.date+'</span>'
-      +'<span style="font-size:.85rem;font-weight:500;color:'+(win1?winCol:'#f87171')+'">'+match.result+'</span>'
-      +(durStr?'<span style="font-size:.75rem;color:#475569">⏱ '+durStr+'</span>':'')
+      +'<span style="font-size:1.3rem;font-weight:900;color:#f1f5f9">'+safeText(match.date)+'</span>'
+      +'<span style="font-size:.85rem;font-weight:500;color:'+(win1?winCol:'#f87171')+'">'+safeText(match.result)+'</span>'
+      +(durStr?'<span style="font-size:.75rem;color:#475569">⏱ '+safeText(durStr)+'</span>':'')
     +'</div>'
-    +(!positionSlots.length&&(t1.length||t2.length)?'<p class="rec-note">포지션 미확인 · 포지션·맞라인 전적에서 제외</p>':'')
+    +recordNotice()
+    +(!positionSlots.length&&(t1.length||t2.length)?'<p class="rec-note">'
+      +(uneven?t1.length+'대'+t2.length+' 경기':'포지션 미확인')+' · 포지션·맞라인 전적에서 제외</p>':'')
     +'<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px">'
-      +((t1.length||t2.length)
-        ?teamBlock(t1,win1,'1팀')+teamBlock(t2,!win1,'2팀')
-        :rosterlessBlock())
+      +teamContent
     +'</div>'
     +''
     +'<div style="font-size:.78rem;font-weight:800;color:#94a3b8;margin-bottom:8px;letter-spacing:.5px">🏅 수상</div>'
