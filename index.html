@@ -226,6 +226,28 @@ td.rk{color:#94a3b8;font-weight:700}td.nm{text-align:left;font-weight:600}td.cs{
 .rival-table th:first-child{width:3rem}
 .rival-table th:nth-child(3){width:7rem}
 .rival-table th:last-child{width:6rem}
+.bottom-duo-section{margin-bottom:18px}
+.bottom-duo-grid,.bottom-duo-highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bottom-duo-highlights{margin-bottom:14px}
+.bottom-duo-highlight{padding:10px 12px;border-left:2px solid #818cf8;background:#1e293b;border-radius:6px}
+.bottom-duo-highlight strong{display:block;margin:3px 0;overflow-wrap:anywhere}
+.bottom-duo-highlight .rec-note{margin:0}
+.bottom-duo-controls{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.bottom-duo-controls label{flex:1 1 10rem;min-width:0;display:grid;gap:4px;color:#cbd5e1;font-size:.8rem}
+.bottom-duo-controls select{width:100%;min-width:0;color:#f1f5f9;background:#1e293b;border:1px solid #475569;border-radius:8px;padding:8px;font:inherit;color-scheme:dark}
+.bottom-duo-table th,.bottom-duo-table td{font-size:.82rem}
+.bottom-duo-table th.bottom-duo-name,.bottom-duo-table td.bottom-duo-name{text-align:left;white-space:normal;overflow-wrap:anywhere}
+.bottom-duo-table .bottom-duo-rate{font-weight:800;color:#a5b4fc}
+.bottom-duo-partners{margin-top:4px;font-size:.75rem;color:#a1b2ca}
+.bottom-duo-partners summary{cursor:pointer}
+.bottom-duo-partners ul{padding:0;margin:4px 0;list-style:none}
+.bottom-duo-partners li+li{margin-top:3px}
+.bottom-duo-lineups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+.bottom-duo-lineups small{display:block;color:#a1b2ca;overflow-wrap:anywhere}
+.bottom-duo-lineups strong{display:block;font-size:.75rem;color:#cbd5e1}
+.bottom-duo-lineups .is-winner strong{color:#4ade80}
+@media(max-width:760px){.bottom-duo-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){.bottom-duo-highlights{grid-template-columns:minmax(0,1fr)}}
 .call{border-color:rgba(192,132,252,.35);background:linear-gradient(135deg,rgba(192,132,252,.07),#1e293b)}
 .cy26{border-color:rgba(129,140,248,.35);background:linear-gradient(135deg,rgba(129,140,248,.07),#1e293b)}
 .cy25{border-color:rgba(52,211,153,.35);background:linear-gradient(135deg,rgba(52,211,153,.07),#1e293b)}
@@ -466,6 +488,7 @@ a.today-quick-champ:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;b
     <div class="tgb">
       <button class="tb" data-tab="synergy">💞 베스트 파트너</button>
       <button class="tb" data-tab="rivals">⚔️ 라이벌</button>
+      <button class="tb" data-tab="bottom-duo">🏹 바텀 듀오</button>
     </div>
   </div>
   <div class="tab-group">
@@ -495,6 +518,7 @@ a.today-quick-champ:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;b
   <div id="perf-tab" class="pn"><div id="perf-tab-inner"><div class="spinner">경기 기록 불러오는 중…</div></div></div>
   <div id="synergy" class="pn"><div id="synergy-inner"><div class="spinner">경기 기록 불러오는 중…</div></div></div>
   <div id="rivals" class="pn"><div id="rivals-inner"><div class="spinner">경기 기록 불러오는 중…</div></div></div>
+  <div id="bottom-duo" class="pn"><div id="bottom-duo-inner"><div class="spinner">경기 기록 불러오는 중…</div></div></div>
   <div id="records" class="pn"><div id="rec-inner"><div class="spinner">경기 기록 불러오는 중…</div></div></div>
   <div id="stier" class="pn"><div id="stier-inner"><div class="spinner">경기 기록 불러오는 중…</div></div></div>
   <div id="matchlog" class="pn"><div id="matchlog-inner"><div class="spinner">경기 기록 불러오는 중…</div></div></div>
@@ -3145,6 +3169,7 @@ function renderLoadedRecords(){
   deferRecordTab('rivals',function(){
     document.getElementById('rivals-inner').innerHTML=renderRivalsPage(details);
   });
+  deferRecordTab('bottom-duo',mountBottomDuoPage);
   deferRecordTab('perf-tab',function(){
     document.getElementById('perf-tab-inner').innerHTML=renderPerfPage(details);
   });
@@ -4865,6 +4890,230 @@ function renderDuoHeatmap(duo,subLbl,minGames,year){
     +'</div></div>';
 }
 
+var bottomDuoMinimums={duos:8,champions:5,players:12};
+function bottomDuoText(value){
+  return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function addBottomDuoRecord(records,names,entry,labels=names){
+  var key=JSON.stringify(names);
+  if(!records.has(key))records.set(key,{names:labels,wins:0,games:[]});
+  var record=records.get(key);
+  record.games.push(entry);
+  if(entry.won)record.wins++;
+  return record;
+}
+function buildBottomDuoStats(log,year){
+  var stats={matches:[],duos:new Map(),champions:new Map(),adc:new Map(),support:new Map()};
+  log.forEach(function(match,index){
+    if(year&&match.year!==year)return;
+    var winner=['1팀 승','2팀 승'].indexOf(match.result);
+    if(winner<0)return;
+    var positions=matchPositionSlots(match),adcSlot=positions.indexOf('B'),supportSlot=positions.indexOf('S');
+    if(adcSlot<0||supportSlot<0)return;
+    var teams=[match.team1,match.team2].map(parseTeam);
+    if([match.team1,match.team2].some(function(team){return team.split('|').length!==positions.length;}))return;
+    var players=teams.flat();
+    if(players.some(function(p){return !p.player||!p.champ;})||
+      new Set(players.map(function(p){return p.player;})).size!==players.length)return;
+    var lineups=teams.map(function(team){return [team[adcSlot],team[supportSlot]];});
+    var game={index:index,date:match.date,year:match.year,row:match.row,lineups:lineups,winner:winner};
+    stats.matches.push(game);
+    lineups.forEach(function(pair,side){
+      var names=pair.map(function(p){return p.player;});
+      var champions=pair.map(function(p){return p.champ;});
+      var entry={game:game,side:side,won:side===winner};
+      addBottomDuoRecord(stats.duos,names,entry);
+      var championDuo=addBottomDuoRecord(stats.champions,champions.map(function(champ){
+        return champDataDragonId(champ)||champ;
+      }),entry,champions);
+      (championDuo.playerDuos??=new Set()).add(JSON.stringify(names));
+      [stats.adc,stats.support].forEach(function(records,role){
+        var player=addBottomDuoRecord(records,[names[role]],entry);
+        addBottomDuoRecord(player.partners??=new Map(),[names[1-role]],entry);
+      });
+    });
+  });
+  return stats;
+}
+function buildBottomDuoHeadToHead(matches,first,second){
+  var opponents=new Map();
+  matches.forEach(function(game){
+    var side=game.lineups.findIndex(function(pair){return pair[0].player===first;});
+    if(side<0||game.lineups[1-side][0].player!==second)return;
+    var names=[game.lineups[side][1].player,game.lineups[1-side][1].player];
+    addBottomDuoRecord(opponents,names,{game:game,side:side,won:side===game.winner});
+  });
+  return opponents;
+}
+function bottomDuoRank(records,minGames,byGames=false){
+  return [...records.values()].filter(function(record){return record.games.length>=minGames;}).sort(function(a,b){
+    var volume=b.games.length-a.games.length;
+    var rate=b.wins*a.games.length-a.wins*b.games.length;
+    return (byGames?volume||rate:rate||volume)||a.names.join(' / ').localeCompare(b.names.join(' / '),'ko');
+  });
+}
+function bottomDuoScore(record){
+  return record.wins+'승 '+(record.games.length-record.wins)+'패';
+}
+function bottomDuoRate(record){
+  return (100*record.wins/record.games.length).toFixed(1)+'%';
+}
+function bottomDuoHistory(title,entries,role){
+  var players=getMatchAppearances().byPlayer;
+  var uniqueGames=new Map(entries.map(function(entry){return [entry.game.index,entry];}));
+  var rows=[...uniqueGames.values()].map(function({game,side}){
+    var participants=game.lineups.map(function(pair){
+      return pair.map(function(player){
+        return players.get(player.player).find(function(item){return item.idx===game.index;});
+      });
+    });
+    return {...participants[side][role],bottomLineups:participants,
+      bottomWinner:game.winner,sheetRow:game.row>0?game.row+1:null};
+  });
+  rows.sort(function(a,b){return a.idx-b.idx;});
+  var coverage=entries.length===rows.length?'':'양 팀이 같은 조합을 쓴 경기는 출전 2회, 경기 목록 1건으로 집계합니다.';
+  window.showMatchHistory(title,rows,coverage);
+}
+function mountBottomDuoPage(){
+  var root=document.getElementById('bottom-duo-inner'),log=window._matchLog||[];
+  if(!log.length){root.innerHTML=emptyMatchDetails('바텀 듀오 기록');return;}
+  var season=SEASON_YEARS[0],scopes=new Map(),stats,histories=[],duelHistoryStart=0,duoByGames=false;
+  var choices=seasonChoices();
+  root.innerHTML='<h2 style="margin-bottom:8px">바텀 듀오</h2><div class="yt" aria-label="시즌"></div>'
+    +'<p class="rec-note" data-bottom-coverage></p><div class="bottom-duo-highlights" data-bottom-highlights></div>'
+    +'<div class="kda-section-wrap bottom-duo-section"><h3 class="kda-section-title">바텀 듀오 랭킹</h3>'
+    +'<div class="bottom-duo-controls"><label>정렬<select data-bottom-sort><option value="rate">승률순</option>'
+    +'<option value="games">경기 수순</option></select></label></div><div data-bottom-duos></div></div>'
+    +'<div class="kda-section-wrap bottom-duo-section"><h3 class="kda-section-title">바텀 맞대결</h3>'
+    +'<div class="bottom-duo-controls"><label>원딜 A<select data-bottom-adc="a"></select></label>'
+    +'<label>원딜 B<select data-bottom-adc="b"></select></label></div><div data-bottom-opponents aria-live="polite"></div></div>'
+    +'<div class="kda-section-wrap bottom-duo-section"><h3 class="kda-section-title">챔피언 조합 랭킹</h3><div data-bottom-champions></div></div>'
+    +'<div class="bottom-duo-grid"><div class="kda-section-wrap bottom-duo-section"><h3 class="kda-section-title">원딜 랭킹</h3><div data-bottom-players="adc"></div></div>'
+    +'<div class="kda-section-wrap bottom-duo-section"><h3 class="kda-section-title">서폿 랭킹</h3><div data-bottom-players="support"></div></div></div>';
+  var tabs=root.querySelector('.yt'),selectors=[...root.querySelectorAll('[data-bottom-adc]')];
+  tabs.innerHTML=choices.map(function(choice){
+    return '<button type="button" class="yb2" data-bottom-season="'+choice[0]+'">'+choice[1]+'</button>';
+  }).join('');
+  function table(headers,rows){
+    return '<table class="t bottom-duo-table"><thead><tr>'+headers.map(function(header){
+      return '<th scope="col"'+(header[1]?' class="bottom-duo-name"':'')+'>'+header[0]+'</th>';
+    }).join('')+'</tr></thead><tbody>'+rows+'</tbody></table>';
+  }
+  function historyButton(record,title,role=0,label=record.games.length+'경기'){
+    var index=histories.push({title:title,entries:record.games,role:role})-1;
+    return '<button type="button" class="match-date-link" aria-haspopup="dialog" data-bottom-history="'+index+'">'+label+'</button>';
+  }
+  function renderRanking(records,minGames,kind,byGames=false){
+    var ranked=bottomDuoRank(records,minGames,byGames);
+    var champs=kind==='champions',players=kind==='adc'||kind==='support';
+    var note='<p class="rec-note">'+minGames+(champs?'회 이상 출전 · 팀별로 집계':'경기 이상')+'</p>';
+    if(!ranked.length)return note+recordsNotice('기준을 충족한 기록이 없습니다.');
+    var role=kind==='support'?1:0;
+    var rows=ranked.map(function(record,index){
+      var names=record.names,title=names.join(' + ')+(players?(role?' 서폿':' 원딜'):'')+' 출전 경기';
+      var nameHtml=names.map(function(name){
+        return '<td class="bottom-duo-name">'+(champs?champIcon(name,20)+' ':'')+bottomDuoText(name)+'</td>';
+      }).join('');
+      if(players){
+        var partners=bottomDuoRank(record.partners,1,true).map(function(partner){
+          return '<li>'+bottomDuoText(partner.names[0])+' · '+bottomDuoRate(partner)+' · '
+            +historyButton(partner,names[0]+' + '+partner.names[0]+' 출전 경기',role)+'</li>';
+        }).join('');
+        nameHtml='<td class="bottom-duo-name">'+historyButton(record,title,role,bottomDuoText(names[0]))
+          +'<details class="bottom-duo-partners"><summary>파트너 '+record.partners.size+'명</summary><ul>'+partners+'</ul></details></td>';
+      }
+      return '<tr><td class="rk">'+(index+1)+'</td>'+nameHtml+'<td class="bottom-duo-rate">'+bottomDuoRate(record)
+        +'</td><td>'+bottomDuoScore(record)+'</td>'+(champs?'<td>'+record.playerDuos.size+'조</td>':'')
+        +'<td>'+historyButton(record,title,role,record.games.length+(champs?'회':'경기'))+'</td></tr>';
+    }).join('');
+    var headers=[['#'],...(players?[['선수',true]]:[['원딜',true],['서폿',true]]),['승률'],['승패']];
+    if(champs)headers.push(['사용 듀오']);
+    return note+table([...headers,[champs?'출전':'경기 수']],rows);
+  }
+  function renderDuel(){
+    histories.length=duelHistoryStart;
+    var output=root.querySelector('[data-bottom-opponents]');
+    var [first,second]=selectors.map(function(select){return select.value;});
+    selectors.forEach(function(select,i){
+      [...select.options].forEach(function(option){option.disabled=!!option.value&&option.value===(i?first:second);});
+    });
+    if(!first||!second||first===second){
+      output.innerHTML='<p class="rec-note">원딜 두 명을 선택하면 서폿 조합별로 맞붙은 경기의 전적이 표시됩니다.</p>';
+      return;
+    }
+    var records=bottomDuoRank(buildBottomDuoHeadToHead(stats.matches,first,second),1,true);
+    if(!records.length){output.innerHTML=recordsNotice('선택한 시즌에 두 원딜이 맞붙은 바텀 경기가 없습니다.');return;}
+    var total=records.reduce(function(sum,record){
+      sum.wins+=record.wins;
+      sum.games.push(...record.games);
+      return sum;
+    },{wins:0,games:[]});
+    var rows=records.map(function(record){
+      var [left,right]=record.names;
+      var title=first+' + '+left+' vs '+second+' + '+right;
+      return '<tr><td class="bottom-duo-name">'+bottomDuoText(left)+'</td><td class="bottom-duo-name">'+bottomDuoText(right)
+        +'</td><td>'+bottomDuoScore(record)+'</td><td>'+historyButton(record,title)+'</td></tr>';
+    }).join('');
+    output.innerHTML='<p class="rec-note">'+bottomDuoText(first)+' '+total.wins+'승 · '+bottomDuoText(second)
+      +' '+(total.games.length-total.wins)+'승 · '+historyButton(total,first+' vs '+second+' 바텀 맞대결')
+      +'</p>'+table([[bottomDuoText(first)+'의 서폿',true],[bottomDuoText(second)+'의 서폿',true],
+        ['원딜 A 전적'],['경기 수']],rows);
+  }
+  function renderScope(){
+    if(!scopes.has(season))scopes.set(season,buildBottomDuoStats(log,season==='all'?null:season));
+    stats=scopes.get(season);
+    histories=[];
+    [...tabs.children].forEach(function(button){
+      var active=button.dataset.bottomSeason===season;
+      button.classList.toggle('act',active);
+      button.setAttribute('aria-pressed',String(active));
+    });
+    root.querySelector('[data-bottom-coverage]').textContent='양 팀 원딜·서폿과 승리 팀이 확인된 '+stats.matches.length+'경기 기준';
+    var highlights=root.querySelector('[data-bottom-highlights]');
+    var most=bottomDuoRank(stats.duos,1,true)[0],best=bottomDuoRank(stats.duos,bottomDuoMinimums.duos)[0];
+    highlights.innerHTML=[[most,'최다 출전 듀오'],[best,'최고 승률 듀오']].filter(function(pair){return pair[0];})
+      .map(function([record,label]){
+        var name=record.names.join(' + ');
+        return '<div class="bottom-duo-highlight"><span class="rec-note">'+label+'</span><strong>'+bottomDuoText(name)
+          +'</strong><span class="rec-note">'+bottomDuoRate(record)+' · '+historyButton(record,name+' 출전 경기')+'</span></div>';
+      }).join('');
+    var adcNames=[...stats.adc.values()].map(function(record){return record.names[0];})
+      .sort(function(a,b){return a.localeCompare(b,'ko');});
+    selectors.forEach(function(select){
+      var current=select.value;
+      select.replaceChildren(new Option('선수 선택',''),...adcNames.map(function(name){return new Option(name,name);}));
+      if(adcNames.includes(current))select.value=current;
+    });
+    root.querySelector('[data-bottom-duos]').innerHTML=renderRanking(stats.duos,bottomDuoMinimums.duos,'duos',duoByGames);
+    root.querySelector('[data-bottom-champions]').innerHTML=renderRanking(stats.champions,bottomDuoMinimums.champions,'champions');
+    ['adc','support'].forEach(function(role){
+      root.querySelector('[data-bottom-players="'+role+'"]').innerHTML=renderRanking(stats[role],bottomDuoMinimums.players,role);
+    });
+    duelHistoryStart=histories.length;
+    renderDuel();
+  }
+  root.onclick=function(event){
+    var button=event.target.closest('button');
+    if(!button)return;
+    if(button.dataset.bottomSeason&&season!==button.dataset.bottomSeason){
+      season=button.dataset.bottomSeason;
+      renderScope();
+    }
+    if(button.dataset.bottomHistory!==undefined){
+      var history=histories[Number(button.dataset.bottomHistory)];
+      bottomDuoHistory(history.title+' ('+(season==='all'?seasonTotalLabel:season+'시즌')+')',history.entries,history.role);
+    }
+  };
+  root.onchange=function(event){
+    if(event.target.matches('[data-bottom-adc]'))renderDuel();
+    if(event.target.matches('[data-bottom-sort]')){
+      duoByGames=event.target.value==='games';
+      renderScope();
+    }
+  };
+  renderScope();
+}
+
 function renderRivalsPage(insights){
   var log=(insights&&insights.matchLog)||window._matchLog||[];
   if(!log.length){
@@ -5689,9 +5938,12 @@ window._parsePlayerKDA=function(kdaStr,playerName){
   function escapeText(value){
     return String(value||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
+  function historyParticipants(item){
+    return item.bottomLineups?item.bottomLineups.flat():item.partner?[item,item.partner]:[item];
+  }
   function renderRows(){
     var filtered=items.filter(function(item){
-      return (item.partner?[item,item.partner]:[item]).some(function(participant){
+      return historyParticipants(item).some(function(participant){
         return (!position.value||position.value===participant.pos)&&(!champion.value||champion.value===participant.champ)
           &&(!award.value||(award.value==='any'?participant.awards.length:participant.awards.includes(award.value)));
       });
@@ -5701,7 +5953,7 @@ window._parsePlayerKDA=function(kdaStr,playerName){
       var yearCol=({'2026':'#818cf8','2025':'#34d399','2024':'#fb923c'})[item.year]||'#94a3b8';
       var resCol=item.won==null?'#94a3b8':item.opposed||item.won?'#4ade80':'#f87171';
       var resLabel=item.won==null?'—':item.opposed?(item.won?item.player:item.partner.player)+' 승':item.won?'승':'패';
-      var kda=item.partner?null:window._parsePlayerKDA(window._matchLog[item.idx]?.playerKda,item.player);
+      var kda=item.partner||item.bottomLineups?null:window._parsePlayerKDA(window._matchLog[item.idx]?.playerKda,item.player);
       function playerRole(player){
         return escapeText(window._matchPositionLabels[player.pos]||'포지션 미확인');
       }
@@ -5710,18 +5962,27 @@ window._parsePlayerKDA=function(kdaStr,playerName){
         return '<span><b>'+escapeText(player.player)+'</b><br>'+escapeText(player.champ)+' · '+playerRole(player)+aceAward+'</span>';
       }).join('')+'</span>':'<span style="display:block;font-size:.72rem;color:#94a3b8">'+escapeText(item.champ)
         +(showParticipants?' · '+escapeText(item.displayPlayer||item.player)+' · '+playerRole(item):'')+'</span>';
+      if(item.bottomLineups){
+        lineup='<span class="bottom-duo-lineups">'+item.bottomLineups.map(function(pair,side){
+          var winner=side===item.bottomWinner;
+          return '<span'+(winner?' class="is-winner"':'')+'><strong>'+(side+1)+'팀'+(winner?' · 승리':'')+'</strong>'
+            +pair.map(function(player){return '<small>'+playerRole(player)+' '+escapeText(player.player)
+              +' · '+escapeText(player.champ)+'</small>';}).join('')+'</span>';
+        }).join('')+'</span>';
+      }
       var kdaCol=kda?(kda.d===0&&kda.k+kda.a>=5?'#a78bfa':kda.kda>=4?'#4ade80':kda.kda>=2.5?'#60a5fa':'#94a3b8'):'#94a3b8';
       return '<button type="button" class="match-list-entry" data-match-index="'+item.idx+'">'
         +'<span style="font-size:.68rem;color:'+yearCol+';font-weight:700">'+escapeText(item.year)+'</span>'
-        +(item.champ&&!item.partner?window._champIcon(item.champ,24):'')
-        +(item.pos&&!item.partner?window._posTag(item.pos):'')
+        +(item.champ&&!item.partner&&!item.bottomLineups?window._champIcon(item.champ,24):'')
+        +(item.pos&&!item.partner&&!item.bottomLineups?window._posTag(item.pos):'')
         +'<span style="flex:1;min-width:0"><strong style="display:block;font-size:.82rem">'+escapeText(item.date)+'</strong>'
+          +(item.sheetRow?'<small style="color:#a1b2ca">'+item.sheetRow+'행</small>':'')
           +lineup+'</span>'
         +(kda?'<span style="text-align:right;flex-shrink:0;color:'+kdaCol+';font-size:.75rem"><strong>'+kda.kda
           +(kda.d===0?' PD':'')+'</strong><small style="display:block;color:#94a3b8">'+kda.k+'/'+kda.d+'/'+kda.a+'</small></span>':'')
-        +'<span style="text-align:right;color:'+resCol+';font-size:.82rem;font-weight:800">'+escapeText(resLabel)
+        +(item.bottomLineups?'':'<span style="text-align:right;color:'+resCol+';font-size:.82rem;font-weight:800">'+escapeText(resLabel)
         +(!item.aceDuel&&item.awards.length?'<span title="'+item.awards.map(function(key){return awards[key];}).join(', ')+'" style="display:block">'
-          +item.awards.map(function(key){return icons[key];}).join('')+'</span>':'')+'</span></button>';
+          +item.awards.map(function(key){return icons[key];}).join('')+'</span>':'')+'</span>')+'</button>';
     }).join('')||'<p class="spinner">해당 조건의 경기 기록이 없습니다.</p>';
     body.scrollTop=0;
   }
@@ -5744,7 +6005,9 @@ window._parsePlayerKDA=function(kdaStr,playerName){
     coverage.hidden=!options.coverage;
     champion.closest('label').hidden=!!options.championLocked;
     award.closest('label').hidden=!!options.awardLocked;
-    var champions=[...new Set(items.flatMap(function(item){return [item.champ,item.partner?.champ];}).filter(Boolean))];
+    var champions=[...new Set(items.flatMap(function(item){
+      return historyParticipants(item).map(function(participant){return participant.champ;});
+    }).filter(Boolean))];
     if(initial.champ&&!champions.includes(initial.champ))champions.push(initial.champ);
     champions.sort(function(a,b){return a.localeCompare(b,'ko');});
     champion.replaceChildren(new Option('전체 챔피언',''));
@@ -5786,7 +6049,7 @@ window._parsePlayerKDA=function(kdaStr,playerName){
     if(opener?.isConnected)opener.focus({preventScroll:true});
     opener=null;
   };
-  window.showMatchHistory=function(title,rows){openList(rows,title,{},{showParticipants:true});};
+  window.showMatchHistory=function(title,rows,coverage){openList(rows,title,{},{showParticipants:true,coverage:coverage});};
   window.showChampionPickMatches=function(champ,rows,unit,scope=''){
     openList(rows,champ+' 출전 기록'+scope,{},{unit:unit,showParticipants:true,championLocked:true});
   };
