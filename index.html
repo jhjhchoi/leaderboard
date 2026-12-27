@@ -238,6 +238,7 @@ td.rk{color:#94a3b8;font-weight:700}td.nm{text-align:left;font-weight:600}td.cs{
 .bottom-duo-table th,.bottom-duo-table td{font-size:.82rem}
 .bottom-duo-table th.bottom-duo-name,.bottom-duo-table td.bottom-duo-name{text-align:left;white-space:normal;overflow-wrap:anywhere}
 .bottom-duo-table .bottom-duo-rate{font-weight:800;color:#a5b4fc}
+.bottom-duo-small-sample{color:#fbbf24;font-size:.72rem;margin-inline-start:4px;white-space:normal}
 .bottom-duo-partners{margin-top:4px;font-size:.75rem;color:#a1b2ca}
 .bottom-duo-partners summary{cursor:pointer}
 .bottom-duo-partners ul{padding:0;margin:4px 0;list-style:none}
@@ -342,8 +343,6 @@ th.sh.desc::after{content:' ▼';opacity:1}
 .method-details>div,.method-details>p{padding:0 16px 14px}
 .method-details>p{margin:0}
 .tier-definitions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:8px}
-.today-quick-source{font-size:.65rem;color:#93c5fd;text-underline-offset:2px}
-.today-meta-status{grid-column:1/-1;color:#fcdba3;font-size:.75rem}
 .log-more{display:block;margin:0 auto 20px}
 .log-more[hidden]{display:none}
 .footer-motto{font-size:clamp(.72rem,3.2vw,1rem);font-weight:700;color:#f1f5f9;letter-spacing:.5px;margin-bottom:8px;font-style:italic;text-wrap:balance}
@@ -451,8 +450,6 @@ a.today-quick-champ:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;b
 .today-quick-common h4{margin:0;color:#e7dbff;font-size:.83rem}
 .today-quick-common-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;list-style:none;margin:2px 0 0;padding:0}
 .today-quick-common-list li{min-width:0}
-.today-quick-common-list .today-quick-common-empty{display:grid;place-content:start center;min-height:74px;padding-top:8px;color:#a9bad1;font-size:.68rem;text-align:center}
-.today-quick-common-empty span[aria-hidden]{font-size:1rem}
 .today-quick-common p{margin:0;color:#d2c7e5;font-size:.75rem;line-height:1.4;overflow-wrap:anywhere}
 @container (min-width:720px){
   #today-pick-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.85fr) minmax(0,.85fr) auto}
@@ -462,6 +459,57 @@ a.today-quick-champ:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;b
 }
 @container (max-width:380px){.today-quick-opponents .today-matchup-stats{white-space:normal;text-align:center}}
 @media(max-width:480px){.match-list-panel{padding:14px}.match-list-entry{gap:5px;padding:8px}.match-list-filters{gap:5px}}
+.rank-meta-header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;padding:22px 0 15px;border-bottom:1px solid #334155}
+.rank-meta-header h2{font-size:clamp(1.6rem,4vw,2.15rem);color:#e0e7ff}
+.rank-meta-header p{margin-top:4px;color:#a5b4d3}
+.rank-meta-header>span,.rank-meta-note,.rank-meta-muted{color:#a1b2ca;font-size:.8rem}
+.rank-meta-positions{display:flex;gap:6px;flex-wrap:wrap;padding:14px 0}
+.rank-meta-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.rank-meta-list,.rank-meta-detail{min-width:0;background:#172132;border:1px solid #35455d;border-radius:12px;padding:15px}
+.rank-meta-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px}
+.rank-meta-layout label{display:grid;gap:4px;min-width:0;color:#a1b2ca;font-size:.76rem}
+.rank-meta-layout input,.rank-meta-layout select{min-width:0;width:100%;padding:7px 8px;border:1px solid #475569;border-radius:6px;background:#0f172a;color:#e2e8f0;color-scheme:dark;font:inherit}
+.rank-meta-note{margin:7px 0;font-weight:400;line-height:1.55}
+.rank-meta-table th,.rank-meta-table td{padding:7px 5px;font-size:.8rem;text-align:right}
+.rank-meta-table th:nth-child(2),.rank-meta-table td:nth-child(2){text-align:left;white-space:normal}
+.rank-meta-table button{padding:0;border:0;background:none;color:#f1f5f9;text-align:left;font:inherit;font-weight:700;cursor:pointer}
+.rank-meta-table tr.selected{background:#283657}
+.rank-meta-more{margin-top:8px}
+.rank-meta-asset,.rank-meta-assets{display:inline-flex;align-items:center;gap:6px;min-width:0;vertical-align:middle}
+.rank-meta-asset img{flex:none;object-fit:cover;border-radius:5px;background:#24334c}
+.rank-meta-asset span{overflow-wrap:anywhere}
+.rank-meta-assets{flex-wrap:wrap}
+.rank-meta-touch-label{display:none}
+.rank-meta-id{font-size:.72rem;color:#a1b2ca}
+.rank-meta-hero,.rank-meta-block header{display:flex;gap:10px;align-items:center}
+.rank-meta-hero>div,.rank-meta-block header h4{flex:1;min-width:0}
+.rank-meta-hero h3{font-size:1.4rem;overflow-wrap:anywhere}
+.rank-meta-hero p{font-size:.8rem;color:#a5b4d3;margin-top:4px}
+.rank-meta-block{border-top:1px solid #35455d;padding-top:11px;margin-top:12px}
+.rank-meta-block h4{color:#e0e7ff;font-size:.96rem}
+.rank-meta-pairs{list-style:none;padding:0;margin:0}
+.rank-meta-pairs li,.rank-meta-build-line{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:.8rem}
+.rank-meta-pairs li{justify-content:space-between;gap:10px}
+.rank-meta-pairs li>span:last-child,.rank-meta-build-line small{color:#a5b4d3;white-space:nowrap}
+.rank-meta-pair-score{text-align:right}
+.rank-meta-pair-score small{display:block;font-size:.68rem;color:#a1b2ca}
+.rank-meta-build-line>span:first-child{color:#a5b4d3;flex:0 0 4rem}
+.rank-meta-build-line small{margin-inline-start:auto}
+.rank-meta-path{margin-top:6px;flex-wrap:wrap}
+.rank-meta-path>span:first-child{flex-basis:auto}
+.rank-meta-empty{padding:10px 0}
+@media(max-width:800px){.rank-meta-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){
+  .rank-meta-list,.rank-meta-detail{padding:10px}
+  .rank-meta-table th,.rank-meta-table td{padding:6px 3px;font-size:.73rem}
+  .rank-meta-hero h3{font-size:1.14rem}
+  .rank-meta-build-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px}
+  .rank-meta-build-line small{grid-column:2;grid-row:1}
+  .rank-meta-build-line .rank-meta-assets{grid-column:1/-1;justify-content:start;align-items:start;margin-bottom:3px}
+  .rank-meta-assets .rank-meta-asset{display:grid;justify-items:center;align-content:start;gap:3px;width:46px}
+  .rank-meta-assets .rank-meta-asset img{width:25px;height:25px;display:block}
+  .rank-meta-touch-label,.rank-meta-assets .rank-meta-id{display:block;text-align:center;color:#cbd5e1;font-size:.64rem;line-height:1.3;overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
@@ -506,6 +554,7 @@ a.today-quick-champ:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;b
     <div class="tgb">
       <button class="tb" data-tab="roster">🎲 대진표</button>
       <button class="tb" data-tab="today-pick">🎯 오늘 뭐함?</button>
+      <button class="tb" data-tab="rank-meta">📈 챔피언 메타</button>
     </div>
   </div>
 </div>
@@ -525,6 +574,7 @@ a.today-quick-champ:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;b
   <div id="awards" class="pn"><div id="awards-inner"></div></div>
   <div id="season-awards" class="pn"><div class="spinner">경기 기록 불러오는 중…</div></div>
   <div id="roster" class="pn"><div id="roster-inner"><div class="spinner">선수 기록 불러오는 중…</div></div></div>
+  <div id="rank-meta" class="pn"><div id="rank-meta-inner" class="rank-meta"><div class="spinner">내전 기록 불러오는 중…</div></div></div>
   <div id="today-pick" class="pn">
     <section class="today-spotlight" aria-labelledby="today-spotlight-title">
       <h2 id="today-spotlight-title">오늘은 이거다!</h2>
@@ -542,14 +592,12 @@ a.today-quick-champ:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;b
           <label>셔플 모드<select name="mode">
             <option value="">자동</option>
             <option value="familiar">익숙한 픽</option>
-            <option value="meta">메타 픽</option>
             <option value="challenge">도전 픽</option>
           </select></label>
           <div class="today-pick-actions">
             <button type="submit" class="roster-btn today-shuffle">🎲 셔플</button>
             <button type="reset" class="roster-btn today-reset">리셋</button>
           </div>
-          <p id="today-meta-status" class="today-meta-status" role="status" hidden></p>
         </form>
         <div id="today-pick-result" class="today-pick-result" role="status">
           <div class="today-pick-empty">
@@ -562,7 +610,7 @@ a.today-quick-champ:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;b
       </div>
     </section>
     <section class="today-quick" aria-labelledby="today-quick-title">
-      <h2 id="today-quick-title">최근 자주 나오는 챔피언 카운터</h2>
+      <h2 id="today-quick-title">최근 인기 챔피언과 내전 상성</h2>
       <div id="today-quick-content"><p class="today-evidence">내전 기록을 불러오는 중입니다.</p></div>
     </section>
   </div>
@@ -3170,6 +3218,7 @@ function renderLoadedRecords(){
     document.getElementById('rivals-inner').innerHTML=renderRivalsPage(details);
   });
   deferRecordTab('bottom-duo',mountBottomDuoPage);
+  if(!showLocalRankMeta())deferRecordTab('rank-meta',mountInhouseChampionMeta);
   deferRecordTab('perf-tab',function(){
     document.getElementById('perf-tab-inner').innerHTML=renderPerfPage(details);
   });
@@ -3393,18 +3442,6 @@ var todayPickMessages={
     '맞라인 예상이 {matchup}, 이 챔프의 공략부터 열어봐도 좋겠네요.',
     '건너편 픽이 {matchup}, 한 판 시험해볼 만한 조합이에요.',
     '오늘 맞라인이 {matchup}, 준비물 목록에 이 챔프를 적어두죠.'
-  ],
-  patch:[
-    '픽 고민 그만! 최근 메타 추천 챔프!',
-    '이번 패치 티어표에서 눈에 띄는 픽입니다. 오늘 한 판 어때요?',
-    '오늘의 메뉴는 최신 패치 추천입니다. 이 챔프로 가볼까요?',
-    '요즘 메타가 궁금했다면 이 픽으로 먼저 들어가보세요.',
-    '픽창에서 시간이 줄고 있습니다. 이번 패치 추천으로 결정!',
-    '이번 패치 팁 하나 드립니다. 일단 이 챔프부터 살펴보세요.',
-    '최근 랭크에서 주목받는 픽, 점심 내전에서도 한 번?',
-    '메타를 직접 체험하고 싶다면 이 챔프로 한 판 잡아보죠.',
-    '픽 회의를 마칠 시간입니다. 최신 티어표에서 이 챔프를 골랐어요.',
-    '이번 패치 추천 목록에 올라온 얼굴입니다. 오늘 직접 확인해볼까요?'
   ]
 };
 function drawTodayPickMessage(pick,previous,random=Math.random){
@@ -3506,10 +3543,175 @@ function todayPickGuideUrl(champ,pos){
   var roles={T:'top',J:'jungle',M:'mid',B:'adc',S:'support'};
   return 'https://op.gg/ko/lol/champions/'+id.toLowerCase()+'/build'+(roles[pos]?'/'+roles[pos]:'');
 }
-function todayMatchups(meta,champ,pos){
-  return meta?meta.matchups.filter(function(row){
-    return row.champions.length&&row.opponent===champ&&(!pos||row.position===pos);
-  }):[];
+function showLocalRankMeta(){
+  return ['localhost','127.0.0.1','[::1]'].includes(location.hostname)
+    && new URLSearchParams(location.search).get('source')!=='inhouse';
+}
+function mountInhouseChampionMeta(){
+  var root=document.getElementById('rank-meta-inner'),log=window._matchLog||[];
+  if(!log.length){root.innerHTML=emptyMatchDetails('내전 챔피언 기록');return;}
+  var entries=getMatchAppearances().all.filter(function(item){return item.won!==null&&item.champ;});
+  var roles=['T','J','M','B','S'],partners={T:'J',J:'M',M:'J',B:'S',S:'B'};
+  var position='',season='recent',sort='picks',query='',selected=null,records=[],groups=new Map();
+  var minWin=5;
+  var championKey=function(name){return todayChampKey(name);};
+  function capsule(champ,size){
+    return '<span class="rank-meta-asset">'+champIcon(champ,size)+'<span>'+bottomDuoText(champ)+'</span></span>';
+  }
+  function score(wins,games){return (wins*100/games).toFixed(1)+'%';}
+  root.innerHTML='<header class="rank-meta-header"><div><h2>챔피언 메타</h2><p>우리 내전 기록</p></div></header>'
+    +'<div class="rank-meta-positions" role="group" aria-label="포지션"></div><div class="rank-meta-layout">'
+    +'<section class="rank-meta-list" aria-label="챔피언 순위"><div class="rank-meta-controls">'
+    +'<label>기간<select data-inhouse-season><option value="recent">최근 30경기</option>'
+    +seasonChoices().map(function(item){return '<option value="'+item[0]+'">'+item[1]+'</option>';}).join('')
+    +'</select></label><label>정렬<select data-inhouse-sort><option value="picks">인기 픽</option><option value="win">높은 승률</option></select></label>'
+    +'<label>챔피언 검색<input data-inhouse-query type="search" placeholder="이름으로 검색"></label></div>'
+    +'<p class="rank-meta-note" data-inhouse-note></p><div data-inhouse-rows></div></section>'
+    +'<section class="rank-meta-detail" aria-label="선택 챔피언 상세"></section></div>';
+  var tabs=root.querySelector('.rank-meta-positions'),ranking=root.querySelector('[data-inhouse-rows]');
+  var detail=root.querySelector('.rank-meta-detail'),note=root.querySelector('[data-inhouse-note]');
+  function scopeRecords(){
+    var filtered=entries.filter(function(item){return season==='recent'?item.idx<30:season==='all'||item.year===season;});
+    groups=new Map();
+    var roster=new Map();
+    filtered.forEach(function(item){
+      if(!roster.has(item.idx))roster.set(item.idx,[]);
+      roster.get(item.idx).push(item);
+    });
+    var scoped=filtered.filter(function(item){return !position||item.pos===position;});
+    scoped.forEach(function(item){
+      var key=championKey(item.champ);
+      if(!groups.has(key))groups.set(key,{name:item.champ,items:[],wins:0,roles:new Map(),roster:roster});
+      var record=groups.get(key);
+      record.items.push(item);
+      record.wins+=Number(item.won);
+      if(item.pos)record.roles.set(item.pos,(record.roles.get(item.pos)||0)+1);
+    });
+    note.textContent=new Set(scoped.map(function(item){return item.idx;})).size+'경기 기준'
+      +(sort==='win'?' · '+minWin+'픽 이상':' · 승률은 '+minWin+'픽부터 표시')+(position?' · 포지션 확인 기록':'');
+  }
+  function renderDetail(record){
+    if(!record){detail.innerHTML='<p class="rank-meta-note">조건에 맞는 내전 기록이 없습니다.</p>';return;}
+    var role=position||[...record.roles].sort(function(a,b){return b[1]-a[1];})[0]?.[0];
+    var roleItems=role?record.items.filter(function(item){return item.pos===role;}):[];
+    var guide=todayPickGuideUrl(record.name,role);
+    function pairs(ally){
+      var target=ally?partners[role]:role,table=new Map();
+      roleItems.forEach(function(item){
+        var teammate=record.roster.get(item.idx).find(function(other){
+          return other.pos===target&&(ally?other.side===item.side:other.side!==item.side);
+        });
+        if(!teammate)return;
+        var key=championKey(teammate.champ);
+        var row=table.get(key)||{name:teammate.champ,games:0,wins:0};
+        row.games++;
+        row.wins+=Number(item.won);
+        table.set(key,row);
+      });
+      var rows=[...table.values()].sort(function(a,b){return b.games-a.games||a.name.localeCompare(b.name,'ko');}).slice(0,5);
+      return '<div class="rank-meta-block"><h4>'+(ally?'아군 조합 전적':'맞라인 전적')+'</h4>'
+        +'<p class="rank-meta-note">'+(matchPositionLabels[target]||'포지션 미확인')+' · '+bottomDuoText(record.name)+' 기준 승패</p>'
+        +(rows.length?'<ul class="rank-meta-pairs">'+rows.map(function(row){
+          return '<li>'+capsule(row.name,24)+'<span class="rank-meta-pair-score">'+row.wins+'승 '+(row.games-row.wins)+'패 · '+row.games+'경기'
+            +(row.games<minWin?'<small>표본 부족</small>':'')+'</span></li>';
+        }).join('')+'</ul>':'<p class="rank-meta-note">확인된 조합 기록이 없습니다.</p>')+'</div>';
+    }
+    detail.innerHTML='<header class="rank-meta-hero">'+champIcon(record.name,56)+'<div><h3>'+bottomDuoText(record.name)
+      +'</h3><p>'+(position?matchPositionLabels[position]:'전체')+' · '+record.wins+'승 '+(record.items.length-record.wins)+'패 · '
+      +record.items.length+'픽</p></div><button type="button" class="match-date-link" data-inhouse-history>출전 기록</button></header>'
+      +(role&&!position?'<p class="rank-meta-note">조합 전적은 최다 출전 포지션인 '+matchPositionLabels[role]+' 기준입니다.</p>':'')
+      +pairs(true)+pairs(false)
+      +(guide?'<div class="rank-meta-block"><h4>룬 · 아이템</h4><p class="rank-meta-note"><a href="'+guide
+        +'" target="_blank" rel="noopener noreferrer">OP.GG '+(matchPositionLabels[role]||'챔피언')+' 빌드 보기 ↗</a></p></div>':'');
+  }
+  function render(){
+    tabs.innerHTML=['',...roles].map(function(role){return '<button type="button" class="yb2'+(role===position?' act':'')
+      +'" data-inhouse-role="'+role+'" aria-pressed="'+String(role===position)+'">'+(matchPositionLabels[role]||'전체')+'</button>';}).join('');
+    records=[...groups.values()].filter(function(record){
+      return (sort!=='win'||record.items.length>=minWin)
+        &&record.name.replace(/\s/g,'').toLowerCase().includes(query);
+    }).sort(function(a,b){
+      return (sort==='win'?b.wins*a.items.length-a.wins*b.items.length:0)
+        ||b.items.length-a.items.length||a.name.localeCompare(b.name,'ko');
+    });
+    if(!records.includes(selected))selected=records[0];
+    ranking.innerHTML=records.length?'<table class="t rank-meta-table"><thead><tr><th>#</th><th>챔피언</th><th>픽</th><th>승률</th></tr></thead><tbody>'
+      +records.slice(0,20).map(function(record,i){
+        return '<tr class="'+(record===selected?'selected':'')+'"><td>'+(i+1)+'</td><td><button type="button" data-inhouse-champion="'+i
+          +'" aria-pressed="'+(record===selected)+'">'+capsule(record.name,27)+'</button></td><td>'+record.items.length
+          +'</td><td>'+(record.items.length>=minWin?score(record.wins,record.items.length):'—')+'</td></tr>';
+      }).join('')+'</tbody></table>':'<p class="rank-meta-note">조건에 맞는 챔피언이 없습니다.</p>';
+    renderDetail(selected);
+  }
+  root.oninput=function(event){
+    if(!event.target.hasAttribute('data-inhouse-query'))return;
+    query=event.target.value.replace(/\s/g,'').toLowerCase();
+    render();
+  };
+  root.onchange=function(event){
+    if(event.target.hasAttribute('data-inhouse-season'))season=event.target.value;
+    else if(event.target.hasAttribute('data-inhouse-sort'))sort=event.target.value;
+    else return;
+    scopeRecords();render();
+  };
+  root.onclick=function(event){
+    var button=event.target.closest('button');
+    if(!button)return;
+    if(button.hasAttribute('data-inhouse-role')){
+      position=button.dataset.inhouseRole;
+      scopeRecords();render();
+      tabs.querySelector('[data-inhouse-role="'+position+'"]').focus();
+    }
+    if(button.hasAttribute('data-inhouse-champion')){
+      selected=records[Number(button.dataset.inhouseChampion)];
+      render();
+      ranking.querySelector('[data-inhouse-champion="'+button.dataset.inhouseChampion+'"]').focus({preventScroll:true});
+      if(matchMedia('(max-width: 800px)').matches)detail.scrollIntoView({block:'start'});
+    }
+    if(button.hasAttribute('data-inhouse-history')&&selected){
+      window.showChampionPickMatches(selected.name,selected.items,'픽',' · 내전'+(position?' '+matchPositionLabels[position]:''));
+    }
+  };
+  scopeRecords();render();
+}
+var todayMinMatchupGames=5;
+function buildTodayMatchups(index){
+  var byOpponent=new Map();
+  index.all.forEach(function(item){
+    if(!item.pos||!item.champ||!item.laneOpponent||item.won==null
+      ||!ALL.includes(item.laneOpponentPlayer))return;
+    var key=todayChampKey(item.champ), opponentKey=todayChampKey(item.laneOpponent);
+    if(key===opponentKey)return;
+    var rowKey=item.pos+':'+opponentKey;
+    if(!byOpponent.has(rowKey))byOpponent.set(rowKey,{
+      position:item.pos,opponent:item.laneOpponent,opponentKey:opponentKey,candidates:new Map()
+    });
+    var candidates=byOpponent.get(rowKey).candidates;
+    if(!candidates.has(key))candidates.set(key,{name:item.champ,wins:0,seen:new Set()});
+    var record=candidates.get(key);
+    if(record.seen.has(item.idx))return;
+    record.seen.add(item.idx);
+    if(item.won)record.wins++;
+  });
+  return [...byOpponent.values()].map(function(row){
+    var stats=Object.fromEntries([...row.candidates.values()].map(function(record){
+      return [record.name,{wins:record.wins,games:record.seen.size}];
+    }));
+    var champions=Object.keys(stats).filter(function(name){
+      return stats[name].games>=todayMinMatchupGames&&2*stats[name].wins>stats[name].games;
+    }).sort(function(a,b){
+      return stats[b].wins*stats[a].games-stats[a].wins*stats[b].games
+        ||stats[b].games-stats[a].games||a.localeCompare(b,'ko');
+    }).slice(0,5);
+    return {position:row.position,opponent:row.opponent,opponentKey:row.opponentKey,champions:champions,stats:stats};
+  });
+}
+function todayMatchups(matchups,champ,pos){
+  if(!champ)return [];
+  var key=todayChampKey(champ);
+  return matchups.filter(function(row){
+    return row.champions.length&&row.opponentKey===key&&(!pos||row.position===pos);
+  });
 }
 function todayMatchupStats(stat,reliableMatches=50){
   var games=stat?.games||0;
@@ -3574,20 +3776,10 @@ function todayChampionMatchesSearch(name,query){
   }
   return false;
 }
-function todayEvidence(text,source){
+function todayEvidence(text){
   var detail=document.createElement('p');
   detail.className='today-evidence';
-  if(source){
-    var link=document.createElement('a');
-    link.href=source;
-    link.target='_blank';
-    link.rel='noopener noreferrer';
-    link.textContent=text;
-    link.setAttribute('aria-label',text+' · PORO.GG 새 탭에서 열기');
-    detail.append(link);
-  }else{
-    detail.textContent=text;
-  }
+  detail.textContent=text;
   return detail;
 }
 function todayMatchHistoryLink(label,champ,items,unit){
@@ -3602,7 +3794,7 @@ function todayMatchHistoryLink(label,champ,items,unit){
 }
 function todayPickEvidence(pick){
   if(!pick.history){
-    var evidence=todayEvidence(pick.evidence,pick.source);
+    var evidence=todayEvidence(pick.evidence);
     if(pick.matchup)evidence.append(' · ',renderTodayMatchupStats(pick.matchup));
     return evidence;
   }
@@ -3616,27 +3808,20 @@ function todayPortrait(name,size){
   picture.innerHTML=champIcon(name,size);
   return picture;
 }
-function appendTodayCounterList(container,row,meta){
+function appendTodayCounterList(container,row){
   var list=document.createElement('ul');
   list.className='today-counter-list';
   row.champions.forEach(function(name){
     var li=document.createElement('li');
-    var url=row.source;
-    var champion=document.createElement(url?'a':'span');
+    var champion=document.createElement('span');
     champion.className='today-counter-champion';
-    if(url){
-      champion.href=url;
-      champion.target='_blank';
-      champion.rel='noopener noreferrer';
-      champion.setAttribute('aria-label',name+' 상성 · '+row.opponent+' 기준 PORO.GG 새 탭에서 열기');
-    }
     var icon=todayPortrait(name,56);
     var label=document.createElement('span');
     label.className='today-counter-name';
     label.textContent=name;
     champion.append(icon,label);
     li.append(champion);
-    li.append(renderTodayMatchupStats(todayMatchupStats(row.stats?.[name],meta.reliableMatches),true));
+    li.append(renderTodayMatchupStats(todayMatchupStats(row.stats[name],todayMinMatchupGames),true));
     list.append(li);
   });
   container.append(list);
@@ -3655,50 +3840,20 @@ function todayRecordedRole(index,player,champ){
   }
   return '';
 }
-function recommendTodayWithMeta(index,meta,player,pos,opponent,mode,recent,random=Math.random){
-  var counters=[], patchPicks=[];
-  if(meta&&(!mode||mode==='meta')){
-    var context=meta.context+' · '+meta.patch+' 패치';
-    counters=todayMatchups(meta,opponent,pos).flatMap(function(row){
-      return row.champions.map(function(champ){
-        return {champ:champ,position:row.position,reasonType:'counter',opponent:opponent,
-          evidence:context+' · '+matchPositionLabels[row.position]+' · 상대 '+opponent+' 상성 참고'
-            +(meta.counterMetric?' · '+meta.counterMetric+' 기준':''),
-          matchup:todayMatchupStats(row.stats?.[champ],meta.reliableMatches),source:row.source};
-      });
+function recommendTodayWithMatchups(index,matchups,player,pos,opponent,mode,recent,random=Math.random){
+  var counters=mode?[]:todayMatchups(matchups,opponent,pos).flatMap(function(row){
+    return row.champions.map(function(champ){
+      return {champ:champ,position:row.position,reasonType:'counter',opponent:opponent,
+        evidence:'내전 통산 · '+matchPositionLabels[row.position]+' · 상대 '+opponent,
+        matchup:todayMatchupStats(row.stats[champ],todayMinMatchupGames)};
     });
-    var positions=pos?[pos]:Object.keys(meta.positions);
-    if(player&&!pos){
-      var recentRoles=new Set((index.byPlayer.get(player)||[]).filter(function(item){return item.listed;})
-        .slice(0,20).map(function(item){return item.pos;}).filter(Boolean));
-      var familiar=positions.filter(function(role){return recentRoles.has(role);});
-      if(familiar.length)positions=familiar;
-    }
-    patchPicks=positions.flatMap(function(role){
-      var row=meta.positions[role];
-      if(!row)return [];
-      return row.champions.map(function(champ){
-        return {champ:champ,position:role,reasonType:'patch',
-          evidence:context+' · '+matchPositionLabels[role]+' 패치 추천',source:row.source};
-      });
-    });
-  }
-
-  var patchFirst=mode==='meta'||(!mode&&!counters.length&&patchPicks.length&&random()<0.2);
+  });
   for(var count=recent.length;count>=0;count--){
     var excluded=new Set(recent.slice(0,count));
-    var available=function(candidate){return !excluded.has(todayChampKey(candidate.champ));};
-    var pickPool=counters.filter(available);
-    if(!pickPool.length&&patchFirst)pickPool=patchPicks.filter(available);
-    if(pickPool.length)return pickPool[Math.floor(random()*pickPool.length)];
-    if(mode!=='meta'){
-      var recorded=recommendTodayPick(index,player,pos,mode,excluded,random);
-      if(recorded)return recorded;
-    }
-    if(!patchFirst){
-      pickPool=patchPicks.filter(available);
-      if(pickPool.length)return pickPool[Math.floor(random()*pickPool.length)];
-    }
+    var available=counters.filter(function(candidate){return !excluded.has(todayChampKey(candidate.champ));});
+    if(available.length)return available[Math.floor(random()*available.length)];
+    var recorded=recommendTodayPick(index,player,pos,mode,excluded,random);
+    if(recorded)return recorded;
   }
   return null;
 }
@@ -3751,19 +3906,17 @@ function todayLaneRecord(index,player,pos,opponent){
   return record;
 }
 
-function todayQuickPicks(index,meta){
-  var matchLimit=30, reliableMatches=meta?.reliableMatches??50;
-  var minWinRate=meta?.broadMinWinRate??48;
-  var names=new Map((meta?.champions||[]).map(function(name){return [todayChampKey(name),name];}));
+function todayQuickPicks(index,rows){
+  var matchLimit=30, reliableMatches=todayMinMatchupGames, minWinRate=50;
   var counts=Object.fromEntries(Object.keys(matchPositionLabels).map(function(role){return [role,new Map()];}));
-  var matchups=new Map((meta?.matchups||[]).map(function(row){
-    return [row.position+':'+todayChampKey(row.opponent),row];
+  var matchups=new Map(rows.map(function(row){
+    return [row.position+':'+row.opponentKey,row];
   }));
   index.all.forEach(function(item){
     var role=counts[item.pos];
     if(!role||!item.champ||item.idx>=matchLimit)return;
     var key=todayChampKey(item.champ);
-    if(!role.has(key))role.set(key,{champ:names.get(key)||item.champ,games:new Map(),last:item.idx});
+    if(!role.has(key))role.set(key,{champ:item.champ,games:new Map(),last:item.idx});
     var entry=role.get(key);
     var previous=entry.games.get(item.idx);
     entry.games.set(item.idx,previous?{
@@ -3785,10 +3938,10 @@ function todayQuickPicks(index,meta){
         return {champ:champ,games:games,wins:stat?.wins,...todayMatchupStats(stat,reliableMatches)};
       });
       return {champ:pick.champ,games:pick.games.size,items:[...pick.games.values()],counters:counters,
-        matchupStats:matchup?.stats,source:matchup?.source};
+        matchupStats:matchup?.stats};
     });
     return {role:role,picks:picks,common:todayQuickCommonCounters(picks,reliableMatches,minWinRate),
-      fallback:meta?.positions?.[role]?.champions||[],reliableMatches:reliableMatches,minWinRate:minWinRate};
+      reliableMatches:reliableMatches,minWinRate:minWinRate};
   });
 }
 function todayQuickCommonCounters(picks,reliableMatches,minWinRate){
@@ -3796,7 +3949,7 @@ function todayQuickCommonCounters(picks,reliableMatches,minWinRate){
   picks.forEach(function(pick){
     Object.entries(pick.matchupStats||{}).forEach(function(pair){
       var champ=pair[0], stat=pair[1];
-      if(!(stat.games>=reliableMatches&&stat.wins*100>=minWinRate*stat.games))return;
+      if(!(stat.games>=reliableMatches&&stat.wins*100>minWinRate*stat.games))return;
       var key=todayChampKey(champ);
       if(!found.has(key))found.set(key,{champ:champ,opponents:new Set(),floorWinRate:1,games:0});
       var entry=found.get(key);
@@ -3893,43 +4046,30 @@ function todayQuickCommonRow(lane){
   var common=document.createElement('div');
   common.className='today-quick-common';
   var label=document.createElement('h4');
-  label.textContent='두루 상대하기 좋은 챔피언';
+  label.textContent='여러 상대에게 앞선 내전 전적';
   var detail=document.createElement('p');
   var list=document.createElement('ul');
   list.className='today-quick-common-list';
-  var shown=new Set();
   function addChampion(champ,record){
     var item=document.createElement('li');
     item.append(todayQuickChampion(champ,lane.role,34,{detail:record}));
     list.append(item);
-    shown.add(todayChampKey(champ));
   }
   if(lane.common.length){
-    detail.textContent='상성 후보 기준 · 상대별 '+lane.reliableMatches+'경기 이상 · 승률 '+lane.minWinRate+'% 이상';
+    detail.textContent='내전 통산 · 상대별 '+lane.reliableMatches+'경기 이상 · 승률 '+lane.minWinRate+'% 초과';
     lane.common.forEach(function(entry){
       var record=entry.opponents.size+'/'+lane.picks.length+'명 · 최저 '+(entry.floorWinRate*100).toFixed(1)+'%';
       addChampion(entry.champ,record);
     });
-  }else if(lane.fallback.length){
-    detail.textContent='이 포지션의 패치 추천 · 공통 상성 확인 전';
   }else{
-    detail.textContent='비교할 상성 통계가 아직 없어요.';
+    detail.textContent='두 챔피언 이상에게 앞선 전적이 아직 없어요.';
   }
-  for(var champ of lane.fallback){
-    if(shown.size===5)break;
-    if(!shown.has(todayChampKey(champ)))addChampion(champ,'패치 추천');
-  }
-  while(list.childElementCount<5){
-    var empty=document.createElement('li');
-    empty.className='today-quick-common-empty';
-    empty.innerHTML='<span aria-hidden="true">–</span><span>후보 없음</span>';
-    list.append(empty);
-  }
-  common.append(label,detail,list);
+  common.append(label,detail);
+  if(list.childElementCount)common.append(list);
   return common;
 }
-function renderTodayQuick(content,index,meta){
-  var lanes=todayQuickPicks(index,meta);
+function renderTodayQuick(content,index,matchups){
+  var lanes=todayQuickPicks(index,matchups);
   if(!lanes.some(function(lane){return lane.picks.length;})){
     content.replaceChildren(todayEvidence('표시할 최근 내전 기록이 없습니다.'));
     return;
@@ -3945,12 +4085,7 @@ function renderTodayQuick(content,index,meta){
     title.textContent=matchPositionLabels[lane.role];
     title.id='today-quick-lane-'+lane.role;
     section.setAttribute('aria-labelledby',title.id);
-    var sourceLink=document.createElement('a');
-    sourceLink.textContent='포로지지';
-    sourceLink.href=meta?.positions?.[lane.role]?.source||'https://poro.gg/?hl=ko-KR&region=KR';
-    sourceLink.target='_blank';
-    sourceLink.rel='noopener noreferrer';
-    header.append(title,sourceLink);
+    header.append(title);
     section.append(header);
     if(!lane.picks.length){
       section.append(todayEvidence('이 포지션의 최근 출전 기록이 없습니다.'),todayQuickCommonRow(lane));
@@ -3961,7 +4096,7 @@ function renderTodayQuick(content,index,meta){
     head.className='today-quick-row today-quick-head';
     var recent=document.createElement('span'), counter=document.createElement('span');
     recent.textContent='최근 등장';
-    counter.textContent='상대 카운터';
+    counter.textContent='앞선 내전 전적';
     head.append(recent,counter);
 
     var list=document.createElement('ul');
@@ -3974,16 +4109,6 @@ function renderTodayQuick(content,index,meta){
       var recentLinks=document.createElement('div');
       recentLinks.className='today-quick-recent-links';
       recentLinks.append(todayMatchHistoryLink('내전 '+pick.games+'경기',pick.champ,pick.items,'경기'));
-      if(pick.source&&pick.counters.length){
-        var source=document.createElement('a');
-        source.className='today-quick-source';
-        source.textContent='상성 통계';
-        source.href=pick.source;
-        source.target='_blank';
-        source.rel='noopener noreferrer';
-        source.setAttribute('aria-label',pick.champ+' '+matchPositionLabels[lane.role]+' 포로지지 상성 통계 새 탭에서 열기');
-        recentLinks.append(source);
-      }
       recentPick.append(todayQuickChampion(pick.champ,lane.role,42),recentLinks);
       var opponents=document.createElement('div');
       opponents.className='today-quick-opponents';
@@ -3998,7 +4123,7 @@ function renderTodayQuick(content,index,meta){
         });
         opponents.append(counters);
       }else{
-        opponents.append(todayEvidence('카운터 통계 없음'));
+        opponents.append(todayEvidence('조건을 충족한 내전 상성 없음'));
       }
       row.append(recentPick,opponents);
       list.append(row);
@@ -4007,7 +4132,7 @@ function renderTodayQuick(content,index,meta){
     grid.append(section);
   });
   var note='최근 내전 '+Math.min(index.matchCount,30)+'경기'
-    +(meta?' · '+meta.patch+' 패치 카운터':'');
+    +'에서 자주 등장 · 상성은 내전 통산 맞라인 5경기 이상 기준';
   content.replaceChildren(todayEvidence(note),grid);
 }
 
@@ -4016,28 +4141,20 @@ function initTodayPick(){
   var emptyPick=result.firstElementChild;
   var player=form.elements.player,pos=form.elements.position,opponent=form.elements.opponent,mode=form.elements.mode;
   var recentPicks=[],previousMessage='';
-  var opponentField=document.getElementById('today-opponent-field'),meta=null,currentMeta=null,checkingMeta=false;
-  var counterPanel=document.getElementById('today-counter-panel'), roster=[], opponentOptions=[];
+  var opponentField=document.getElementById('today-opponent-field'),matchups=buildTodayMatchups(getMatchAppearances());
+  var counterPanel=document.getElementById('today-counter-panel'), opponentOptions=[];
   var opponentSearch=document.getElementById('today-opponent-search');
   var quickContent=document.getElementById('today-quick-content');
   var hideQuickTooltip=initTodayQuickTooltip(quickContent);
-  var metaStatus=document.getElementById('today-meta-status'),metaOption=mode.querySelector('[value="meta"]');
-  function setMetaState(message){
-    metaOption.disabled=!!message;
-    metaStatus.textContent=message;
-    metaStatus.hidden=!message;
-    if(message&&mode.value==='meta'){mode.value='';clearPick();}
-  }
-  setMetaState('최신 패치 통계를 확인 중이에요.');
   function updateQuick(){
     hideQuickTooltip();
-    renderTodayQuick(quickContent,getMatchAppearances(),meta);
+    renderTodayQuick(quickContent,getMatchAppearances(),matchups);
   }
   ALL.forEach(function(name){player.add(new Option(name,name));});
   Object.entries(matchPositionLabels).forEach(function(pair){pos.add(new Option(pair[1],pair[0]));});
 
   function updateOpponents(){
-    opponentOptions=todayOpponentOptions(getMatchAppearances(),roster.concat(Object.keys(CHAMP_EN)),pos.value,player.value);
+    opponentOptions=todayOpponentOptions(getMatchAppearances(),Object.keys(CHAMP_EN),pos.value,player.value);
     opponentField.hidden=!opponentOptions.length;
     renderOpponentOptions();
   }
@@ -4071,7 +4188,7 @@ function initTodayPick(){
   }
   function clearPick(){result.replaceChildren(emptyPick.cloneNode(true));}
   function updateCounterPanel(){
-    var rows=todayMatchups(meta,opponent.value,pos.value);
+    var rows=todayMatchups(matchups,opponent.value,pos.value);
     counterPanel.replaceChildren();
     counterPanel.hidden=!opponent.value;
     if(!opponent.value)return;
@@ -4091,57 +4208,25 @@ function initTodayPick(){
     counterPanel.append(title,hero);
     if(player.value)counterPanel.append(todayLaneRecord(getMatchAppearances(),player.value,pos.value,opponent.value));
     if(!rows.length){
-      counterPanel.append(todayEvidence('이 챔피언의 '+(pos.value?matchPositionLabels[pos.value]+' ':'')+'카운터 통계가 아직 없습니다.'));
+      counterPanel.append(todayEvidence(opponent.value+(pos.value?' · '+matchPositionLabels[pos.value]:'')+' · 조건을 충족한 내전 상성이 아직 없습니다.'));
       return;
     }
     var counterTitle=document.createElement('h3');
     counterTitle.className='today-counter-heading';
-    counterTitle.textContent='상대 카운터 추천';
+    counterTitle.textContent='이 상대에게 앞선 내전 전적';
     counterPanel.append(counterTitle);
     rows.forEach(function(row){
       var group=document.createElement('div');
       group.className='today-counter-group';
-      group.append(todayEvidence(meta.patch+' 패치 · '+matchPositionLabels[row.position]+' · 카운터 챔피언 기준 승률',row.source));
-      appendTodayCounterList(group,row,meta);
+      group.append(todayEvidence('내전 통산 · '+matchPositionLabels[row.position]+' · 맞라인 '+todayMinMatchupGames+'경기 이상'));
+      appendTodayCounterList(group,row);
       counterPanel.append(group);
     });
   }
-  function fetchJson(url){
-    return fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(12000)}).then(function(response){
-      if(!response.ok)throw new Error('HTTP '+response.status);
-      return response.json();
-    });
-  }
-  function refreshMeta(){
-    if(checkingMeta)return;
-    checkingMeta=true;
-    Promise.allSettled([fetchJson('./today-pick-meta.json'),fetchJson('https://ddragon.leagueoflegends.com/realms/kr.json')])
-      .then(function(results){
-        var data=results[0].value,live=results[1].value;
-        var valid=!!(data?.patch&&data.realmPatch&&data.positions&&Array.isArray(data.matchups));
-        if(valid){
-          meta=data;
-          roster=data.champions||data.matchups.map(function(row){return row.opponent;});
-        }
-        currentMeta=valid&&data.realmPatch===String(live?.v||'').split('.').slice(0,2).join('.')?data:null;
-        var message='';
-        if(!meta){
-          message='패치 통계를 불러오지 못했어요. 내전 기록으로 셔플할 수 있습니다.';
-        }else if(!currentMeta){
-          message=valid&&live?.v
-            ?'새 패치 통계가 준비될 때까지 '+meta.patch+' 패치 카운터를 보여드려요.'
-            :'최신 패치를 확인하지 못해 '+meta.patch+' 패치 카운터를 보여드려요.';
-        }
-        setMetaState(message);
-        updateOpponents();
-        updateQuick();
-      }).finally(function(){checkingMeta=false;});
-  }
-  refreshMeta();
-  document.querySelector('[data-tab="today-pick"]').addEventListener('click',refreshMeta);
-
   updateOpponents();
+  updateQuick();
   document.addEventListener('match-log-updated',function(){
+    matchups=buildTodayMatchups(getMatchAppearances());
     updateOpponents();
     updateQuick();
     clearPick();
@@ -4173,15 +4258,11 @@ function initTodayPick(){
   form.addEventListener('submit',function(event){
     event.preventDefault();
     var index=getMatchAppearances();
-    var pick=recommendTodayWithMeta(index,currentMeta,player.value,pos.value,opponent.value,mode.value,recentPicks);
+    var pick=recommendTodayWithMatchups(index,matchups,player.value,pos.value,opponent.value,mode.value,recentPicks);
     if(!pick){
       clearPick();
       var feedback=result.querySelector('.today-pick-empty .today-evidence');
-      if(mode.value==='meta'){
-        feedback.textContent='현재 조건의 최신 패치 추천 데이터가 없습니다.';
-      }else{
-        feedback.textContent=pos.value&&index.all.length?'이 포지션의 내전 기록이 아직 없습니다.':'추천할 내전 기록이 아직 없습니다.';
-      }
+      feedback.textContent=pos.value&&index.all.length?'이 포지션의 내전 기록이 아직 없습니다.':'추천할 내전 기록이 아직 없습니다.';
       return;
     }
     result.replaceChildren();
@@ -4191,7 +4272,8 @@ function initTodayPick(){
     title.className='today-pick-title';
     title.textContent='오늘은 너다!';
 
-    var guideUrl=todayPickGuideUrl(pick.champ,pick.position||pos.value);
+    var warningRole=pick.position||pos.value||todayRecordedRole(index,player.value,pick.champ);
+    var guideUrl=todayPickGuideUrl(pick.champ,warningRole);
     var champion=document.createElement(guideUrl?'a':'div');
     champion.className='today-pick-champion';
     var picture=todayPortrait(pick.champ,112);
@@ -4223,12 +4305,7 @@ function initTodayPick(){
     details.append(detailsTitle,todayPickEvidence(pick));
     result.append(title,champion,reason,details);
 
-    var warningRole=pick.position||pos.value||todayRecordedRole(index,player.value,pick.champ);
-    var pickId=champDataDragonId(pick.champ);
-    var warning=meta?.matchups.find(function(row){
-      return row.champions.length&&row.position===warningRole&&(row.opponent===pick.champ||
-        (pickId&&champDataDragonId(row.opponent)===pickId));
-    });
+    var warning=warningRole?todayMatchups(matchups,pick.champ,warningRole)[0]:null;
     var caution=document.createElement('section');
     caution.className='today-pick-details today-pick-warning';
     var warningTitle=document.createElement('h3');
@@ -4236,11 +4313,11 @@ function initTodayPick(){
     caution.append(warningTitle);
     if(warning){
       caution.append(todayEvidence(
-        meta.patch+' 패치 · '+matchPositionLabels[warningRole]+' · 상대 챔피언 기준 승률',warning.source
+        '내전 통산 · '+matchPositionLabels[warningRole]+' · 상대 챔피언 기준 승률'
       ));
-      appendTodayCounterList(caution,warning,meta);
+      appendTodayCounterList(caution,warning);
     }else{
-      caution.append(todayEvidence('이 챔피언의 '+(warningRole?matchPositionLabels[warningRole]+' ':'')+'카운터 통계가 아직 없어요.'));
+      caution.append(todayEvidence(pick.champ+(warningRole?' · '+matchPositionLabels[warningRole]:'')+' · 조건을 충족한 내전 상성이 아직 없어요.'));
     }
     result.append(caution);
   });
@@ -4891,6 +4968,7 @@ function renderDuoHeatmap(duo,subLbl,minGames,year){
 }
 
 var bottomDuoMinimums={duos:8,champions:5,players:12};
+var bottomDuoRankingLimit=10;
 function bottomDuoText(value){
   return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
@@ -5004,9 +5082,24 @@ function mountBottomDuoPage(){
     return '<button type="button" class="match-date-link" aria-haspopup="dialog" data-bottom-history="'+index+'">'+label+'</button>';
   }
   function renderRanking(records,minGames,kind,byGames=false){
-    var ranked=bottomDuoRank(records,minGames,byGames);
     var champs=kind==='champions',players=kind==='adc'||kind==='support';
-    var note='<p class="rec-note">'+minGames+(champs?'회 이상 출전 · 팀별로 집계':'경기 이상')+'</p>';
+    var limited=champs||players;
+    var ranked=bottomDuoRank(records,minGames,byGames);
+    var note=minGames+(champs?'회 이상 출전 · 팀별로 집계':'경기 이상');
+    if(limited){
+      ranked=ranked.slice(0,bottomDuoRankingLimit);
+      var slots=bottomDuoRankingLimit-ranked.length;
+      if(slots){
+        var supplemental=bottomDuoRank(records,1,true).filter(function(record){return record.games.length<minGames;})
+          .slice(0,slots);
+        if(supplemental.length){
+          ranked.push(...supplemental);
+          note+=' · 기준 미달 기록은 출전 수순으로 아래에 표시';
+        }
+      }
+      note+=' · 최대 '+bottomDuoRankingLimit+'위';
+    }
+    note='<p class="rec-note">'+note+'</p>';
     if(!ranked.length)return note+recordsNotice('기준을 충족한 기록이 없습니다.');
     var role=kind==='support'?1:0;
     var rows=ranked.map(function(record,index){
@@ -5024,7 +5117,8 @@ function mountBottomDuoPage(){
       }
       return '<tr><td class="rk">'+(index+1)+'</td>'+nameHtml+'<td class="bottom-duo-rate">'+bottomDuoRate(record)
         +'</td><td>'+bottomDuoScore(record)+'</td>'+(champs?'<td>'+record.playerDuos.size+'조</td>':'')
-        +'<td>'+historyButton(record,title,role,record.games.length+(champs?'회':'경기'))+'</td></tr>';
+        +'<td>'+historyButton(record,title,role,record.games.length+(champs?'회':'경기'))
+        +(record.games.length<minGames?'<small class="bottom-duo-small-sample">기준 미달</small>':'')+'</td></tr>';
     }).join('');
     var headers=[['#'],...(players?[['선수',true]]:[['원딜',true],['서폿',true]]),['승률'],['승패']];
     if(champs)headers.push(['사용 듀오']);
@@ -5824,6 +5918,16 @@ document.addEventListener('click',function(e){
   });
   initScrollableTables();
   deferRecordTab('today-pick',initTodayPick);
+  if (showLocalRankMeta()) {
+    deferRecordTab('rank-meta',function(){
+      var root=document.getElementById('rank-meta-inner');
+      root.innerHTML='<p class="rec-note">로컬 경기 통계를 불러오는 중…</p>';
+      import('./작업자료/rank_meta.js?v=2').then(function(page){return page.initRankMeta(root);}).catch(function(){
+        root.innerHTML='<p class="rec-note">로컬 챔피언 메타 통계를 불러오지 못했습니다.</p>';
+      });
+    });
+  }
+  if (location.hash==='#rank-meta') sT('rank-meta');
   doFetch();
 // IIFE 내부 함수를 외부 onclick에서 사용할 수 있도록 window에 노출
 window._buildMatchPopupHtml=buildMatchPopupHtml;

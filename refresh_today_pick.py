@@ -85,7 +85,7 @@ def patch_picks(page, patch, source):
                               if link['href'].rstrip('/').endswith('/sr/' + lane_path))
         if len(names) < 4 or role in picks:
             raise ValueError(f'PORO.GG returned incomplete or duplicate tier rows for {role}')
-        picks[role] = {'champions': sorted(list(names)[:4]), 'source': source}
+        picks[role] = {'champions': sorted(list(names)[:5]), 'source': source}
     if set(picks) != set(LANES):
         raise ValueError(f'PORO.GG tier roles did not match: {list(picks)}')
     return {role: picks[role] for role in LANES}
